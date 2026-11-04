@@ -1,11 +1,15 @@
 extends Node2D
-## Level root: camera limits, checkpoint saves, and returning to Haven on completion.
+## Level root: camera limits, checkpoint saves, and returning to Haven on completion or death.
 
 @export var level_id: StringName = &"level_01"
 @export var next_level: StringName = &"level_02"
 @export var camera_limits: Rect2i = Rect2i(0, -200, 1632, 264)
 ## Seconds the "area cleared" message shows before returning to Haven.
 @export var restart_delay: float = 2.5
+## Seconds the player lies dead before the fade back to Haven.
+@export var death_delay: float = 1.2
+## Health the player arrives in Haven with after dying (radiation is cleared, pickups are kept).
+@export var death_return_hp: int = 1
 
 var _player: Node
 
@@ -14,6 +18,7 @@ func _ready() -> void:
 	GameState.current_level = level_id
 	EventBus.level_completed.connect(_on_level_completed)
 	EventBus.checkpoint_reached.connect(_on_checkpoint)
+	EventBus.player_died.connect(_on_player_died)
 	_player = get_tree().get_first_node_in_group("player")
 	if _player:
 		var cam: Camera2D = _player.get_node("Camera2D")
@@ -41,5 +46,17 @@ func _on_level_completed(id: StringName) -> void:
 	GameState.complete_level(level_id, next_level)
 	save_progress()
 	await get_tree().create_timer(restart_delay).timeout
+	if is_inside_tree():
+		SceneLoader.go_to_haven()
+
+
+## Out of health: everything picked up is kept; back to Haven with little health and no radiation.
+func _on_player_died() -> void:
+	if _player:
+		_player.sync_to_game_state()  # keeps the ammo count
+	GameState.player_hp = death_return_hp
+	GameState.player_rad = 0.0
+	SaveManager.save_game()
+	await get_tree().create_timer(death_delay).timeout
 	if is_inside_tree():
 		SceneLoader.go_to_haven()

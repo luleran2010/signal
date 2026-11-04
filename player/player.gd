@@ -30,7 +30,6 @@ enum State { NORMAL, DODGE, HURT, DEAD, LOCKED }
 @export var hurt_knockback: Vector2 = Vector2(120.0, -120.0)
 @export var pit_damage: int = 1
 @export var radiation_damage: int = 1
-@export var respawn_delay: float = 0.8
 
 @export_group("Hub")
 ## Off in Haven: no melee or shooting.
@@ -258,11 +257,7 @@ func _on_radiation_overflow(times: int) -> void:
 func _on_died() -> void:
 	state = State.DEAD
 	weapons.cancel()
-	EventBus.player_died.emit()
-	await get_tree().create_timer(respawn_delay).timeout
-	health.heal_full()
-	_respawn_at_checkpoint()
-	state = State.NORMAL
+	EventBus.player_died.emit()  # the level takes the player back to Haven
 
 
 func _respawn_at_checkpoint() -> void:
