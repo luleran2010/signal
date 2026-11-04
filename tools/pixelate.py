@@ -38,7 +38,8 @@ def pixelate(img, factor=None, size=None, cols=None, alpha_threshold=128, colors
         w, h = size
     else:
         w, h = max(1, img.width // factor), max(1, img.height // factor)
-    small = img.resize((w, h), Image.BOX)
+    # Resize premultiplied so transparent pixels don't bleed their colour into edges.
+    small = img.convert("RGBa").resize((w, h), Image.BOX).convert("RGBA")
     alpha = small.getchannel("A").point(lambda a: 255 if a >= alpha_threshold else 0)
     rgb = small.convert("RGB")
     if colors_max:  # first reduce to N colours, then snap those to the palette

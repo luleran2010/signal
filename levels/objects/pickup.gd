@@ -1,7 +1,14 @@
 @tool
 extends Area2D
 ## Collectible: food, devices, ammo or cure dose. Bobs gently; collected on touch.
+## Drawn with its item icon (art/sprites/item_*.png); falls back to a coloured square.
 
+const ICONS: Dictionary = {
+	"food": preload("res://art/sprites/item_food.png"),
+	"devices": preload("res://art/sprites/item_devices.png"),
+	"ammo": preload("res://art/sprites/item_ammo.png"),
+	"cure": preload("res://art/sprites/item_cure.png"),
+}
 const COLORS: Dictionary = {
 	"food": Color("d18e4a"),
 	"devices": Color("7a8f9a"),
@@ -41,7 +48,11 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var y: float = sin(_time * 4.0) * bob_height
+	var y: float = roundf(sin(_time * 4.0) * bob_height)
+	var icon: Texture2D = ICONS.get(kind)
+	if icon:
+		draw_texture(icon, Vector2(-icon.get_width() * 0.5, -icon.get_height() * 0.5 + y).round())
+		return
 	var c: Color = COLORS.get(kind, Color.WHITE)
 	draw_rect(Rect2(-4.0, -4.0 + y, 8.0, 8.0), c.darkened(0.4))
 	draw_rect(Rect2(-3.0, -3.0 + y, 6.0, 6.0), c)
