@@ -24,6 +24,12 @@ func add(amount: float) -> void:
 		overflowed.emit(times)
 
 
+## Sets the meter directly (loading carried state). Never overflows.
+func set_value(amount: float) -> void:
+	value = clampf(amount, 0.0, bar_size - 0.01)
+	changed.emit(value)
+
+
 ## Cure dose (field) and clinic both clear the meter.
 func cure() -> void:
 	value = 0.0

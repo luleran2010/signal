@@ -30,11 +30,11 @@ enum State { NORMAL, DODGE, HURT, DEAD, LOCKED }
 @export var hurt_knockback: Vector2 = Vector2(120.0, -120.0)
 @export var pit_damage: int = 1
 @export var radiation_damage: int = 1
-@export var cure_heal: int = 1
-## At or above this share of the radiation bar, a cure only clears radiation;
-## below it, a cure clears radiation and heals.
-@export_range(0.0, 1.0) var cure_radiation_threshold: float = 0.5
 @export var respawn_delay: float = 0.8
+
+@export_group("Hub")
+## Off in Haven: no melee or shooting.
+@export var combat_enabled: bool = true
 
 var state: State = State.NORMAL
 var facing: int = 1
@@ -53,6 +53,7 @@ var _invuln_timer: float = 0.0
 @onready var radiation = $Radiation
 @onready var hurtbox = $Hurtbox
 @onready var weapons = $Weapons
+@onready var inventory = $Inventory
 @onready var visual: Node2D = $Visual
 @onready var melee_pivot: Node2D = $MeleePivot
 @onready var camera: Camera2D = $Camera2D
@@ -61,6 +62,7 @@ var _invuln_timer: float = 0.0
 func _ready() -> void:
 	add_to_group("player")
 	spawn_point = global_position
+	inventory.apply_game_state()
 	hurtbox.hit.connect(_on_hurt)
 	health.changed.connect(func(_c: int, _m: int) -> void: _emit_stats())
 	health.died.connect(_on_died)
@@ -113,12 +115,12 @@ func _state_normal(delta: float) -> void:
 
 	if Input.is_action_just_pressed("dodge") and _dodge_cd <= 0.0:
 		_start_dodge(dir)
-	elif Input.is_action_just_pressed("melee"):
+	elif combat_enabled and Input.is_action_just_pressed("melee"):
 		weapons.melee()
-	if Input.is_action_pressed("shoot"):
+	if combat_enabled and Input.is_action_pressed("shoot"):
 		_shoot()
-	if Input.is_action_just_pressed("use_cure"):
-		_use_cure()
+	if Input.is_action_just_pressed("use_cure") and inventory.use_cure():
+		_emit_stats()
 
 
 func _state_dodge(delta: float) -> void:
@@ -175,34 +177,19 @@ func _shoot() -> void:
 	weapons.shoot(aim, get_parent(), global_position + Vector2(0.0, -16.0))
 
 
-func _use_cure() -> void:
-	if GameState.cure_doses <= 0:
-		return
-	if radiation.value >= radiation.bar_size * cure_radiation_threshold:
-		radiation.cure()
-	elif health.current < health.max_health or radiation.needs_cure():
-		radiation.cure()
-		health.heal(cure_heal)
-	else:
-		return  # nothing to cure: keep the dose
-	GameState.cure_doses -= 1
-	_emit_stats()
-
-
 # --- Called by level objects -------------------------------------------
 
-func collect(kind: String, amount: int) -> void:
-	match kind:
-		"ammo":
-			weapons.add_ammo(amount)
-		"cure":
-			GameState.cure_doses += amount
-		"food":
-			GameState.food += amount
-		"devices":
-			GameState.devices += amount
-	EventBus.pickup_collected.emit(StringName(kind), amount)
-	_emit_stats()
+## Called by pickups. Returns false when the item can't be carried.
+func collect(kind: String, amount: int) -> bool:
+	var taken: bool = inventory.collect(kind, amount)
+	if taken:
+		_emit_stats()
+	return taken
+
+
+## Saves health, radiation and ammo into GameState (before saving or leaving a level).
+func sync_to_game_state() -> void:
+	inventory.sync_to_game_state()
 
 
 func add_radiation(amount: float) -> void:
@@ -224,6 +211,12 @@ func fall_into_pit() -> void:
 
 func lock_controls() -> void:
 	state = State.LOCKED
+	velocity.x = 0.0
+
+
+func unlock_controls() -> void:
+	if state == State.LOCKED:
+		state = State.NORMAL
 
 
 func get_stats() -> Dictionary:

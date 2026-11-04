@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://components/hurtbox.gd" id="4"]
 [ext_resource type="Script" path="res://components/hitbox.gd" id="5"]
 [ext_resource type="Script" path="res://player/player_weapons.gd" id="6"]
+[ext_resource type="Script" path="res://player/player_inventory.gd" id="7"]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(10, 28)
@@ -59,6 +60,9 @@ script = ExtResource("3")
 
 [node name="Weapons" type="Node" parent="."]
 script = ExtResource("6")
+
+[node name="Inventory" type="Node" parent="."]
+script = ExtResource("7")
 
 [node name="Hurtbox" type="Area2D" parent="."]
 collision_layer = 0

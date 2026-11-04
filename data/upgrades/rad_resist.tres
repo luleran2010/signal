@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"rad_resist"
+name_key = "UPG_RAD_NAME"
+desc_key = "UPG_RAD_DESC"
+stat = "radiation_resistance"
+values = Array[float]([0.0, 0.15, 0.3])
+costs = Array[int]([5, 10])

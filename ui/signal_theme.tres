@@ -1,0 +1,75 @@
+[gd_resource type="Theme" load_steps=8 format=3]
+
+[ext_resource type="FontFile" path="res://ui/fonts/tiny5.ttf" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.08, 0.075, 0.09, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.42, 0.4, 1)
+content_margin_left = 6.0
+content_margin_top = 5.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="btn_normal"]
+bg_color = Color(0.14, 0.13, 0.15, 1)
+content_margin_left = 4.0
+content_margin_top = 1.0
+content_margin_right = 4.0
+content_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="btn_focus"]
+bg_color = Color(0.32, 0.22, 0.12, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.91, 0.73, 0.43, 1)
+content_margin_left = 4.0
+content_margin_top = 1.0
+content_margin_right = 4.0
+content_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="btn_disabled"]
+bg_color = Color(0.1, 0.1, 0.11, 1)
+content_margin_left = 4.0
+content_margin_top = 1.0
+content_margin_right = 4.0
+content_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxFlat" id="scroll"]
+bg_color = Color(0.45, 0.42, 0.4, 1)
+content_margin_left = 1.0
+content_margin_right = 1.0
+
+[resource]
+default_font = ExtResource("1")
+default_font_size = 8
+Button/colors/font_color = Color(0.87, 0.84, 0.77, 1)
+Button/colors/font_focus_color = Color(0.91, 0.73, 0.43, 1)
+Button/colors/font_hover_color = Color(0.91, 0.73, 0.43, 1)
+Button/colors/font_pressed_color = Color(0.91, 0.73, 0.43, 1)
+Button/colors/font_hover_pressed_color = Color(0.91, 0.73, 0.43, 1)
+Button/colors/font_disabled_color = Color(0.45, 0.42, 0.4, 1)
+Button/constants/h_separation = 2
+Button/styles/disabled = SubResource("btn_disabled")
+Button/styles/focus = SubResource("btn_focus")
+Button/styles/hover = SubResource("btn_focus")
+Button/styles/normal = SubResource("btn_normal")
+Button/styles/pressed = SubResource("btn_focus")
+Label/colors/font_color = Color(0.87, 0.84, 0.77, 1)
+Label/constants/line_spacing = 1
+PanelContainer/styles/panel = SubResource("panel")
+RichTextLabel/colors/default_color = Color(0.87, 0.84, 0.77, 1)
+RichTextLabel/constants/line_separation = 1
+RichTextLabel/styles/focus = SubResource("empty")
+RichTextLabel/styles/normal = SubResource("empty")
+VScrollBar/styles/grabber = SubResource("scroll")
+VScrollBar/styles/grabber_highlight = SubResource("scroll")
+VScrollBar/styles/grabber_pressed = SubResource("scroll")
+VScrollBar/styles/scroll = SubResource("empty")

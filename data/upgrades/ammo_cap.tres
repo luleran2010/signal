@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ammo_cap"
+name_key = "UPG_AMMO_NAME"
+desc_key = "UPG_AMMO_DESC"
+stat = "max_ammo"
+values = Array[float]([30.0, 45.0, 60.0])
+costs = Array[int]([3, 6])

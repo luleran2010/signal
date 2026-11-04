@@ -2,6 +2,8 @@
 extends Area2D
 ## Tutorial sign: shows a translated hint above it while the player is near.
 
+const UiFont = preload("res://ui/ui_font.gd")
+
 @export var text_key: String = "SIGN_MOVE"
 @export var font_size: int = 8
 
@@ -33,7 +35,7 @@ func _draw() -> void:
 	draw_rect(Rect2(-6.0, -16.0, 12.0, 6.0), Color("b9b0a1"))
 	if not (_showing or Engine.is_editor_hint()):
 		return
-	var font: Font = ThemeDB.fallback_font
+	var font: Font = UiFont.get_font()
 	var text: String = tr(text_key)
 	var w: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	var pos := Vector2(-w * 0.5, -24.0)

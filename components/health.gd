@@ -35,6 +35,13 @@ func heal(amount: int) -> void:
 	changed.emit(current, max_health)
 
 
+## Sets the maximum and the current value (current < 0 means full).
+func set_max(max_value: int, current_value: int = -1) -> void:
+	max_health = maxi(1, max_value)
+	current = max_health if current_value < 0 else clampi(current_value, 1, max_health)
+	changed.emit(current, max_health)
+
+
 func heal_full() -> void:
 	current = max_health
 	changed.emit(current, max_health)

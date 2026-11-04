@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/haven/npc.gd" id="1"]
+
+[node name="Npc" type="Area2D"]
+script = ExtResource("1")
+size = Vector2(28, 32)

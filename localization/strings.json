@@ -1,15 +1,308 @@
 {
-	"HUD_AMMO": { "en": "AMMO" },
-	"HUD_CURE": { "en": "CURE" },
-	"HUD_FOOD": { "en": "FOOD" },
-	"HUD_DEVICES": { "en": "DEV" },
-	"HUD_LEVEL_CLEAR": { "en": "AREA CLEARED" },
-	"SIGN_MOVE": { "en": "A/D move   SPACE jump" },
-	"SIGN_MELEE": { "en": "J strike - press again to combo" },
-	"SIGN_DODGE": { "en": "SHIFT dodge roll" },
-	"SIGN_DROP": { "en": "S + SPACE drop through" },
-	"SIGN_RADIATION": { "en": "Green = radiation. Q: cure (heals too if radiation is under half)" },
-	"SIGN_SHOOT": { "en": "K shoot   hold W to aim up" },
-	"SIGN_HUSK": { "en": "Husks burst when they die. Step back" },
-	"SIGN_EXIT": { "en": "Exit ahead" }
+	"HUD_AMMO": {
+		"en": "AMMO"
+	},
+	"HUD_CURE": {
+		"en": "CURE"
+	},
+	"HUD_FOOD": {
+		"en": "FOOD"
+	},
+	"HUD_DEVICES": {
+		"en": "DEV"
+	},
+	"HUD_LEVEL_CLEAR": {
+		"en": "AREA CLEARED"
+	},
+	"SIGN_MOVE": {
+		"en": "A/D move   SPACE jump"
+	},
+	"SIGN_MELEE": {
+		"en": "J strike - press again to combo"
+	},
+	"SIGN_DODGE": {
+		"en": "SHIFT dodge roll"
+	},
+	"SIGN_DROP": {
+		"en": "S + SPACE drop through"
+	},
+	"SIGN_RADIATION": {
+		"en": "Green = radiation. Q: cure (heals too if radiation is under half)"
+	},
+	"SIGN_SHOOT": {
+		"en": "K shoot   hold W to aim up"
+	},
+	"SIGN_HUSK": {
+		"en": "Husks burst when they die. Step back"
+	},
+	"SIGN_EXIT": {
+		"en": "Exit ahead"
+	},
+	"GAME_TITLE": {
+		"en": "SIGNAL"
+	},
+	"TITLE_CONTINUE": {
+		"en": "Continue"
+	},
+	"TITLE_NEW": {
+		"en": "New game"
+	},
+	"TITLE_NEW_CONFIRM": {
+		"en": "Overwrite save?"
+	},
+	"TITLE_QUIT": {
+		"en": "Quit"
+	},
+	"PAUSE_TITLE": {
+		"en": "Paused"
+	},
+	"PAUSE_RESUME": {
+		"en": "Resume"
+	},
+	"PAUSE_HAVEN": {
+		"en": "Return to Haven"
+	},
+	"PAUSE_TITLE_SCREEN": {
+		"en": "Quit to title"
+	},
+	"UI_HINT_PANEL": {
+		"en": "W/S choose   E use   ESC close"
+	},
+	"UI_HINT_READER": {
+		"en": "W/S scroll   ESC back"
+	},
+	"UI_NOT_ENOUGH_FOOD": {
+		"en": "Not enough food."
+	},
+	"HAVEN_GATE": {
+		"en": "Gate"
+	},
+	"HAVEN_CLINIC": {
+		"en": "Clinic"
+	},
+	"HAVEN_WORKSHOP": {
+		"en": "Workshop"
+	},
+	"HAVEN_ARCHIVE": {
+		"en": "Archive"
+	},
+	"HAVEN_RADIO": {
+		"en": "Radio room"
+	},
+	"HAVEN_TALK": {
+		"en": "Talk"
+	},
+	"CLINIC_TITLE": {
+		"en": "Clinic"
+	},
+	"CLINIC_TREATMENT": {
+		"en": "Treatment  (%d food)"
+	},
+	"CLINIC_CURE": {
+		"en": "Cure dose  (%d food)"
+	},
+	"CLINIC_STOCK": {
+		"en": "Food %d    Cures %d/%d"
+	},
+	"CLINIC_STATE": {
+		"en": "Health %d/%d    Radiation %d%%"
+	},
+	"CLINIC_TREATMENT_DESC": {
+		"en": "Restores full health and clears all radiation before your next run."
+	},
+	"CLINIC_CURE_DESC": {
+		"en": "One field dose. Clears radiation; under half a bar it also heals 1."
+	},
+	"CLINIC_NOT_NEEDED": {
+		"en": "You are already healthy."
+	},
+	"CLINIC_CURES_FULL": {
+		"en": "You can't carry more doses."
+	},
+	"WORKSHOP_TITLE": {
+		"en": "Workshop"
+	},
+	"WORKSHOP_STOCK": {
+		"en": "Devices %d"
+	},
+	"WORKSHOP_NOW": {
+		"en": "Now: %s"
+	},
+	"WORKSHOP_NEXT": {
+		"en": "Now: %s   Next: %s"
+	},
+	"WORKSHOP_COST": {
+		"en": "Cost: %d devices"
+	},
+	"WORKSHOP_MAXED": {
+		"en": "Fully upgraded."
+	},
+	"UPG_MELEE_NAME": {
+		"en": "Melee weapon"
+	},
+	"UPG_MELEE_DESC": {
+		"en": "Pipe, then machete, then powered blade. Every hit deals +1 damage per tier."
+	},
+	"UPG_HEALTH_NAME": {
+		"en": "Max health"
+	},
+	"UPG_HEALTH_DESC": {
+		"en": "One more health segment per tier."
+	},
+	"UPG_RAD_NAME": {
+		"en": "Rad shielding"
+	},
+	"UPG_RAD_DESC": {
+		"en": "Lined clothing. Radiation fills the meter more slowly."
+	},
+	"UPG_AMMO_NAME": {
+		"en": "Ammo pouch"
+	},
+	"UPG_AMMO_DESC": {
+		"en": "Carry more bullets."
+	},
+	"UPG_CURES_NAME": {
+		"en": "Medkit"
+	},
+	"UPG_CURES_DESC": {
+		"en": "Carry more cure doses."
+	},
+	"MELEE_TIER_0": {
+		"en": "Pipe"
+	},
+	"MELEE_TIER_1": {
+		"en": "Machete"
+	},
+	"MELEE_TIER_2": {
+		"en": "Powered blade"
+	},
+	"ARCHIVE_TITLE": {
+		"en": "Archive"
+	},
+	"ARCHIVE_EMPTY": {
+		"en": "No documents yet. Search the levels for papers."
+	},
+	"ARCHIVE_STORY": {
+		"en": "Story intel"
+	},
+	"ARCHIVE_HIDDEN": {
+		"en": "Hidden intel"
+	},
+	"ARCHIVE_FOUND_IN": {
+		"en": "Found in %s"
+	},
+	"ARCHIVE_OPEN": {
+		"en": "E to read"
+	},
+	"ARCHIVE_PROGRESS": {
+		"en": "%s: %d/%d found"
+	},
+	"MAP_TITLE": {
+		"en": "Routes"
+	},
+	"MAP_NOT_MAPPED": {
+		"en": "This route is not mapped yet."
+	},
+	"MAP_CLEARED": {
+		"en": "Cleared. Replay for missed intel and supplies."
+	},
+	"MAP_NEW": {
+		"en": "Unexplored."
+	},
+	"MAP_GO": {
+		"en": "E to head out"
+	},
+	"ACT_1": {
+		"en": "Act 1"
+	},
+	"ACT_2": {
+		"en": "Act 2"
+	},
+	"ACT_3": {
+		"en": "Act 3"
+	},
+	"LEVEL_01_NAME": {
+		"en": "Outer Wall"
+	},
+	"LEVEL_02_NAME": {
+		"en": "Ash Suburbs"
+	},
+	"LEVEL_03_NAME": {
+		"en": "Collapsed Highway"
+	},
+	"LEVEL_04_NAME": {
+		"en": "Metro Tunnels"
+	},
+	"LEVEL_05_NAME": {
+		"en": "Irradiated Factory"
+	},
+	"LEVEL_06_NAME": {
+		"en": "Flooded Docks"
+	},
+	"LEVEL_07_NAME": {
+		"en": "Military Archive"
+	},
+	"LEVEL_08_NAME": {
+		"en": "Kiln Outpost"
+	},
+	"LEVEL_09_NAME": {
+		"en": "The Dead Zone"
+	},
+	"LEVEL_10_NAME": {
+		"en": "Relay Tower"
+	},
+	"RADIO_ACT_1": {
+		"en": "An empty room. Someday, maybe."
+	},
+	"RADIO_ACT_2": {
+		"en": "A bench of salvaged parts."
+	},
+	"RADIO_ACT_3": {
+		"en": "The transmitter hums."
+	},
+	"TOAST_INTEL_FOUND": {
+		"en": "Intel found: %s"
+	},
+	"TOAST_CURES_FULL": {
+		"en": "Cure doses full"
+	},
+	"TOAST_TREATED": {
+		"en": "Treated: full health"
+	},
+	"TOAST_CURE_BOUGHT": {
+		"en": "Cure dose ready"
+	},
+	"TOAST_UPGRADED": {
+		"en": "Upgraded: %s"
+	},
+	"NPC_GUARD_0": {
+		"en": "Outer Wall first. The rats nest in the ruins past the gate."
+	},
+	"NPC_GUARD_1": {
+		"en": "You came back. Most don't, the first time."
+	},
+	"NPC_MEDIC_0": {
+		"en": "Bring food and I'll trade you doses. Radiation won't wait."
+	},
+	"NPC_MEDIC_1": {
+		"en": "Sit. Let me check the count on you."
+	},
+	"NPC_MECHANIC_0": {
+		"en": "Devices. Boards, wires, anything with a chip. I'll make it worth it."
+	},
+	"NPC_MECHANIC_1": {
+		"en": "That pipe won't last. Bring parts and I'll forge you a blade."
+	},
+	"DOC_L01_LOG_TITLE": {
+		"en": "A scavenger's last log"
+	},
+	"DOC_L01_LOG_BODY": {
+		"en": "Day 12 outside. Water filter cracked. Rats in the old post office, more than last week.\n\nFound a cellar under the wall that the ash hasn't touched. Cans. A radio, dead. Someone wrote on the wall down there: RELAY 7 STILL STANDING. No idea what that means.\n\nThe counter clicks faster near the east culvert. I'll go round.\n\nIf you find this, I didn't make it back. Take the cans to Haven. Tell them the wall is crumbling at the north stair."
+	},
+	"DOC_L01_LETTER_TITLE": {
+		"en": "Letter with no address"
+	},
+	"DOC_L01_LETTER_BODY": {
+		"en": "Mira,\n\nThey say the sirens are a drill. Your father doesn't believe it, so we're going down to the shelter tonight with the neighbours.\n\nIf the phones come back, call. If they don't, I'll leave word at the wall. I always leave word.\n\nYour loving mother"
+	}
 }

@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://ui/hud.gd" id="1"]
+[ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="2"]
 
 [node name="HUDLayer" type="CanvasLayer"]
 
@@ -13,3 +14,5 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1")
+
+[node name="PauseMenu" parent="." instance=ExtResource("2")]

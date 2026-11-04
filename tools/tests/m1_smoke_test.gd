@@ -13,6 +13,8 @@ var completed: bool = false
 
 
 func _ready() -> void:
+	SaveManager.save_path = "user://test_save.json"
+	GameState.new_game()
 	level = LEVEL.instantiate()
 	add_child(level)
 	level.set("restart_delay", 9999.0)

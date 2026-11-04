@@ -15,9 +15,10 @@ const BULLET_SCENE: PackedScene = preload("res://player/bullet.tscn")
 @export_group("Gun")
 @export var shoot_cooldown: float = 0.25
 @export var max_ammo: int = 30
-@export var start_ammo: int = 12
 
 var ammo: int = 0
+## Extra damage on every melee hit from the workshop weapon tier.
+var melee_bonus: int = 0
 
 var _combo_index: int = 0
 var _combo_timer: float = 0.0
@@ -29,10 +30,6 @@ var _shoot_cd: float = 0.0
 @onready var melee_shape: CollisionShape2D = $"../MeleePivot/MeleeHitbox/CollisionShape2D"
 @onready var swing: CanvasItem = $"../MeleePivot/Swing"
 @onready var muzzle: Marker2D = $"../MeleePivot/Muzzle"
-
-
-func _ready() -> void:
-	ammo = start_ammo
 
 
 func _physics_process(delta: float) -> void:
@@ -52,7 +49,7 @@ func melee() -> void:
 	if _melee_cd > 0.0:
 		return
 	melee_hitbox.reset_hits()
-	melee_hitbox.damage = melee_damage[_combo_index]
+	melee_hitbox.damage = melee_damage[_combo_index] + melee_bonus
 	melee_hitbox.knockback = melee_knockback[_combo_index]
 	melee_shape.set_deferred("disabled", false)
 	swing.visible = true
@@ -72,6 +69,14 @@ func shoot(aim: Vector2, spawn_parent: Node, body_center: Vector2) -> void:
 	spawn_parent.add_child(bullet)
 	ammo -= 1
 	_shoot_cd = shoot_cooldown
+	ammo_changed.emit(ammo)
+
+
+## Applies workshop upgrades and the carried ammo count.
+func configure(new_max_ammo: int, new_ammo: int, new_melee_bonus: int) -> void:
+	max_ammo = new_max_ammo
+	ammo = clampi(new_ammo, 0, max_ammo)
+	melee_bonus = new_melee_bonus
 	ammo_changed.emit(ammo)
 
 

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/level_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"level_02"
+name_key = "LEVEL_02_NAME"
+act = 1
+scene_path = ""
+map_position = Vector2(0.22, 0.42)

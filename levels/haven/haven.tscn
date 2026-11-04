@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/haven/haven.gd" id="haven"]
+[ext_resource type="Script" path="res://levels/haven/haven_backdrop.gd" id="backdrop"]
+[ext_resource type="PackedScene" path="res://levels/objects/block.tscn" id="block"]
+[ext_resource type="PackedScene" path="res://levels/objects/interactable.tscn" id="inter"]
+[ext_resource type="PackedScene" path="res://levels/haven/npc.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="hud"]
+[ext_resource type="Script" path="res://ui/panels/map_panel.gd" id="map"]
+[ext_resource type="Script" path="res://ui/panels/clinic_panel.gd" id="clinic"]
+[ext_resource type="Script" path="res://ui/panels/workshop_panel.gd" id="workshop"]
+[ext_resource type="Script" path="res://ui/panels/archive_panel.gd" id="archive"]
+
+[node name="Haven" type="Node2D"]
+script = ExtResource("haven")
+
+[node name="Backdrop" type="Node2D" parent="."]
+script = ExtResource("backdrop")
+buildings = Array[Rect2]([Rect2(120, -64, 80, 64), Rect2(250, -72, 92, 72), Rect2(390, -60, 80, 60), Rect2(510, -80, 90, 80)])
+building_colors = Array[Color]([Color(0.42, 0.33, 0.3, 1), Color(0.36, 0.34, 0.31, 1), Color(0.33, 0.31, 0.36, 1), Color(0.3, 0.32, 0.3, 1)])
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="Ground" parent="Terrain" instance=ExtResource("block")]
+size_tiles = Vector2i(40, 4)
+
+[node name="WallLeft" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(-32, -192)
+size_tiles = Vector2i(2, 16)
+
+[node name="WallRight" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(640, -192)
+size_tiles = Vector2i(2, 16)
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Gate" parent="Interactables" instance=ExtResource("inter")]
+position = Vector2(32, 0)
+action = &"map"
+prompt_key = "HAVEN_GATE"
+size = Vector2(40, 40)
+
+[node name="Clinic" parent="Interactables" instance=ExtResource("inter")]
+position = Vector2(160, 0)
+action = &"clinic"
+prompt_key = "HAVEN_CLINIC"
+
+[node name="Workshop" parent="Interactables" instance=ExtResource("inter")]
+position = Vector2(296, 0)
+action = &"workshop"
+prompt_key = "HAVEN_WORKSHOP"
+
+[node name="Archive" parent="Interactables" instance=ExtResource("inter")]
+position = Vector2(430, 0)
+action = &"archive"
+prompt_key = "HAVEN_ARCHIVE"
+
+[node name="Radio" parent="Interactables" instance=ExtResource("inter")]
+position = Vector2(555, 0)
+action = &"radio"
+prompt_key = "HAVEN_RADIO"
+
+[node name="Guard" parent="Interactables" instance=ExtResource("npc")]
+position = Vector2(84, 0)
+action = &"talk"
+prompt_key = "HAVEN_TALK"
+line_prefix = "NPC_GUARD"
+line_count = 2
+body_color = Color(0.4, 0.38, 0.3, 1)
+facing = -1
+
+[node name="Medic" parent="Interactables" instance=ExtResource("npc")]
+position = Vector2(214, 0)
+action = &"talk"
+prompt_key = "HAVEN_TALK"
+line_prefix = "NPC_MEDIC"
+line_count = 2
+body_color = Color(0.72, 0.69, 0.63, 1)
+facing = -1
+
+[node name="Mechanic" parent="Interactables" instance=ExtResource("npc")]
+position = Vector2(358, 0)
+action = &"talk"
+prompt_key = "HAVEN_TALK"
+line_prefix = "NPC_MECHANIC"
+line_count = 2
+body_color = Color(0.54, 0.31, 0.17, 1)
+facing = -1
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(72, 0)
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="MapPanel" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("map")
+
+[node name="ClinicPanel" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("clinic")
+
+[node name="WorkshopPanel" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("workshop")
+
+[node name="ArchivePanel" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("archive")

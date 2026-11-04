@@ -17,7 +17,7 @@ Source of truth: the "Signal — Game Design & Production Plan" doc (Development
 - One script per scene; keep scripts under about 300 lines, split into components when longer.
 - No magic numbers: tuning values are `@export` variables or live in data resources.
 - Systems talk through signals and the EventBus, not by reaching into each other's nodes.
-- Autoloads only for truly global state (Localization, EventBus, GameState, SaveManager, later AudioManager).
+- Autoloads only for truly global state (Localization, EventBus, GameState, SaveManager, SceneLoader, later AudioManager).
 - Short doc comment (`##`) at the top of every script saying what it is for.
 
 ## Scenes and data
@@ -39,6 +39,7 @@ Source of truth: the "Signal — Game Design & Production Plan" doc (Development
 - Intel documents store text by key, not inline in the scene.
 
 ## Testing and quality
+- Tests use their own save file (`SaveManager.save_path`), never the player's save.
 - Run the game after every change; Godot output must show zero errors and zero warnings.
 - Every milestone ends with a playtest checklist that Leran plays through.
 - Target 60 fps on the Acer Swift Go 14 (Arc 140V).

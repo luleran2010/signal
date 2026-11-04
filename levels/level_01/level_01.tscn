@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://levels/objects/radiation_zone.tscn" id="rad"]
 [ext_resource type="PackedScene" path="res://levels/objects/sign.tscn" id="sign"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://levels/objects/intel_pickup.tscn" id="intel"]
 
 [node name="Level01" type="Node2D"]
 script = ExtResource("level")
@@ -84,6 +85,12 @@ color = Color(0.54, 0.31, 0.17, 1)
 [node name="PitPlat" parent="Terrain" instance=ExtResource("block")]
 position = Vector2(1312, -16)
 size_tiles = Vector2i(2, 1)
+one_way = true
+color = Color(0.54, 0.31, 0.17, 1)
+
+[node name="HiddenShelf" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(224, -48)
+size_tiles = Vector2i(3, 1)
 one_way = true
 color = Color(0.54, 0.31, 0.17, 1)
 
@@ -161,6 +168,16 @@ kind = "food"
 [node name="Food3" parent="Pickups" instance=ExtResource("pickup")]
 position = Vector2(1528, -8)
 kind = "food"
+
+[node name="Intel" type="Node2D" parent="."]
+
+[node name="StoryLog" parent="Intel" instance=ExtResource("intel")]
+position = Vector2(1136, -76)
+document_id = &"doc_l01_log"
+
+[node name="HiddenLetter" parent="Intel" instance=ExtResource("intel")]
+position = Vector2(248, -60)
+document_id = &"doc_l01_letter"
 
 [node name="Checkpoints" type="Node2D" parent="."]
 

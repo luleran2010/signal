@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/upgrade_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"melee"
+name_key = "UPG_MELEE_NAME"
+desc_key = "UPG_MELEE_DESC"
+stat = "melee_bonus"
+values = Array[float]([0.0, 1.0, 2.0])
+costs = Array[int]([6, 14])

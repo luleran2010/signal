@@ -1,0 +1,26 @@
+[gd_resource type="Resource" load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://data/game_data.gd" id="s"]
+[ext_resource type="Resource" path="res://data/levels/level_01.tres" id="level_01"]
+[ext_resource type="Resource" path="res://data/levels/level_02.tres" id="level_02"]
+[ext_resource type="Resource" path="res://data/levels/level_03.tres" id="level_03"]
+[ext_resource type="Resource" path="res://data/levels/level_04.tres" id="level_04"]
+[ext_resource type="Resource" path="res://data/levels/level_05.tres" id="level_05"]
+[ext_resource type="Resource" path="res://data/levels/level_06.tres" id="level_06"]
+[ext_resource type="Resource" path="res://data/levels/level_07.tres" id="level_07"]
+[ext_resource type="Resource" path="res://data/levels/level_08.tres" id="level_08"]
+[ext_resource type="Resource" path="res://data/levels/level_09.tres" id="level_09"]
+[ext_resource type="Resource" path="res://data/levels/level_10.tres" id="level_10"]
+[ext_resource type="Resource" path="res://data/upgrades/melee.tres" id="melee"]
+[ext_resource type="Resource" path="res://data/upgrades/health.tres" id="health"]
+[ext_resource type="Resource" path="res://data/upgrades/rad_resist.tres" id="rad_resist"]
+[ext_resource type="Resource" path="res://data/upgrades/ammo_cap.tres" id="ammo_cap"]
+[ext_resource type="Resource" path="res://data/upgrades/cure_cap.tres" id="cure_cap"]
+[ext_resource type="Resource" path="res://data/documents/doc_l01_log.tres" id="doc_l01_log"]
+[ext_resource type="Resource" path="res://data/documents/doc_l01_letter.tres" id="doc_l01_letter"]
+
+[resource]
+script = ExtResource("s")
+levels = Array[Resource]([ExtResource("level_01"), ExtResource("level_02"), ExtResource("level_03"), ExtResource("level_04"), ExtResource("level_05"), ExtResource("level_06"), ExtResource("level_07"), ExtResource("level_08"), ExtResource("level_09"), ExtResource("level_10")])
+upgrades = Array[Resource]([ExtResource("melee"), ExtResource("health"), ExtResource("rad_resist"), ExtResource("ammo_cap"), ExtResource("cure_cap")])
+documents = Array[Resource]([ExtResource("doc_l01_log"), ExtResource("doc_l01_letter")])

@@ -1,26 +1,249 @@
 extends Node
-## Persistent progress: banked resources, upgrades, intel, unlocked levels.
+## Persistent progress: banked resources, upgrades, intel, unlocked levels,
+## and the player's carried health, radiation and ammo between runs.
+## Other autoloads are fetched by path (not global name) so this script parses on its own.
+
+const DATA_PATH := "res://data/game_data.tres"
+const SAVE_VERSION: int = 2
+
+var data: Resource
 
 var food: int = 0
 var devices: int = 0
-var cure_doses: int = 2
+var cure_doses: int = 0
+var ammo: int = 0
+## -1 means full health.
+var player_hp: int = -1
+var player_rad: float = 0.0
 var collected_intel: Array[StringName] = []
-var unlocked_levels: Array[StringName] = [&"level_01"]
+var unlocked_levels: Array[StringName] = []
+var cleared_levels: Array[StringName] = []
+## Upgrade id (String) -> bought tier (int).
 var upgrades: Dictionary = {}
+var current_level: StringName = &""
 
+
+func _init() -> void:
+	data = load(DATA_PATH)
+	new_game()
+
+
+func new_game() -> void:
+	food = 0
+	devices = 0
+	cure_doses = data.start_cures
+	ammo = data.start_ammo
+	player_hp = -1
+	player_rad = 0.0
+	collected_intel.clear()
+	unlocked_levels.assign([&"level_01"])
+	cleared_levels.clear()
+	upgrades = {}
+	current_level = &""
+
+
+# --- Upgrades and stats -------------------------------------------------
+
+func get_upgrade(id: StringName) -> Resource:
+	for u: Resource in data.upgrades:
+		if u.id == id:
+			return u
+	return null
+
+
+func upgrade_tier(id: StringName) -> int:
+	return int(upgrades.get(String(id), 0))
+
+
+func upgrade_cost(id: StringName) -> int:
+	var u: Resource = get_upgrade(id)
+	var tier: int = upgrade_tier(id)
+	return u.costs[tier] if u and tier < u.costs.size() else -1
+
+
+func can_buy_upgrade(id: StringName) -> bool:
+	var cost: int = upgrade_cost(id)
+	return cost >= 0 and devices >= cost
+
+
+func buy_upgrade(id: StringName) -> bool:
+	if not can_buy_upgrade(id):
+		return false
+	devices -= upgrade_cost(id)
+	upgrades[String(id)] = upgrade_tier(id) + 1
+	_changed()
+	return true
+
+
+func stat_value(stat: String) -> float:
+	for u: Resource in data.upgrades:
+		if u.stat == stat:
+			return u.values[mini(upgrade_tier(u.id), u.values.size() - 1)]
+	return 0.0
+
+
+func max_health() -> int:
+	return int(stat_value("max_health"))
+
+
+func max_ammo() -> int:
+	return int(stat_value("max_ammo"))
+
+
+func max_cures() -> int:
+	return int(stat_value("max_cures"))
+
+
+func radiation_resistance() -> float:
+	return stat_value("radiation_resistance")
+
+
+func melee_bonus() -> int:
+	return int(stat_value("melee_bonus"))
+
+
+func current_hp() -> int:
+	return max_health() if player_hp < 0 else mini(player_hp, max_health())
+
+
+# --- Clinic -------------------------------------------------------------
+
+func needs_treatment() -> bool:
+	return current_hp() < max_health() or player_rad > 0.0
+
+
+func buy_treatment() -> bool:
+	if food < data.treatment_cost or not needs_treatment():
+		return false
+	food -= data.treatment_cost
+	player_hp = -1
+	player_rad = 0.0
+	_changed()
+	return true
+
+
+func buy_cure() -> bool:
+	if food < data.cure_cost or cure_doses >= max_cures():
+		return false
+	food -= data.cure_cost
+	cure_doses += 1
+	_changed()
+	return true
+
+
+# --- Intel and levels ---------------------------------------------------
+
+func get_document(id: StringName) -> Resource:
+	for d: Resource in data.documents:
+		if d.id == id:
+			return d
+	return null
+
+
+func has_intel(id: StringName) -> bool:
+	return collected_intel.has(id)
+
+
+func add_intel(id: StringName) -> bool:
+	if has_intel(id) or get_document(id) == null:
+		return false
+	collected_intel.append(id)
+	get_node("/root/EventBus").intel_found.emit(id)
+	_changed()
+	return true
+
+
+func collected_documents() -> Array[Resource]:
+	var out: Array[Resource] = []
+	for d: Resource in data.documents:
+		if has_intel(d.id):
+			out.append(d)
+	return out
+
+
+func level_documents(level_id: StringName) -> Array[Resource]:
+	var out: Array[Resource] = []
+	for d: Resource in data.documents:
+		if d.level_id == level_id:
+			out.append(d)
+	return out
+
+
+func get_level(id: StringName) -> Resource:
+	for l: Resource in data.levels:
+		if l.id == id:
+			return l
+	return null
+
+
+func is_unlocked(id: StringName) -> bool:
+	return unlocked_levels.has(id)
+
+
+func is_cleared(id: StringName) -> bool:
+	return cleared_levels.has(id)
+
+
+## Called when leaving Haven for a level.
+func start_level(id: StringName) -> void:
+	current_level = id
+	ammo = mini(maxi(ammo, data.min_run_ammo), max_ammo())
+
+
+func complete_level(id: StringName, next_id: StringName) -> void:
+	if not cleared_levels.has(id):
+		cleared_levels.append(id)
+	if next_id != &"" and not unlocked_levels.has(next_id):
+		unlocked_levels.append(next_id)
+	_changed()
+
+
+func _changed() -> void:
+	get_node("/root/EventBus").progress_changed.emit()
+
+
+# --- Save data ----------------------------------------------------------
 
 func to_dict() -> Dictionary:
 	return {
-		"food": food, "devices": devices, "cure_doses": cure_doses,
-		"collected_intel": collected_intel, "unlocked_levels": unlocked_levels,
+		"version": SAVE_VERSION,
+		"food": food, "devices": devices, "cure_doses": cure_doses, "ammo": ammo,
+		"player_hp": player_hp, "player_rad": player_rad,
+		"collected_intel": _to_strings(collected_intel),
+		"unlocked_levels": _to_strings(unlocked_levels),
+		"cleared_levels": _to_strings(cleared_levels),
 		"upgrades": upgrades,
 	}
 
 
 func from_dict(d: Dictionary) -> void:
-	food = d.get("food", 0)
-	devices = d.get("devices", 0)
-	cure_doses = d.get("cure_doses", 2)
-	collected_intel.assign(d.get("collected_intel", []))
-	unlocked_levels.assign(d.get("unlocked_levels", ["level_01"]))
-	upgrades = d.get("upgrades", {})
+	new_game()
+	food = int(d.get("food", 0))
+	devices = int(d.get("devices", 0))
+	cure_doses = int(d.get("cure_doses", data.start_cures))
+	ammo = int(d.get("ammo", data.start_ammo))
+	player_hp = int(d.get("player_hp", -1))
+	player_rad = float(d.get("player_rad", 0.0))
+	collected_intel = _to_names(d.get("collected_intel", []))
+	unlocked_levels = _to_names(d.get("unlocked_levels", ["level_01"]))
+	cleared_levels = _to_names(d.get("cleared_levels", []))
+	upgrades = {}
+	var saved: Variant = d.get("upgrades", {})
+	if saved is Dictionary:
+		for k: Variant in saved:
+			upgrades[String(k)] = int(saved[k])
+
+
+func _to_strings(names: Array[StringName]) -> Array[String]:
+	var out: Array[String] = []
+	for n in names:
+		out.append(String(n))
+	return out
+
+
+func _to_names(values: Variant) -> Array[StringName]:
+	var out: Array[StringName] = []
+	if values is Array:
+		for v: Variant in values:
+			out.append(StringName(str(v)))
+	return out

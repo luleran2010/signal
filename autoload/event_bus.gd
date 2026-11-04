@@ -9,3 +9,7 @@ signal checkpoint_reached(checkpoint_id: StringName)
 signal boss_defeated(boss_id: StringName)
 signal radiation_changed(value: float, max_value: float)
 signal level_completed(level_id: StringName)
+## Banked resources, upgrades or carried player state changed (Haven panels refresh on this).
+signal progress_changed
+## Short on-screen notice (already translated text).
+signal toast(text: String)
