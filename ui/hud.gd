@@ -3,7 +3,6 @@ extends Control
 
 const COL_HP := Color("d1452e")
 const COL_HP_EMPTY := Color("2c2a2f")
-const COL_HP_LOST := Color("4a1416")
 const COL_RAD := Color("7fb52a")
 const COL_RAD_BG := Color("1d2e12")
 const COL_TEXT := Color("ddd5c4")
@@ -39,15 +38,10 @@ func _draw() -> void:
 	if _stats.is_empty():
 		return
 	var font: Font = ThemeDB.fallback_font
-	# Health: filled, empty, and segments lost to radiation.
-	for i in int(_stats["base_max_hp"]):
+	# Health segments.
+	for i in int(_stats["max_hp"]):
 		var r := Rect2(6.0 + i * 9.0, 6.0, 7.0, 7.0)
-		var c: Color = COL_HP_EMPTY
-		if i >= int(_stats["max_hp"]):
-			c = COL_HP_LOST
-		elif i < int(_stats["hp"]):
-			c = COL_HP
-		draw_rect(r, c)
+		draw_rect(r, COL_HP if i < int(_stats["hp"]) else COL_HP_EMPTY)
 	# Radiation meter.
 	var bar := Rect2(6.0, 16.0, 43.0, 3.0)
 	draw_rect(bar, COL_RAD_BG)

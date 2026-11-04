@@ -59,6 +59,12 @@ func _run() -> void:
 	_tap("use_cure")
 	await _wait(0.1)
 	_check("cure clears radiation", player.radiation.value < 1.0, "rad=%.1f" % player.radiation.value)
+	player.health.heal_full()
+	var hp_before_rad: int = player.health.current
+	_place(41.0 * T, 16.0)
+	await _wait(3.6)
+	_check("full radiation bar costs 1 health", player.health.current == hp_before_rad - 1, "%d -> %d" % [hp_before_rad, player.health.current])
+	player.radiation.cure()
 
 	# Shooting a husk (and its radiation burst)
 	var target: Node2D = level.get_node("Enemies/Husk1")
@@ -66,8 +72,11 @@ func _run() -> void:
 	if ammo_pickup:
 		ammo_pickup.queue_free()
 	player.health.heal_full()
-	_place(target.global_position.x - 72.0, 0.0)
-	player.facing = 1
+	# Stand on whichever side of the husk is solid ground (GroundMid spans tiles 46-60).
+	var hx: float = target.global_position.x
+	var side: int = -1 if hx - 64.0 > 46.0 * T + 8.0 else 1
+	_place(hx + side * 64.0 - 8.0, 0.0)
+	player.facing = -side
 	await _wait(0.3)
 	var ammo0: int = player.weapons.ammo
 	var husks_before: int = _count_enemies()

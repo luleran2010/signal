@@ -29,6 +29,7 @@ enum State { NORMAL, DODGE, HURT, DEAD, LOCKED }
 @export var invulnerable_time: float = 0.8
 @export var hurt_knockback: Vector2 = Vector2(120.0, -120.0)
 @export var pit_damage: int = 1
+@export var radiation_damage: int = 1
 @export var respawn_delay: float = 0.8
 
 var state: State = State.NORMAL
@@ -59,7 +60,8 @@ func _ready() -> void:
 	hurtbox.hit.connect(_on_hurt)
 	health.changed.connect(func(_c: int, _m: int) -> void: _emit_stats())
 	health.died.connect(_on_died)
-	radiation.changed.connect(_on_radiation_changed)
+	radiation.changed.connect(func(_v: float) -> void: _emit_stats())
+	radiation.overflowed.connect(_on_radiation_overflow)
 	weapons.ammo_changed.connect(func(_a: int) -> void: _emit_stats())
 	_emit_stats.call_deferred()
 
@@ -173,7 +175,8 @@ func _use_cure() -> void:
 	if GameState.cure_doses <= 0 or not radiation.needs_cure():
 		return
 	GameState.cure_doses -= 1
-	radiation.cure_dose()
+	radiation.cure()
+	_emit_stats()
 
 
 # --- Called by level objects -------------------------------------------
@@ -215,8 +218,8 @@ func lock_controls() -> void:
 
 func get_stats() -> Dictionary:
 	return {
-		"hp": health.current, "max_hp": health.effective_max(), "base_max_hp": health.max_health,
-		"rad": radiation.value, "rad_max": radiation.bar_size, "rad_penalty": radiation.penalty,
+		"hp": health.current, "max_hp": health.max_health,
+		"rad": radiation.value, "rad_max": radiation.bar_size,
 		"ammo": weapons.ammo, "cures": GameState.cure_doses, "food": GameState.food, "devices": GameState.devices,
 	}
 
@@ -243,9 +246,10 @@ func _on_hurt(hitbox: Area2D) -> void:
 		_hurt_timer = hurt_time
 
 
-func _on_radiation_changed(_value: float, penalty: int) -> void:
-	health.set_penalty(penalty)
-	_emit_stats()
+## A full radiation bar costs health directly.
+func _on_radiation_overflow(times: int) -> void:
+	if state != State.DEAD:
+		health.take_damage(times * radiation_damage)
 
 
 func _on_died() -> void:
