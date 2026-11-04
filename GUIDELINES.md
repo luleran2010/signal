@@ -1,0 +1,52 @@
+# Signal — Development guidelines
+
+Every change in this project follows these rules. A task is not done until it meets them.
+Source of truth: the "Signal — Game Design & Production Plan" doc (Development guidelines section).
+
+## Workflow and approval
+- Work milestone by milestone. Nothing from a later milestone is built before the current gate is approved.
+- New ideas go into a backlog, not the current milestone. Leran decides when they enter.
+- Each task ends with a short report to Leran: what changed, how to try it, known issues.
+- Story, game feel and visual style changes need Leran's approval; technical choices inside the agreed design do not.
+
+## Code (GDScript)
+- Static typing everywhere (`var speed: float`, typed function signatures).
+  Exception: references to component nodes (Health, Hurtbox, ...) are untyped, because the
+  project avoids `class_name` (global classes break when files are loaded before the editor scans them).
+- Naming: `snake_case` for files, functions and variables; `PascalCase` for classes and nodes; `UPPER_CASE` for constants.
+- One script per scene; keep scripts under about 300 lines, split into components when longer.
+- No magic numbers: tuning values are `@export` variables or live in data resources.
+- Systems talk through signals and the EventBus, not by reaching into each other's nodes.
+- Autoloads only for truly global state (Localization, EventBus, GameState, SaveManager, later AudioManager).
+- Short doc comment (`##`) at the top of every script saying what it is for.
+
+## Scenes and data
+- Every reusable thing is its own scene (player, each enemy, pickups, checkpoints, hazards).
+- Weapons, enemies, upgrades and documents are `Resource` files in `data/`, not hard-coded.
+- Levels are built from shared tiles and scenes; no one-off copies of an enemy with different numbers.
+
+## Art
+- All game art goes through `tools/pixelate.py` and uses only the Signal 32 palette (`art/palette/signal32.gpl`).
+- Sizes: 16 × 16 tiles, player about 32 px tall, backgrounds 320 × 180 per layer.
+- House style: ZavyChroma XL + pixel-art-xl LoRA + Hyper-SDXL 8-step LoRA.
+- Every generated asset records its checkpoint, prompt and seed (saved workflow JSON).
+- Raw AI output stays in `tools/art_tests/raw/` and is not committed; only processed art goes in `art/`.
+- File names: `type_name_variant.png`, e.g. `enemy_ash_rat_run.png`, `bg_level01_far.png`.
+- No text baked into images.
+
+## Text and localization
+- All player-facing text uses translation keys (`tr("HUD_LEVEL_CLEAR")`) defined in `localization/strings.json`, English first.
+- Intel documents store text by key, not inline in the scene.
+
+## Testing and quality
+- Run the game after every change; Godot output must show zero errors and zero warnings.
+- Every milestone ends with a playtest checklist that Leran plays through.
+- Target 60 fps on the Acer Swift Go 14 (Arc 140V).
+
+## Version control
+- Git commit after each finished task, with a clear message (`player: add dodge roll`).
+- `.godot/`, raw AI output and exports are never committed.
+- A tagged commit at each approved gate (`m0-approved`, `m1-approved`).
+
+## Assets and licences
+- Any outside asset (sound, music, font) must be CC0 or similarly free for this use, recorded in `CREDITS.md` with its source.

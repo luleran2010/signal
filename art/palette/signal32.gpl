@@ -1,0 +1,36 @@
+GIMP Palette
+Name: Signal 32
+Columns: 8
+#
+ 14  14  18	ink
+ 28  27  33	shadow
+ 44  42  47	ash 1
+ 63  60  62	ash 2
+ 87  82  79	ash 3
+115 108 101	ash 4
+149 141 130	ash 5
+185 176 161	ash 6
+221 213 196	bone
+ 42  26  22	rust 1
+ 70  39  29	rust 2
+102  58  38	rust 3
+138  79  44	rust 4
+176 106  53	rust 5
+209 142  74	amber
+232 185 110	pale amber
+ 59  42  51	dusk 1
+ 94  63  66	dusk 2
+140  97  82	dusk 3
+196 139  94	sunset
+240 210 154	sky glow
+ 30  38  48	steel 1
+ 47  61  74	steel 2
+ 74  93 107	steel 3
+122 143 154	steel 4
+ 29  46  18	rad 1
+ 63 107  28	rad 2
+127 181  42	rad 3
+200 240  90	rad glow
+ 74  20  22	blood 1
+140  36  33	blood 2
+209  69  46	warning

@@ -1,0 +1,11 @@
+# Godot
+.godot/
+/android/
+*.translation
+
+# Exports
+/build/
+
+# Raw AI output (only processed art is committed)
+tools/art_tests/raw/
+*.tmp
