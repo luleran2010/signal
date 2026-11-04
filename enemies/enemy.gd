@@ -1,5 +1,7 @@
 extends CharacterBody2D
 ## Base enemy: patrols, chases the player when close, takes hits, staggers, dies, may drop loot.
+## A little randomness (own pace, a pause and a random turn after losing the player, occasional
+## patrol turns) keeps enemies that chased together from walking around as one stack.
 ## Enemy types extend this script and override _on_death() for special behaviour.
 
 @export_group("Movement")
@@ -12,6 +14,19 @@ extends CharacterBody2D
 @export var wall_check_distance: float = 8.0
 @export var ledge_check_offset: float = 6.0
 
+@export_group("Variety")
+## Each enemy's patrol speed is scaled by a random factor in 1 ± this.
+@export_range(0.0, 0.5) var patrol_speed_variation: float = 0.25
+## Each enemy's chase speed is scaled by a random factor in 1 ± this.
+@export_range(0.0, 0.5) var chase_speed_variation: float = 0.1
+## After losing sight of the player: pause for a random time in this range (seconds)...
+@export var lost_pause: Vector2 = Vector2(0.2, 1.2)
+## ...then turn around with this chance.
+@export_range(0.0, 1.0) var lost_turn_chance: float = 0.5
+## While patrolling, consider turning around after a random time in this range (seconds).
+@export var patrol_turn_interval: Vector2 = Vector2(2.5, 6.0)
+@export_range(0.0, 1.0) var patrol_turn_chance: float = 0.5
+
 @export_group("Hits")
 @export_range(0.0, 1.0) var knockback_resistance: float = 0.0
 @export var stagger_time: float = 0.2
@@ -23,6 +38,11 @@ extends CharacterBody2D
 
 var direction: int = -1
 var _stagger: float = 0.0
+var _patrol_factor: float = 1.0
+var _chase_factor: float = 1.0
+var _was_chasing: bool = false
+var _pause: float = 0.0
+var _turn_timer: float = 0.0
 
 @onready var health = $Health
 @onready var hurtbox = $Hurtbox
@@ -33,6 +53,9 @@ var _stagger: float = 0.0
 
 func _ready() -> void:
 	add_to_group("enemies")
+	_patrol_factor = randf_range(1.0 - patrol_speed_variation, 1.0 + patrol_speed_variation)
+	_chase_factor = randf_range(1.0 - chase_speed_variation, 1.0 + chase_speed_variation)
+	_turn_timer = randf_range(patrol_turn_interval.x, patrol_turn_interval.y)
 	hurtbox.hit.connect(_on_hit)
 	health.died.connect(_on_died)
 
@@ -43,16 +66,30 @@ func _physics_process(delta: float) -> void:
 		_stagger -= delta
 		velocity.x = move_toward(velocity.x, 0.0, 400.0 * delta)
 	else:
-		_move()
+		_move(delta)
 	move_and_slide()
 	visual.scale.x = direction
 
 
-func _move() -> void:
+func _move(delta: float) -> void:
 	var player: Node2D = get_tree().get_first_node_in_group("player") as Node2D
 	var chasing: bool = player != null and _can_see(player)
 	if chasing:
+		_was_chasing = true
+		_pause = 0.0
 		direction = 1 if player.global_position.x > global_position.x else -1
+	else:
+		if _was_chasing:
+			_lost_player()
+		if _pause > 0.0:
+			_pause -= delta
+			velocity.x = move_toward(velocity.x, 0.0, 400.0 * delta)
+			return
+		_turn_timer -= delta
+		if _turn_timer <= 0.0:
+			_turn_timer = randf_range(patrol_turn_interval.x, patrol_turn_interval.y)
+			if randf() < patrol_turn_chance:
+				direction *= -1
 	_update_rays()
 	var blocked: bool = wall_ray.is_colliding() or (is_on_floor() and not ledge_ray.is_colliding())
 	if blocked and not chasing:
@@ -62,7 +99,16 @@ func _move() -> void:
 	if blocked:
 		velocity.x = 0.0  # chasing up to an edge: wait there
 	else:
-		velocity.x = direction * (chase_speed if chasing else move_speed)
+		velocity.x = direction * (chase_speed * _chase_factor if chasing else move_speed * _patrol_factor)
+
+
+## Lost sight of the player: stop for a moment, then maybe turn, so a group doesn't move as one.
+func _lost_player() -> void:
+	_was_chasing = false
+	_pause = randf_range(lost_pause.x, lost_pause.y)
+	if randf() < lost_turn_chance:
+		direction *= -1
+	_turn_timer = randf_range(patrol_turn_interval.x, patrol_turn_interval.y)
 
 
 func _can_see(player: Node2D) -> bool:

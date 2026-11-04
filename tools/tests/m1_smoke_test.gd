@@ -143,6 +143,29 @@ func _run() -> void:
 	_check("pit respawns at checkpoint", absf(player.global_position.x - (48.0 * T + 8.0)) < 24.0, "x=%.1f" % player.global_position.x)
 	_check("pit costs one health", player.health.current == hp0 - 1, "%d -> %d" % [hp0, player.health.current])
 
+	# A stack of rats that loses the player spreads out instead of moving as one
+	var stack: Array[Node2D] = []
+	for i in 4:
+		var r: Node2D = load("res://enemies/ash_rat/ash_rat.tscn").instantiate()
+		r.position = Vector2(300.0, 0.0)
+		r.set("drop_chance", 0.0)
+		level.add_child(r)
+		stack.append(r)
+	_place(15.0 * T, 0.0)
+	await _wait(0.4)
+	_place(2.0 * T, 0.0)
+	await _wait(3.0)
+	var xs: Array[float] = []
+	for r in stack:
+		if is_instance_valid(r):
+			xs.append(r.global_position.x)
+	var spread: float = xs.max() - xs.min() if xs.size() > 1 else 0.0
+	_check("rats spread out after losing the player", spread > 12.0, "spread=%.1f px" % spread)
+	for r in stack:
+		if is_instance_valid(r):
+			r.queue_free()
+	player.health.heal_full()
+
 	# Enemies can't walk into the exit
 	var walker: Node2D = load("res://enemies/husk/husk.tscn").instantiate()
 	walker.position = Vector2(1530.0, 0.0)
