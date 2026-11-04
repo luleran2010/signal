@@ -19,6 +19,7 @@ move_speed = 12.0
 chase_speed = 24.0
 detect_range = 110.0
 knockback_resistance = 0.6
+corpse_time = 0.15
 drop_kind = "devices"
 drop_chance = 0.5
 drop_scene = ExtResource("5")

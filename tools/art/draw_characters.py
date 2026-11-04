@@ -33,12 +33,21 @@ def characters() -> dict:
     return {
         "player": ((draw_player.W, draw_player.H),
                    {k: (p[k], fps, loop) for k, (fps, loop) in player_fps.items()}),
-        "ash_rat": ((draw_enemies.RAT_W, draw_enemies.RAT_H), {"run": (e["rat_run"], 10, True)}),
-        "husk": ((draw_enemies.HUSK_W, draw_enemies.HUSK_H), {"walk": (e["husk_walk"], 6, True)}),
+        "ash_rat": ((draw_enemies.RAT_W, draw_enemies.RAT_H), {"run": (e["rat_run"], 10, True), "die": (e["rat_die"], 10, False)}),
+        "husk": ((draw_enemies.HUSK_W, draw_enemies.HUSK_H), {"walk": (e["husk_walk"], 6, True), "die": (e["husk_die"], 10, False)}),
         "guard": ((draw_residents.W, draw_residents.H), {"idle": (r["guard_idle"], 2, True)}),
         "medic": ((draw_residents.W, draw_residents.H), {"idle": (r["medic_idle"], 2, True)}),
         "mechanic": ((draw_residents.W, draw_residents.H), {"idle": (r["mechanic_idle"], 2, True)}),
     }
+
+
+def _existing_uid(path: Path) -> str:
+    """Keep the UID Godot assigned to an existing resource, so scenes referencing it stay valid."""
+    if path.exists():
+        first = path.read_text().split("\n", 1)[0]
+        if 'uid="' in first:
+            return ' uid="' + first.split('uid="')[1].split('"')[0] + '"'
+    return ""
 
 
 def write_sheet(name: str, size: tuple, anims: dict, out: Path = OUT) -> None:
@@ -59,7 +68,8 @@ def write_sheet(name: str, size: tuple, anims: dict, out: Path = OUT) -> None:
     out.mkdir(parents=True, exist_ok=True)
     sheet.save(out / f"{name}.png")
     res_dir = "res://" + out.relative_to(ROOT).as_posix()
-    tres = (f'[gd_resource type="SpriteFrames" load_steps={len(subs) + 2} format=3]\n\n'
+    uid = _existing_uid(out / f"{name}_frames.tres")
+    tres = (f'[gd_resource type="SpriteFrames" load_steps={len(subs) + 2} format=3{uid}]\n\n'
             f'[ext_resource type="Texture2D" path="{res_dir}/{name}.png" id="sheet"]\n\n'
             + "\n".join(subs) + f'\n[resource]\nanimations = [{", ".join(entries)}]\n')
     (out / f"{name}_frames.tres").write_text(tres)
