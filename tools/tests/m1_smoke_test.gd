@@ -56,12 +56,27 @@ func _run() -> void:
 	for h in pair:
 		if is_instance_valid(h):
 			h.queue_free()
+	# A rat right in front of the player dies to one swing (rats are small)
+	_place(4.0 * T, 0.0)
+	player.facing = 1
+	await _wait(0.4)
+	var rat: Node2D = load("res://enemies/ash_rat/ash_rat.tscn").instantiate()
+	rat.position = Vector2(player.global_position.x + 16.0, 0.0)
+	rat.set("move_speed", 0.0)
+	rat.set("chase_speed", 0.0)
+	rat.set("drop_chance", 0.0)
+	level.add_child(rat)
+	await _wait(0.1)
+	_tap("melee")
+	await _wait(0.3)
+	_check("melee reaches a rat", not is_instance_valid(rat), "")
 
 	# Melee vs rats
 	_place(26.0 * T, 0.0)
 	await _wait(0.6)
 	await _shot("02_rats")
 	var rats_before: int = _count_enemies()
+	player.health.heal_full()
 	for i in 14:
 		_tap("melee")
 		await _wait(0.2)
@@ -74,15 +89,18 @@ func _run() -> void:
 	var rad: float = player.radiation.value
 	_check("radiation rises in pool", rad > 20.0, "rad=%.1f" % rad)
 	await _shot("04_radiation")
-	_place(48.0 * T, 0.0)
+	_place(6.0 * T, 0.0)  # empty start area, away from enemies
 	await _wait(0.3)
 	player.health.heal_full()
 	player.health.take_damage(1)
 	var hp_hurt: int = player.health.current
 	_tap("use_cure")
 	await _wait(0.1)
-	_check("cure clears radiation", player.radiation.value < 1.0, "rad=%.1f" % player.radiation.value)
-	_check("cure restores 1 health", player.health.current == hp_hurt + 1, "%d -> %d" % [hp_hurt, player.health.current])
+	_check("cure at >=50% radiation clears it", player.radiation.value < 1.0, "rad=%.1f" % player.radiation.value)
+	_check("...and does not heal", player.health.current == hp_hurt, "%d -> %d" % [hp_hurt, player.health.current])
+	_tap("use_cure")
+	await _wait(0.1)
+	_check("cure below 50% heals 1", player.health.current == hp_hurt + 1, "%d -> %d" % [hp_hurt, player.health.current])
 	player.health.heal_full()
 	var hp_before_rad: int = player.health.current
 	_place(41.0 * T, 16.0)

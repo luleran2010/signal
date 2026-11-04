@@ -14,7 +14,7 @@ size = Vector2(10, 28)
 size = Vector2(10, 26)
 
 [sub_resource type="RectangleShape2D" id="melee"]
-size = Vector2(20, 18)
+size = Vector2(20, 22)
 
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
@@ -79,7 +79,7 @@ script = ExtResource("5")
 max_hits = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MeleePivot/MeleeHitbox"]
-position = Vector2(14, -14)
+position = Vector2(14, -12)
 shape = SubResource("melee")
 disabled = true
 
@@ -88,7 +88,7 @@ visible = false
 offset_left = 5.0
 offset_top = -22.0
 offset_right = 24.0
-offset_bottom = -8.0
+offset_bottom = -2.0
 mouse_filter = 2
 color = Color(0.87, 0.84, 0.77, 0.6)
 

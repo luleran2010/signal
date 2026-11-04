@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" path="res://levels/objects/pickup.tscn" id="5"]
 
 [sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(12, 6)
+size = Vector2(16, 10)
 
 [node name="AshRat" type="CharacterBody2D"]
 collision_layer = 4
@@ -21,23 +21,23 @@ drop_chance = 0.25
 drop_scene = ExtResource("5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -3.0)
+position = Vector2(0, -5.0)
 shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
 
 [node name="Body" type="ColorRect" parent="Visual"]
-offset_left = -6.0
-offset_top = -6
-offset_right = 6.0
+offset_left = -8.0
+offset_top = -10.0
+offset_right = 8.0
 mouse_filter = 2
 color = Color(0.4, 0.23, 0.15, 1)
 
 [node name="Eye" type="ColorRect" parent="Visual"]
-offset_left = 3
-offset_top = -5
-offset_right = 5
-offset_bottom = -3
+offset_left = 4.0
+offset_top = -8.0
+offset_right = 7.0
+offset_bottom = -5.0
 mouse_filter = 2
 color = Color(0.82, 0.27, 0.18, 1)
 
@@ -51,7 +51,7 @@ collision_mask = 8
 script = ExtResource("3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
-position = Vector2(0, -3.0)
+position = Vector2(0, -5.0)
 shape = SubResource("body")
 
 [node name="ContactHitbox" type="Area2D" parent="."]
@@ -62,15 +62,15 @@ damage = 1
 knockback = 120.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox"]
-position = Vector2(0, -3.0)
+position = Vector2(0, -5.0)
 shape = SubResource("body")
 
 [node name="WallRay" type="RayCast2D" parent="."]
-position = Vector2(0, -3.0)
-target_position = Vector2(8, 0)
+position = Vector2(0, -5.0)
+target_position = Vector2(10, 0)
 collision_mask = 1
 
 [node name="LedgeRay" type="RayCast2D" parent="."]
-position = Vector2(6, -1)
+position = Vector2(8, -1)
 target_position = Vector2(0, 6)
 collision_mask = 129
