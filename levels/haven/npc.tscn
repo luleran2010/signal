@@ -5,3 +5,6 @@
 [node name="Npc" type="Area2D"]
 script = ExtResource("1")
 size = Vector2(28, 32)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+offset = Vector2(0, -20)

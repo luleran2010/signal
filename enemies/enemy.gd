@@ -49,6 +49,7 @@ var _turn_timer: float = 0.0
 @onready var visual: Node2D = $Visual
 @onready var wall_ray: RayCast2D = $WallRay
 @onready var ledge_ray: RayCast2D = $LedgeRay
+@onready var sprite: AnimatedSprite2D = get_node_or_null("Visual/Sprite") as AnimatedSprite2D
 
 
 func _ready() -> void:
@@ -69,6 +70,8 @@ func _physics_process(delta: float) -> void:
 		_move(delta)
 	move_and_slide()
 	visual.scale.x = direction
+	if sprite:  # step in time with the actual speed; freeze mid-stride when stopped
+		sprite.speed_scale = clampf(absf(velocity.x) / maxf(move_speed, 1.0), 0.0, 2.0)
 
 
 func _move(delta: float) -> void:

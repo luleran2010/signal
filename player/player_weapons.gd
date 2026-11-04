@@ -2,6 +2,10 @@ extends Node
 ## Player weapons: 3-hit melee combo and pistol. Lives on the Player as the "Weapons" node.
 
 signal ammo_changed(ammo: int)
+## A melee swing started (the sprite plays its swing).
+signal meleed
+## A bullet was fired in `aim` direction.
+signal shot(aim: Vector2)
 
 const BULLET_SCENE: PackedScene = preload("res://player/bullet.tscn")
 
@@ -57,6 +61,7 @@ func melee() -> void:
 	_melee_cd = melee_active_time + melee_cooldown
 	_combo_index = (_combo_index + 1) % melee_damage.size()
 	_combo_timer = combo_window
+	meleed.emit()
 
 
 ## Fires one bullet in `aim` direction. `body_center` is used when shooting straight up or down.
@@ -70,6 +75,7 @@ func shoot(aim: Vector2, spawn_parent: Node, body_center: Vector2) -> void:
 	ammo -= 1
 	_shoot_cd = shoot_cooldown
 	ammo_changed.emit(ammo)
+	shot.emit(aim)
 
 
 ## Applies workshop upgrades and the carried ammo count.
