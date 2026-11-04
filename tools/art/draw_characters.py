@@ -41,7 +41,7 @@ def characters() -> dict:
     }
 
 
-def write_sheet(name: str, size: tuple, anims: dict) -> None:
+def write_sheet(name: str, size: tuple, anims: dict, out: Path = OUT) -> None:
     fw, fh = size
     cols = max(len(fr) for fr, _, _ in anims.values())
     sheet = Image.new("RGBA", (fw * cols, fh * len(anims)))
@@ -56,13 +56,14 @@ def write_sheet(name: str, size: tuple, anims: dict) -> None:
             refs.append(f'{{\n"duration": 1.0,\n"texture": SubResource("{sid}")\n}}')
         entries.append(f'{{\n"frames": [{", ".join(refs)}],\n"loop": {"true" if loop else "false"},\n'
                        f'"name": &"{anim}",\n"speed": {float(fps)}\n}}')
-    OUT.mkdir(parents=True, exist_ok=True)
-    sheet.save(OUT / f"{name}.png")
+    out.mkdir(parents=True, exist_ok=True)
+    sheet.save(out / f"{name}.png")
+    res_dir = "res://" + out.relative_to(ROOT).as_posix()
     tres = (f'[gd_resource type="SpriteFrames" load_steps={len(subs) + 2} format=3]\n\n'
-            f'[ext_resource type="Texture2D" path="res://art/characters/{name}.png" id="sheet"]\n\n'
+            f'[ext_resource type="Texture2D" path="{res_dir}/{name}.png" id="sheet"]\n\n'
             + "\n".join(subs) + f'\n[resource]\nanimations = [{", ".join(entries)}]\n')
-    (OUT / f"{name}_frames.tres").write_text(tres)
-    print(f"wrote art/characters/{name}.png {sheet.size} + {name}_frames.tres ({len(subs)} frames)")
+    (out / f"{name}_frames.tres").write_text(tres)
+    print(f"wrote {out.relative_to(ROOT).as_posix()}/{name}.png {sheet.size} + {name}_frames.tres ({len(subs)} frames)")
 
 
 def main() -> None:

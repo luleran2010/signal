@@ -32,8 +32,12 @@ var _shoot_cd: float = 0.0
 
 @onready var melee_hitbox = $"../MeleePivot/MeleeHitbox"
 @onready var melee_shape: CollisionShape2D = $"../MeleePivot/MeleeHitbox/CollisionShape2D"
-@onready var swing: CanvasItem = $"../MeleePivot/Swing"
+@onready var swing: AnimatedSprite2D = $"../MeleePivot/Swing"
 @onready var muzzle: Marker2D = $"../MeleePivot/Muzzle"
+
+
+func _ready() -> void:
+	swing.animation_finished.connect(func() -> void: swing.visible = false)
 
 
 func _physics_process(delta: float) -> void:
@@ -44,7 +48,6 @@ func _physics_process(delta: float) -> void:
 		_melee_timer -= delta
 		if _melee_timer <= 0.0:
 			melee_shape.set_deferred("disabled", true)
-			swing.visible = false
 	if _combo_timer <= 0.0:
 		_combo_index = 0
 
@@ -56,7 +59,10 @@ func melee() -> void:
 	melee_hitbox.damage = melee_damage[_combo_index] + melee_bonus
 	melee_hitbox.knockback = melee_knockback[_combo_index]
 	melee_shape.set_deferred("disabled", false)
+	# Swing smear for this combo hit (swing_1..swing_3); hides itself when it finishes.
 	swing.visible = true
+	swing.play(StringName("swing_%d" % (mini(_combo_index, 2) + 1)))
+	swing.frame = 0
 	_melee_timer = melee_active_time
 	_melee_cd = melee_active_time + melee_cooldown
 	_combo_index = (_combo_index + 1) % melee_damage.size()
