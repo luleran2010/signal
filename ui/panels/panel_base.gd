@@ -14,6 +14,8 @@ const COL_GOOD := Color("7fb52a")
 ## Ignore activations for a moment after opening, so the key that opened the panel doesn't use it.
 @export var input_grace: float = 0.15
 @export var list_width: float = 112.0
+## Small illustration shown at the top of the detail area (art/ui/vignette_*.png).
+@export var vignette: Texture2D
 
 var title_label: Label
 var list_box: VBoxContainer
@@ -135,6 +137,11 @@ func clear_detail() -> void:
 	for c in detail_box.get_children():
 		detail_box.remove_child(c)
 		c.queue_free()
+	if vignette:
+		var pic := TextureRect.new()
+		pic.texture = vignette
+		pic.stretch_mode = TextureRect.STRETCH_KEEP
+		detail_box.add_child(pic)
 
 
 ## Adds a wrapped label to the detail area and returns it.

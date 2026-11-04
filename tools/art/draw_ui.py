@@ -95,6 +95,36 @@ def build(grid: str) -> Image.Image:
     return img
 
 
+def panel_frame() -> Image.Image:
+    """24x24 nine-patch (8 px margins): riveted, slightly rusted metal plate around a dark inside."""
+    n = 24
+    img = Image.new("RGBA", (n, n), (20, 19, 22, 255))
+    px = img.load()
+    plate, light, dark, rust = C["a"], (87, 82, 79), C["s"], C["W"]
+    for y in range(n):
+        for x in range(n):
+            edge = min(x, y, n - 1 - x, n - 1 - y)
+            if edge == 0:
+                px[x, y] = C["k"] + (255,)
+            elif edge <= 4:
+                c = plate
+                if x == edge or y == edge:
+                    c = light  # lit top/left of the plate
+                if x == n - 1 - edge or y == n - 1 - edge:
+                    c = dark  # shaded bottom/right
+                if (x * 7 + y * 13) % 17 == 0 and 1 < edge < 4:
+                    c = rust
+                px[x, y] = c + (255,)
+            elif edge == 5:
+                px[x, y] = C["k"] + (255,)  # inner groove
+    for cx, cy in ((2, 2), (n - 4, 2), (2, n - 4), (n - 4, n - 4)):
+        px[cx, cy] = C["l"] + (255,)
+        px[cx + 1, cy] = C["g"] + (255,)
+        px[cx, cy + 1] = C["g"] + (255,)
+        px[cx + 1, cy + 1] = C["k"] + (255,)
+    return img
+
+
 def main() -> None:
     for name, grid in SPRITES.items():
         img = build(grid)
@@ -102,6 +132,9 @@ def main() -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         img.save(path)
         print("wrote", path.relative_to(ROOT), img.size)
+    frame = panel_frame()
+    frame.save(ROOT / "art/ui/ui_panel.png")
+    print("wrote art/ui/ui_panel.png", frame.size)
     # The reached flag is the same drawing with the cloth recoloured to radiation-free green.
     off = Image.open(ROOT / "art/sprites/flag_off.png")
     swap = {C["R"]: C["G"], C["r"]: C["m"], C["d"]: (29, 46, 18)}

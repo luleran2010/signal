@@ -19,6 +19,9 @@
 [ext_resource type="Texture2D" path="res://art/haven/haven_workshop.png" id="b_workshop"]
 [ext_resource type="Texture2D" path="res://art/haven/haven_archive.png" id="b_archive"]
 [ext_resource type="Texture2D" path="res://art/haven/haven_radio.png" id="b_radio"]
+[ext_resource type="Texture2D" path="res://art/ui/vignette_clinic.png" id="v_clinic"]
+[ext_resource type="Texture2D" path="res://art/ui/vignette_workshop.png" id="v_workshop"]
+[ext_resource type="Texture2D" path="res://art/ui/vignette_archive.png" id="v_archive"]
 
 [node name="Haven" type="Node2D"]
 script = ExtResource("haven")
@@ -153,6 +156,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("clinic")
+vignette = ExtResource("v_clinic")
 
 [node name="WorkshopPanel" type="Control" parent="UI"]
 layout_mode = 3
@@ -160,6 +164,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("workshop")
+vignette = ExtResource("v_workshop")
 
 [node name="ArchivePanel" type="Control" parent="UI"]
 layout_mode = 3
@@ -167,3 +172,4 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("archive")
+vignette = ExtResource("v_archive")

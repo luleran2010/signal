@@ -1,6 +1,12 @@
 @tool
 extends "res://levels/objects/sized_area.gd"
-## End of the level: locks the player and announces completion.
+## End of the level: a breach in the wall with a lamp. Locks the player and announces completion.
+
+## Drawn bottom-right aligned in the trigger area, so it can sit against the level's end wall.
+@export var sprite: Texture2D = preload("res://art/sprites/level_exit.png"):
+	set(value):
+		sprite = value
+		queue_redraw()
 
 var _done: bool = false
 
@@ -23,4 +29,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 func _draw() -> void:
 	super()
-	draw_rect(Rect2(Vector2.ZERO, size), Color(0.78, 0.94, 0.35, 0.8), false, 1.0)
+	if sprite:
+		draw_texture(sprite, Vector2(size.x - sprite.get_width(), size.y - sprite.get_height()))
+	else:
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0.78, 0.94, 0.35, 0.8), false, 1.0)
