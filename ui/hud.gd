@@ -7,14 +7,25 @@ const COL_RAD := Color("7fb52a")
 const COL_RAD_BG := Color("1d2e12")
 const COL_TEXT := Color("ddd5c4")
 const COL_SHADOW := Color("0e0e12")
+const COL_RAD_HOT := Color("c8f05a")
+const HEART_FULL: Texture2D = preload("res://art/ui/ui_heart_full.png")
+const HEART_EMPTY: Texture2D = preload("res://art/ui/ui_heart_empty.png")
+const RAD_ICON: Texture2D = preload("res://art/ui/ui_rad.png")
+const ICON_AMMO: Texture2D = preload("res://art/sprites/item_ammo.png")
+const ICON_CURE: Texture2D = preload("res://art/sprites/item_cure.png")
+const ICON_FOOD: Texture2D = preload("res://art/sprites/item_food.png")
+const ICON_DEVICES: Texture2D = preload("res://art/sprites/item_devices.png")
 
 @export var font_size: int = 8
 @export var toast_time: float = 2.5
+## Radiation share at which the bar starts to flash.
+@export_range(0.0, 1.0) var rad_warning: float = 0.75
 
 var _stats: Dictionary = {}
 var _message: String = ""
 var _toasts: Array[String] = []
 var _toast_timer: float = 0.0
+var _time: float = 0.0
 
 
 func _ready() -> void:
@@ -41,6 +52,9 @@ func _on_toast(text: String) -> void:
 
 
 func _process(delta: float) -> void:
+	_time += delta
+	if _is_rad_warning():
+		queue_redraw()
 	if _toasts.is_empty():
 		return
 	_toast_timer -= delta
@@ -59,21 +73,30 @@ func _draw() -> void:
 	if _stats.is_empty():
 		return
 	var font: Font = get_theme_default_font()
-	# Health segments.
+	# Health hearts.
 	for i in int(_stats["max_hp"]):
-		var r := Rect2(6.0 + i * 9.0, 6.0, 7.0, 7.0)
-		draw_rect(r, COL_HP if i < int(_stats["hp"]) else COL_HP_EMPTY)
-	# Radiation meter.
-	var bar := Rect2(6.0, 16.0, 43.0, 3.0)
-	draw_rect(bar, COL_RAD_BG)
-	var fill: float = float(_stats["rad"]) / float(_stats["rad_max"])
-	draw_rect(Rect2(bar.position, Vector2(bar.size.x * fill, bar.size.y)), COL_RAD)
-	# Counters.
-	_text(font, Vector2(6.0, 30.0), "%s %d" % [tr("HUD_AMMO"), _stats["ammo"]])
-	_text(font, Vector2(6.0, 40.0), "%s %d" % [tr("HUD_CURE"), _stats["cures"]])
-	var res: String = "%s %d   %s %d" % [tr("HUD_FOOD"), _stats["food"], tr("HUD_DEVICES"), _stats["devices"]]
-	var w: float = font.get_string_size(res, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-	_text(font, Vector2(size.x - w - 6.0, 12.0), res)
+		draw_texture(HEART_FULL if i < int(_stats["hp"]) else HEART_EMPTY, Vector2(6.0 + i * 8.0, 6.0))
+	# Radiation: hazard icon and a framed bar that flashes when nearly full.
+	draw_texture(RAD_ICON, Vector2(6.0, 14.0))
+	var frame := Rect2(15.0, 15.0, 42.0, 5.0)
+	draw_rect(frame, COL_SHADOW)
+	var inner := frame.grow(-1.0)
+	draw_rect(inner, COL_RAD_BG)
+	var fill: float = clampf(float(_stats["rad"]) / float(_stats["rad_max"]), 0.0, 1.0)
+	var hot: bool = _is_rad_warning() and int(_time * 6.0) % 2 == 0
+	draw_rect(Rect2(inner.position, Vector2(roundf(inner.size.x * fill), inner.size.y)), COL_RAD_HOT if hot else COL_RAD)
+	# Carried counters with item icons.
+	_icon_count(font, ICON_AMMO, Vector2(4.0, 23.0), int(_stats["ammo"]))
+	_icon_count(font, ICON_CURE, Vector2(4.0, 37.0), int(_stats["cures"]))
+	# Banked resources, top right.
+	var dev_text: String = str(_stats["devices"])
+	var food_text: String = str(_stats["food"])
+	var dw: float = font.get_string_size(dev_text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	var fw: float = font.get_string_size(food_text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	var x: float = size.x - 4.0 - dw - 15.0
+	_icon_count(font, ICON_DEVICES, Vector2(x, 3.0), int(_stats["devices"]))
+	x -= fw + 15.0 + 6.0
+	_icon_count(font, ICON_FOOD, Vector2(x, 3.0), int(_stats["food"]))
 	if not _toasts.is_empty():
 		var t: String = _toasts[0]
 		var tw: float = font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
@@ -84,6 +107,15 @@ func _draw() -> void:
 	if _message != "":
 		var mw: float = font.get_string_size(_message, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size * 2).x
 		_text(font, Vector2((size.x - mw) * 0.5, size.y * 0.45), _message, font_size * 2)
+
+
+func _icon_count(font: Font, icon: Texture2D, pos: Vector2, value: int) -> void:
+	draw_texture(icon, pos)
+	_text(font, pos + Vector2(15.0, 10.0), str(value))
+
+
+func _is_rad_warning() -> bool:
+	return not _stats.is_empty() and float(_stats["rad"]) >= float(_stats["rad_max"]) * rad_warning
 
 
 func _text(font: Font, pos: Vector2, text: String, fsize: int = -1) -> void:

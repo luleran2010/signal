@@ -3,6 +3,7 @@ extends Area2D
 ## Tutorial sign: shows a translated hint above it while the player is near.
 
 const UiFont = preload("res://ui/ui_font.gd")
+const POST: Texture2D = preload("res://art/sprites/sign_post.png")
 
 @export var text_key: String = "SIGN_MOVE"
 @export var font_size: int = 8
@@ -31,8 +32,7 @@ func _set_showing(body: Node2D, value: bool) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(-1.0, -12.0, 2.0, 12.0), Color("736c65"))
-	draw_rect(Rect2(-6.0, -16.0, 12.0, 6.0), Color("b9b0a1"))
+	draw_texture(POST, Vector2(-6.0, -12.0))
 	if not (_showing or Engine.is_editor_hint()):
 		return
 	var font: Font = UiFont.get_font()

@@ -14,6 +14,8 @@ extends CanvasLayer
 @export var bottom_offset: Array[float] = [0.0, 56.0, 56.0]
 
 var _sprites: Array[Sprite2D] = []
+## Solid fill under each lifted layer, so nothing behind it shows when the camera rises.
+var _fills: Array[ColorRect] = []
 
 
 func _ready() -> void:
@@ -24,8 +26,13 @@ func _ready() -> void:
 		s.centered = false
 		s.region_enabled = true
 		s.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+		var fill := ColorRect.new()
+		fill.color = _base_color(layers[i])
+		fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(fill)
 		add_child(s)
 		_sprites.append(s)
+		_fills.append(fill)
 
 
 func _process(_delta: float) -> void:
@@ -42,3 +49,25 @@ func _process(_delta: float) -> void:
 		var s: Sprite2D = _sprites[i]
 		s.region_rect = Rect2(roundf(left * fx), 0.0, view.x, float(s.texture.get_height()))
 		s.position = Vector2(0.0, roundf((base_camera_y - center.y) * fy) + view.y - lift - float(s.texture.get_height()))
+		var bottom: float = s.position.y + float(s.texture.get_height())
+		_fills[i].visible = lift > 0.0
+		_fills[i].position = Vector2(0.0, bottom - 1.0)
+		_fills[i].size = Vector2(view.x, maxf(view.y - bottom + 1.0, 0.0))
+
+
+## Most common opaque colour on the bottom row of a layer: what the ground beneath it looks like.
+func _base_color(tex: Texture2D) -> Color:
+	var img: Image = tex.get_image()
+	var counts: Dictionary = {}
+	var y: int = img.get_height() - 1
+	for x in img.get_width():
+		var c: Color = img.get_pixel(x, y)
+		if c.a > 0.5:
+			counts[c] = int(counts.get(c, 0)) + 1
+	var best: Color = Color(0, 0, 0, 0)
+	var best_n: int = 0
+	for c: Color in counts:
+		if counts[c] > best_n:
+			best = c
+			best_n = counts[c]
+	return best
