@@ -9,7 +9,7 @@ extends Node2D
 ## Seconds the player lies dead before the fade back to Haven.
 @export var death_delay: float = 1.2
 ## Health the player arrives in Haven with after dying (radiation is cleared, pickups are kept).
-@export var death_return_hp: int = 1
+@export var death_return_hp: int = 3
 
 var _player: Node
 
