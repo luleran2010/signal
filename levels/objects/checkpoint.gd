@@ -1,6 +1,9 @@
 @tool
 extends Area2D
-## Checkpoint flag: touching it sets the player's respawn point.
+## Checkpoint flag: touching it sets the player's respawn point. Red cloth until reached, then green.
+
+const FLAG_OFF: Texture2D = preload("res://art/sprites/flag_off.png")
+const FLAG_ON: Texture2D = preload("res://art/sprites/flag_on.png")
 
 var active: bool = false
 
@@ -28,6 +31,5 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(-1.0, -28.0, 2.0, 28.0), Color("958d82"))
-	var flag: Color = Color("c8f05a") if active else Color("8c2421")
-	draw_rect(Rect2(1.0, -28.0, 9.0, 6.0), flag)
+	var tex: Texture2D = FLAG_ON if active else FLAG_OFF
+	draw_texture(tex, Vector2(-2.0, -float(tex.get_height())))

@@ -1,8 +1,10 @@
 @tool
 extends StaticBody2D
-## Grey-box terrain block sized in 16 px tiles. One-way blocks can be jumped through from below.
+## Terrain block sized in 16 px tiles, drawn with a TerrainStyle (textures) or a flat colour.
+## One-way blocks can be jumped through from below.
 
 const TILE: int = 16
+const DEFAULT_STYLE: Resource = preload("res://data/terrain/level01.tres")
 
 @export var size_tiles: Vector2i = Vector2i(4, 1):
 	set(value):
@@ -16,11 +18,26 @@ const TILE: int = 16
 	set(value):
 		color = value
 		queue_redraw()
+## Textures to draw with; empty uses the default style. Turn off use_style for grey-box drawing.
+@export var style: Resource:
+	set(value):
+		style = value
+		queue_redraw()
+@export var use_style: bool = true:
+	set(value):
+		use_style = value
+		queue_redraw()
+## Draw the top crust (turn off for blocks whose top is hidden, e.g. under another block).
+@export var draw_top: bool = true:
+	set(value):
+		draw_top = value
+		queue_redraw()
 
 var _shape: CollisionShape2D
 
 
 func _ready() -> void:
+	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	_rebuild()
 
 
@@ -46,6 +63,26 @@ func _rebuild() -> void:
 
 
 func _draw() -> void:
+	var st: Resource = (style if style else DEFAULT_STYLE) if use_style else null
+	if st:
+		_draw_styled(st)
+	else:
+		_draw_flat()
+
+
+func _draw_styled(st: Resource) -> void:
+	var px := Vector2(size_tiles * TILE)
+	if one_way:
+		draw_texture_rect(st.platform, Rect2(0.0, 0.0, px.x, st.platform_height), true)
+		return
+	draw_texture_rect(st.fill, Rect2(Vector2.ZERO, px), true)
+	if draw_top:
+		draw_texture_rect(st.top, Rect2(0.0, 0.0, px.x, float(st.top.get_height())), true)
+	draw_rect(Rect2(0.0, 0.0, 1.0, px.y), st.edge_color)
+	draw_rect(Rect2(px.x - 1.0, 0.0, 1.0, px.y), st.edge_color)
+
+
+func _draw_flat() -> void:
 	var px := Vector2(size_tiles * TILE)
 	if one_way:
 		draw_rect(Rect2(0.0, 0.0, px.x, 4.0), color.lightened(0.2))

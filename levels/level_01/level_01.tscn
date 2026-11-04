@@ -13,12 +13,19 @@
 [ext_resource type="PackedScene" path="res://levels/objects/sign.tscn" id="sign"]
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://levels/objects/intel_pickup.tscn" id="intel"]
+[ext_resource type="PackedScene" path="res://levels/objects/parallax_backdrop.tscn" id="backdrop"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/bg_level01_sky.png" id="bg_sky"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/bg_level01_far.png" id="bg_far"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/bg_level01_near.png" id="bg_near"]
 
 [node name="Level01" type="Node2D"]
 script = ExtResource("level")
 level_id = &"level_01"
 next_level = &"level_02"
 camera_limits = Rect2i(0, -200, 1632, 264)
+
+[node name="ParallaxBackdrop" parent="." instance=ExtResource("backdrop")]
+layers = Array[Texture2D]([ExtResource("bg_sky"), ExtResource("bg_far"), ExtResource("bg_near")])
 
 [node name="Terrain" type="Node2D" parent="."]
 
