@@ -31,7 +31,8 @@ enum State { NORMAL, DODGE, HURT, DEAD, LOCKED }
 @export var pit_damage: int = 1
 @export var radiation_damage: int = 1
 @export var cure_heal: int = 1
-## At or above this share of the radiation bar, a cure clears radiation; below it, a cure heals.
+## At or above this share of the radiation bar, a cure only clears radiation;
+## below it, a cure clears radiation and heals.
 @export_range(0.0, 1.0) var cure_radiation_threshold: float = 0.5
 @export var respawn_delay: float = 0.8
 
@@ -179,7 +180,8 @@ func _use_cure() -> void:
 		return
 	if radiation.value >= radiation.bar_size * cure_radiation_threshold:
 		radiation.cure()
-	elif health.current < health.max_health:
+	elif health.current < health.max_health or radiation.needs_cure():
+		radiation.cure()
 		health.heal(cure_heal)
 	else:
 		return  # nothing to cure: keep the dose

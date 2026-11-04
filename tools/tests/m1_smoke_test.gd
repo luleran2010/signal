@@ -98,9 +98,11 @@ func _run() -> void:
 	await _wait(0.1)
 	_check("cure at >=50% radiation clears it", player.radiation.value < 1.0, "rad=%.1f" % player.radiation.value)
 	_check("...and does not heal", player.health.current == hp_hurt, "%d -> %d" % [hp_hurt, player.health.current])
+	player.radiation.add(20.0)
 	_tap("use_cure")
 	await _wait(0.1)
 	_check("cure below 50% heals 1", player.health.current == hp_hurt + 1, "%d -> %d" % [hp_hurt, player.health.current])
+	_check("...and clears radiation", player.radiation.value < 1.0, "rad=%.1f" % player.radiation.value)
 	player.health.heal_full()
 	var hp_before_rad: int = player.health.current
 	_place(41.0 * T, 16.0)
