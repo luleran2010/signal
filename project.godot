@@ -7,12 +7,13 @@ config_version=5
 [application]
 
 config/name="Signal"
-run/main_scene="res://levels/sandbox/sandbox.tscn"
+run/main_scene="res://levels/level_01/level_01.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
+Localization="*res://autoload/localization.gd"
 EventBus="*res://autoload/event_bus.gd"
 GameState="*res://autoload/game_state.gd"
 SaveManager="*res://autoload/save_manager.gd"

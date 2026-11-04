@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy.gd" id="1"]
+[ext_resource type="Script" path="res://components/health.gd" id="2"]
+[ext_resource type="Script" path="res://components/hurtbox.gd" id="3"]
+[ext_resource type="Script" path="res://components/hitbox.gd" id="4"]
+[ext_resource type="PackedScene" path="res://levels/objects/pickup.tscn" id="5"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(12, 6)
+
+[node name="AshRat" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 129
+script = ExtResource("1")
+move_speed = 30.0
+chase_speed = 75.0
+detect_range = 90.0
+drop_kind = "food"
+drop_chance = 0.25
+drop_scene = ExtResource("5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3.0)
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Body" type="ColorRect" parent="Visual"]
+offset_left = -6.0
+offset_top = -6
+offset_right = 6.0
+mouse_filter = 2
+color = Color(0.4, 0.23, 0.15, 1)
+
+[node name="Eye" type="ColorRect" parent="Visual"]
+offset_left = 3
+offset_top = -5
+offset_right = 5
+offset_bottom = -3
+mouse_filter = 2
+color = Color(0.82, 0.27, 0.18, 1)
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2")
+max_health = 1
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -3.0)
+shape = SubResource("body")
+
+[node name="ContactHitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("4")
+damage = 1
+knockback = 120.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox"]
+position = Vector2(0, -3.0)
+shape = SubResource("body")
+
+[node name="WallRay" type="RayCast2D" parent="."]
+position = Vector2(0, -3.0)
+target_position = Vector2(8, 0)
+collision_mask = 1
+
+[node name="LedgeRay" type="RayCast2D" parent="."]
+position = Vector2(6, -1)
+target_position = Vector2(0, 6)
+collision_mask = 129

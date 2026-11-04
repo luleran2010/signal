@@ -1,0 +1,15 @@
+{
+	"HUD_AMMO": { "en": "AMMO" },
+	"HUD_CURE": { "en": "CURE" },
+	"HUD_FOOD": { "en": "FOOD" },
+	"HUD_DEVICES": { "en": "DEV" },
+	"HUD_LEVEL_CLEAR": { "en": "AREA CLEARED" },
+	"SIGN_MOVE": { "en": "A/D move   SPACE jump" },
+	"SIGN_MELEE": { "en": "J strike - press again to combo" },
+	"SIGN_DODGE": { "en": "SHIFT dodge roll" },
+	"SIGN_DROP": { "en": "S + SPACE drop through" },
+	"SIGN_RADIATION": { "en": "Green = radiation. Q uses a cure" },
+	"SIGN_SHOOT": { "en": "K shoot   hold W to aim up" },
+	"SIGN_HUSK": { "en": "Husks burst when they die. Step back" },
+	"SIGN_EXIT": { "en": "Exit ahead" }
+}

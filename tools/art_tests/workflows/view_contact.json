@@ -1,0 +1,2 @@
+{"1":{"class_type":"LoadImage","inputs":{"image":"contact.png"}},
+ "2":{"class_type":"SaveImage","inputs":{"images":["1",0],"filename_prefix":"signal_test/view"}}}

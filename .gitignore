@@ -9,3 +9,4 @@
 # Raw AI output (only processed art is committed)
 tools/art_tests/raw/
 *.tmp
+tools/tests/shots/

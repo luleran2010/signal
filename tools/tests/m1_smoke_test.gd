@@ -1,0 +1,155 @@
+extends Node
+## Automated M1 smoke test: drives the player through Level 1 with simulated input,
+## checks core mechanics and saves screenshots to tools/tests/shots/. Not part of the game.
+
+const LEVEL: PackedScene = preload("res://levels/level_01/level_01.tscn")
+const T: float = 16.0
+
+var level: Node
+var player: CharacterBody2D
+var results: Array[String] = []
+var failures: int = 0
+var completed: bool = false
+
+
+func _ready() -> void:
+	level = LEVEL.instantiate()
+	add_child(level)
+	level.set("restart_delay", 9999.0)
+	player = get_tree().get_first_node_in_group("player")
+	EventBus.level_completed.connect(func(_id: StringName) -> void: completed = true)
+	_run.call_deferred()
+
+
+func _run() -> void:
+	await _wait(0.5)
+	await _shot("01_start")
+	var x0: float = player.global_position.x
+
+	_hold("move_right", true)
+	await _wait(0.8)
+	_check("walks right", player.global_position.x > x0 + 50.0, "dx=%.1f" % (player.global_position.x - x0))
+	_hold("jump", true)
+	await _wait(0.25)
+	_hold("jump", false)
+	_check("jumps", player.global_position.y < -20.0, "y=%.1f" % player.global_position.y)
+	await _wait(0.6)
+	_hold("move_right", false)
+	_check("lands", player.is_on_floor(), "")
+
+	# Melee vs rats
+	_place(26.0 * T, 0.0)
+	await _wait(0.6)
+	await _shot("02_rats")
+	var rats_before: int = _count_enemies()
+	for i in 14:
+		_tap("melee")
+		await _wait(0.2)
+	_check("melee kills rats", _count_enemies() < rats_before, "%d -> %d" % [rats_before, _count_enemies()])
+	await _shot("03_after_melee")
+
+	# Radiation pool and cure
+	_place(41.0 * T, 16.0)
+	await _wait(2.0)
+	var rad: float = player.radiation.value
+	_check("radiation rises in pool", rad > 20.0, "rad=%.1f" % rad)
+	await _shot("04_radiation")
+	_place(48.0 * T, 0.0)
+	await _wait(0.3)
+	_tap("use_cure")
+	await _wait(0.1)
+	_check("cure clears radiation", player.radiation.value < 1.0, "rad=%.1f" % player.radiation.value)
+
+	# Shooting a husk (and its radiation burst)
+	var target: Node2D = level.get_node("Enemies/Husk1")
+	var ammo_pickup: Node = level.get_node_or_null("Pickups/Ammo2")
+	if ammo_pickup:
+		ammo_pickup.queue_free()
+	player.health.heal_full()
+	_place(target.global_position.x - 72.0, 0.0)
+	player.facing = 1
+	await _wait(0.3)
+	var ammo0: int = player.weapons.ammo
+	var husks_before: int = _count_enemies()
+	_hold("shoot", true)
+	await _wait(1.6)
+	_hold("shoot", false)
+	_check("pistol uses ammo", player.weapons.ammo < ammo0, "%d -> %d" % [ammo0, player.weapons.ammo])
+	_check("bullets kill husk", _count_enemies() < husks_before, "%d -> %d" % [husks_before, _count_enemies()])
+	await _wait(0.05)
+	await _shot("05_husk_burst")
+
+	# Pit: back to checkpoint with one damage
+	player.set_checkpoint(Vector2(48.0 * T + 8.0, 0.0))
+	player.health.heal_full()
+	var hp0: int = player.health.current
+	_place(23.0 * T, -8.0)
+	await _wait(1.2)
+	_check("pit respawns at checkpoint", absf(player.global_position.x - (48.0 * T + 8.0)) < 24.0, "x=%.1f" % player.global_position.x)
+	_check("pit costs one health", player.health.current == hp0 - 1, "%d -> %d" % [hp0, player.health.current])
+
+	# Upper route and exit
+	_place(70.0 * T, -4.0 * T)
+	await _wait(0.5)
+	await _shot("06_upper")
+	_place(98.0 * T, 0.0)
+	_hold("move_right", true)
+	await _wait(0.6)
+	_hold("move_right", false)
+	_check("exit completes level", completed, "")
+	await _wait(0.3)
+	await _shot("07_exit")
+
+	print("\n=== M1 SMOKE TEST ===")
+	for r in results:
+		print(r)
+	print("FAILURES: %d" % failures)
+	var f := FileAccess.open("res://tools/tests/shots/results.txt", FileAccess.WRITE)
+	f.store_string("\n".join(results) + "\nFAILURES: %d\n" % failures)
+	f.close()
+	if OS.get_environment("SIGNAL_TEST_QUIT") == "1":
+		get_tree().quit(failures)
+
+
+func _check(label: String, ok: bool, detail: String) -> void:
+	results.append("%s  %s  %s" % ["PASS" if ok else "FAIL", label, detail])
+	if not ok:
+		failures += 1
+
+
+func _place(x: float, y: float) -> void:
+	player.global_position = Vector2(x + 8.0, y)
+	player.velocity = Vector2.ZERO
+	player.camera.reset_smoothing()
+
+
+func _count_enemies() -> int:
+	var n: int = 0
+	for e in get_tree().get_nodes_in_group("enemies"):
+		if not e.is_queued_for_deletion():
+			n += 1
+	return n
+
+
+func _hold(action: String, pressed: bool) -> void:
+	if pressed:
+		Input.action_press(action)
+	else:
+		Input.action_release(action)
+
+
+func _tap(action: String) -> void:
+	Input.action_press(action)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	Input.action_release(action)
+
+
+func _wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds, true, true).timeout
+
+
+func _shot(shot_name: String) -> void:
+	await RenderingServer.frame_post_draw
+	var img: Image = get_viewport().get_texture().get_image()
+	img.save_png("res://tools/tests/shots/%s.png" % shot_name)

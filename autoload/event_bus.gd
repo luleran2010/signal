@@ -8,3 +8,4 @@ signal player_died
 signal checkpoint_reached(checkpoint_id: StringName)
 signal boss_defeated(boss_id: StringName)
 signal radiation_changed(value: float, max_value: float)
+signal level_completed(level_id: StringName)
