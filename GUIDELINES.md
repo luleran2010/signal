@@ -26,7 +26,10 @@ Source of truth: the "Signal — Game Design & Production Plan" doc (Development
 - Levels are built from shared tiles and scenes; no one-off copies of an enemy with different numbers.
 
 ## Art
-- All game art goes through `tools/pixelate.py` and uses only the Signal 32 palette (`art/palette/signal32.gpl`).
+- All game art uses only the Signal 32 palette (`art/palette/signal32.gpl`).
+- Backgrounds, tiles, buildings and props: generated in ComfyUI, then processed by `tools/pixelate.py`.
+- Characters and effects: drawn as pixels in code (`tools/art/draw_characters.py`, `tools/art/draw_effects.py`),
+  using the house-style ComfyUI concepts as design reference. At 32 px tall, downscaled AI images turn to noise.
 - Sizes: 16 × 16 tiles, player about 32 px tall, backgrounds 320 × 180 per layer.
 - House style: ZavyChroma XL + pixel-art-xl LoRA + Hyper-SDXL 8-step LoRA.
 - Every generated asset records its checkpoint, prompt and seed (saved workflow JSON).
