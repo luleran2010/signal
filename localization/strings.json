@@ -36,7 +36,7 @@
 		"en": "Husks burst when they die. Step back"
 	},
 	"SIGN_EXIT": {
-		"en": "Exit ahead"
+		"en": "Exit ahead. E to leave"
 	},
 	"GAME_TITLE": {
 		"en": "SIGNAL"
@@ -304,5 +304,8 @@
 	},
 	"DOC_L01_LETTER_BODY": {
 		"en": "Mira,\n\nThey say the sirens are a drill. Your father doesn't believe it, so we're going down to the shelter tonight with the neighbours.\n\nIf the phones come back, call. If they don't, I'll leave word at the wall. I always leave word.\n\nYour loving mother"
+	},
+	"EXIT_PROMPT": {
+		"en": "Head back to Haven"
 	}
 }

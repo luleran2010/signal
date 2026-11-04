@@ -2,7 +2,7 @@ extends Node
 ## Takes review screenshots of Haven and Level 1 art into tools/tests/shots/art_*.png. Not part of the game.
 
 const SPOTS_HAVEN: Array[float] = [100.0, 300.0, 520.0]
-const SPOTS_LEVEL: Array[Vector2] = [Vector2(660, -40), Vector2(790, 0), Vector2(1400, 0), Vector2(1540, 0)]
+const SPOTS_LEVEL: Array[Vector2] = [Vector2(660, -40), Vector2(790, 0), Vector2(1400, 0), Vector2(1600, -2)]
 const PANELS: Array[StringName] = [&"clinic", &"workshop", &"archive", &"map"]
 
 

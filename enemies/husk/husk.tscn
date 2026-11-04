@@ -11,7 +11,7 @@ size = Vector2(10, 26)
 
 [node name="Husk" type="CharacterBody2D"]
 collision_layer = 4
-collision_mask = 129
+collision_mask = 385
 script = ExtResource("1")
 move_speed = 12.0
 chase_speed = 24.0
@@ -69,7 +69,7 @@ shape = SubResource("body")
 [node name="WallRay" type="RayCast2D" parent="."]
 position = Vector2(0, -13.0)
 target_position = Vector2(8, 0)
-collision_mask = 1
+collision_mask = 257
 
 [node name="LedgeRay" type="RayCast2D" parent="."]
 position = Vector2(6, -1)

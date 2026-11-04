@@ -127,7 +127,9 @@ func _run() -> void:
 
 	# Exit -> back to Haven, next level unlocked
 	get_tree().current_scene.set("restart_delay", 0.5)
-	_place(player, 1590.0, -16.0)
+	_place(player, 1600.0, -2.0)
+	await _wait(0.3)
+	_key("interact")
 	await _wait(2.0)
 	_check("level exit returns to Haven", _scene_name() == "Haven", _scene_name())
 	_check("level 1 marked cleared", GameState.is_cleared(&"level_01"), "")

@@ -143,6 +143,17 @@ func _run() -> void:
 	_check("pit respawns at checkpoint", absf(player.global_position.x - (48.0 * T + 8.0)) < 24.0, "x=%.1f" % player.global_position.x)
 	_check("pit costs one health", player.health.current == hp0 - 1, "%d -> %d" % [hp0, player.health.current])
 
+	# Enemies can't walk into the exit
+	var walker: Node2D = load("res://enemies/husk/husk.tscn").instantiate()
+	walker.position = Vector2(1530.0, 0.0)
+	walker.set("direction", 1)
+	walker.set("detect_range", 0.0)
+	level.add_child(walker)
+	await _wait(3.0)
+	var exit_left: float = level.get_node("LevelExit").global_position.x + 48.0 - 60.0
+	_check("enemy stays out of the exit", walker.global_position.x < exit_left, "x=%.1f exit art from %.1f" % [walker.global_position.x, exit_left])
+	walker.queue_free()
+
 	# Upper route and exit
 	_place(70.0 * T, -4.0 * T)
 	await _wait(0.5)
@@ -151,7 +162,11 @@ func _run() -> void:
 	_hold("move_right", true)
 	await _wait(0.6)
 	_hold("move_right", false)
-	_check("exit completes level", completed, "")
+	await _wait(0.3)
+	_check("exit waits for interact", not completed, "")
+	await _tap("interact")
+	await _wait(0.2)
+	_check("exit completes level on E", completed, "")
 	await _wait(0.3)
 	await _shot("07_exit")
 
