@@ -30,6 +30,8 @@ func _physics_process(_delta: float) -> void:
 func _try_hit(area: Area2D) -> bool:
 	if invulnerable or not area.is_in_group("hitbox"):
 		return false
+	if area.has_method("can_hit") and not area.can_hit():
+		return false
 	hit.emit(area)
 	if area.has_method("on_hit"):
 		area.on_hit()

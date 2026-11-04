@@ -30,6 +30,7 @@ enum State { NORMAL, DODGE, HURT, DEAD, LOCKED }
 @export var hurt_knockback: Vector2 = Vector2(120.0, -120.0)
 @export var pit_damage: int = 1
 @export var radiation_damage: int = 1
+@export var cure_heal: int = 1
 @export var respawn_delay: float = 0.8
 
 var state: State = State.NORMAL
@@ -172,10 +173,12 @@ func _shoot() -> void:
 
 
 func _use_cure() -> void:
-	if GameState.cure_doses <= 0 or not radiation.needs_cure():
+	var hurt: bool = health.current < health.max_health
+	if GameState.cure_doses <= 0 or not (radiation.needs_cure() or hurt):
 		return
 	GameState.cure_doses -= 1
 	radiation.cure()
+	health.heal(cure_heal)
 	_emit_stats()
 
 

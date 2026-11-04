@@ -11,6 +11,7 @@ func _ready() -> void:
 	super()
 	monitoring = true
 	destroy_on_hit = true
+	max_hits = 1
 	rotation = direction.angle()
 	body_entered.connect(func(_body: Node2D) -> void: queue_free())
 

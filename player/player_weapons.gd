@@ -51,6 +51,7 @@ func _physics_process(delta: float) -> void:
 func melee() -> void:
 	if _melee_cd > 0.0:
 		return
+	melee_hitbox.reset_hits()
 	melee_hitbox.damage = melee_damage[_combo_index]
 	melee_hitbox.knockback = melee_knockback[_combo_index]
 	melee_shape.set_deferred("disabled", false)

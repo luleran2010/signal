@@ -37,6 +37,26 @@ func _run() -> void:
 	_hold("move_right", false)
 	_check("lands", player.is_on_floor(), "")
 
+	# Single-target: one swing and one bullet each hit only one of two stacked husks
+	_place(4.0 * T, 0.0)
+	player.facing = 1
+	await _wait(0.2)
+	var pair: Array[Node2D] = [_spawn_husk(player.global_position.x + 20.0), _spawn_husk(player.global_position.x + 21.0)]
+	await _wait(0.1)
+	_tap("melee")
+	await _wait(0.3)
+	_check("melee hits one enemy", _hp_lost(pair) == 1, "hp lost %d" % _hp_lost(pair))
+	_place(1.0 * T, 0.0)
+	player.facing = 1
+	await _wait(0.6)
+	var lost_before: int = _hp_lost(pair)
+	_tap("shoot")
+	await _wait(0.5)
+	_check("bullet hits one enemy", _hp_lost(pair) - lost_before == 1, "hp lost %d" % (_hp_lost(pair) - lost_before))
+	for h in pair:
+		if is_instance_valid(h):
+			h.queue_free()
+
 	# Melee vs rats
 	_place(26.0 * T, 0.0)
 	await _wait(0.6)
@@ -56,9 +76,13 @@ func _run() -> void:
 	await _shot("04_radiation")
 	_place(48.0 * T, 0.0)
 	await _wait(0.3)
+	player.health.heal_full()
+	player.health.take_damage(1)
+	var hp_hurt: int = player.health.current
 	_tap("use_cure")
 	await _wait(0.1)
 	_check("cure clears radiation", player.radiation.value < 1.0, "rad=%.1f" % player.radiation.value)
+	_check("cure restores 1 health", player.health.current == hp_hurt + 1, "%d -> %d" % [hp_hurt, player.health.current])
 	player.health.heal_full()
 	var hp_before_rad: int = player.health.current
 	_place(41.0 * T, 16.0)
@@ -130,6 +154,23 @@ func _place(x: float, y: float) -> void:
 	player.global_position = Vector2(x + 8.0, y)
 	player.velocity = Vector2.ZERO
 	player.camera.reset_smoothing()
+
+
+func _spawn_husk(x: float) -> Node2D:
+	var h: Node2D = load("res://enemies/husk/husk.tscn").instantiate()
+	h.position = Vector2(x, 0.0)
+	h.set("move_speed", 0.0)
+	h.set("chase_speed", 0.0)
+	h.set("knockback_resistance", 1.0)
+	level.add_child(h)
+	return h
+
+
+func _hp_lost(husks: Array[Node2D]) -> int:
+	var lost: int = 0
+	for h in husks:
+		lost += 3 - (h.health.current if is_instance_valid(h) else 0)
+	return lost
 
 
 func _count_enemies() -> int:
