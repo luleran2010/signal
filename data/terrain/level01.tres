@@ -1,9 +1,9 @@
-[gd_resource type="Resource" load_steps=5 format=3]
+[gd_resource type="Resource" format=3 uid="uid://tl4r874hov3x"]
 
-[ext_resource type="Script" path="res://data/terrain_style.gd" id="1"]
-[ext_resource type="Texture2D" path="res://art/tiles/tile_level01_fill.png" id="2"]
-[ext_resource type="Texture2D" path="res://art/tiles/tile_level01_top.png" id="3"]
-[ext_resource type="Texture2D" path="res://art/tiles/tile_level01_planks.png" id="4"]
+[ext_resource type="Script" uid="uid://bome86eatmbje" path="res://data/terrain_style.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://db4tmmodydk10" path="res://art/tiles/tile_level01_fill.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://ccfc3shuh553a" path="res://art/tiles/tile_level01_top.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://3ha8ux23kfwc" path="res://art/tiles/tile_level01_planks.png" id="4"]
 
 [resource]
 script = ExtResource("1")

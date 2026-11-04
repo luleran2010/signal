@@ -4,6 +4,8 @@ extends CharacterBody2D
 ## patrol turns) keeps enemies that chased together from walking around as one stack.
 ## Enemy types extend this script and override _on_death() for special behaviour.
 
+const DEATH_SCENE: PackedScene = preload("res://enemies/enemy_death.tscn")
+
 @export_group("Movement")
 @export var move_speed: float = 30.0
 @export var chase_speed: float = 60.0
@@ -31,6 +33,10 @@ extends CharacterBody2D
 @export_range(0.0, 1.0) var knockback_resistance: float = 0.0
 @export var stagger_time: float = 0.2
 
+@export_group("Death")
+## Seconds the body stays after its death animation (needs a "die" animation on the sprite).
+@export var corpse_time: float = 0.8
+
 @export_group("Loot")
 @export var drop_scene: PackedScene
 @export_enum("food", "devices", "ammo", "cure") var drop_kind: String = "food"
@@ -49,6 +55,7 @@ var _turn_timer: float = 0.0
 @onready var visual: Node2D = $Visual
 @onready var wall_ray: RayCast2D = $WallRay
 @onready var ledge_ray: RayCast2D = $LedgeRay
+@onready var sprite: AnimatedSprite2D = get_node_or_null("Visual/Sprite") as AnimatedSprite2D
 
 
 func _ready() -> void:
@@ -69,6 +76,8 @@ func _physics_process(delta: float) -> void:
 		_move(delta)
 	move_and_slide()
 	visual.scale.x = direction
+	if sprite:  # step in time with the actual speed; freeze mid-stride when stopped
+		sprite.speed_scale = clampf(absf(velocity.x) / maxf(move_speed, 1.0), 0.0, 2.0)
 
 
 func _move(delta: float) -> void:
@@ -141,7 +150,21 @@ func _on_died() -> void:
 		drop.position = position + Vector2(0.0, -8.0)
 		get_parent().add_child.call_deferred(drop)
 	_on_death()
+	_spawn_corpse()
 	queue_free()
+
+
+## Leaves the death animation behind where the enemy fell (the enemy itself is removed at once).
+func _spawn_corpse() -> void:
+	if sprite == null or sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(&"die"):
+		return
+	var fx: AnimatedSprite2D = DEATH_SCENE.instantiate()
+	fx.sprite_frames = sprite.sprite_frames
+	fx.offset = sprite.offset
+	fx.scale.x = direction
+	fx.position = position
+	fx.set("corpse_time", corpse_time)
+	get_parent().add_child.call_deferred(fx)
 
 
 ## Override in enemy types for death effects.

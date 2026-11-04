@@ -1,0 +1,1274 @@
+{
+ "1": {
+  "class_type": "CheckpointLoaderSimple",
+  "inputs": {
+   "ckpt_name": "zavychromaxl_v100.safetensors"
+  }
+ },
+ "2": {
+  "class_type": "LoraLoader",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "clip": [
+    "1",
+    1
+   ],
+   "lora_name": "pixel-art-xl-v1.1.safetensors",
+   "strength_model": 1.0,
+   "strength_clip": 1.0
+  }
+ },
+ "3": {
+  "class_type": "LoraLoader",
+  "inputs": {
+   "model": [
+    "2",
+    0
+   ],
+   "clip": [
+    "2",
+    1
+   ],
+   "lora_name": "Hyper-SDXL-8steps-CFG-lora.safetensors",
+   "strength_model": 0.8,
+   "strength_clip": 0.8
+  }
+ },
+ "5": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": "blurry, photo, photorealistic, 3d render, text, letters, watermark, signature, logo, jpeg artifacts, multiple views, character sheet, frame, border, background scenery, cropped, out of frame, two people, crowd"
+  }
+ },
+ "10": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": "pixel art, video game character, full body side view facing right, a lone post-apocalyptic scavenger man, gas mask with round lenses, hood, worn olive canvas coat, red scarf, large backpack with a small radio antenna, leather gloves, heavy boots, holding a metal pipe, standing, plain white background"
+  }
+ },
+ "11": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 832,
+   "height": 1216,
+   "batch_size": 1
+  }
+ },
+ "12": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "positive": [
+    "10",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "11",
+    0
+   ],
+   "seed": 5101,
+   "steps": 8,
+   "cfg": 5.0,
+   "sampler_name": "euler",
+   "scheduler": "sgm_uniform",
+   "denoise": 1.0
+  }
+ },
+ "13": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "12",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "14": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "13",
+    0
+   ],
+   "filename_prefix": "signal/chars_design/player_s5101"
+  }
+ },
+ "20": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": "pixel art, video game character, full body side view facing right, a lone post-apocalyptic scavenger man, gas mask with round lenses, hood, worn olive canvas coat, red scarf, large backpack with a small radio antenna, leather gloves, heavy boots, holding a metal pipe, standing, plain white background"
+  }
+ },
+ "21": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 832,
+   "height": 1216,
+   "batch_size": 1
+  }
+ },
+ "22": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "positive": [
+    "20",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "21",
+    0
+   ],
+   "seed": 5102,
+   "steps": 8,
+   "cfg": 5.0,
+   "sampler_name": "euler",
+   "scheduler": "sgm_uniform",
+   "denoise": 1.0
+  }
+ },
+ "23": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "22",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "24": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "23",
+    0
+   ],
+   "filename_prefix": "signal/chars_design/player_s5102"
+  }
+ },
+ "30": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": "pixel art, video game character, full body side view facing right, a lone post-apocalyptic scavenger man, gas mask with round lenses, hood, worn olive canvas coat, red scarf, large backpack with a small radio antenna, leather gloves, heavy boots, holding a metal pipe, standing, plain white background"
+  }
+ },
+ "31": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 832,
+   "height": 1216,
+   "batch_size": 1
+  }
+ },
+ "32": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "positive": [
+    "30",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "31",
+    0
+   ],
+   "seed": 5103,
+   "steps": 8,
+   "cfg": 5.0,
+   "sampler_name": "euler",
+   "scheduler": "sgm_uniform",
+   "denoise": 1.0
+  }
+ },
+ "33": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "32",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "34": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "33",
+    0
+   ],
+   "filename_prefix": "signal/chars_design/player_s5103"
+  }
+ },
+ "40": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": "pixel art, video game enemy, full body side view facing right, a large mutated rat covered in grey ash, patchy bald skin, long bony tail, sharp yellow teeth, small glowing red eyes, crouching, plain white background"
+  }
+ },
+ "41": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 832,
+   "height": 1216,
+   "batch_size": 1
+  }
+ },
+ "42": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "positive": [
+    "40",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "41",
+    0
+   ],
+   "seed": 5201,
+   "steps": 8,
+   "cfg": 5.0,
+   "sampler_name": "euler",
+   "scheduler": "sgm_uniform",
+   "denoise": 1.0
+  }
+ },
+ "43": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "42",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "44": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "43",
+    0
+   ],
+   "filename_prefix": "signal/chars_design/ash_rat_s5201"
+  }
+ },
+ "50": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": "pixel art, video game enemy, full body side view facing right, a large mutated rat covered in grey ash, patchy bald skin, long bony tail, sharp yellow teeth, small glowing red eyes, crouching, plain white background"
+  }
+ },
+ "51": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 832,
+   "height": 1216,
+   "batch_size": 1
+  }
+ },
+ "52": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "positive": [
+    "50",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "51",
+    0
+   ],
+   "seed": 5202,
+   "steps": 8,
+   "cfg": 5.0,
+   "sampler_name": "euler",
+   "scheduler": "sgm_uniform",
+   "denoise": 1.0
+  }
+ },
+ "53": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "52",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "54": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "53",
+    0
+   ],
+   "filename_prefix": "signal/chars_design/ash_rat_s5202"
+  }
+ },
+ "60": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": "pixel art, video game enemy, full body side view facing right, a large mutated rat covered in grey ash, patchy bald skin, long bony tail, sharp yellow teeth, small glowing red eyes, crouching, plain white background"
+  }
+ },
+ "61": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 832,
+   "height": 1216,
+   "batch_size": 1
+  }
+ },
+ "62": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "positive": [
+    "60",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "61",
+    0
+   ],
+   "seed": 5203,
+   "steps": 8,
+   "cfg": 5.0,
+   "sampler_name": "euler",
+   "scheduler": "sgm_uniform",
+   "denoise": 1.0
+  }
+ },
+ "63": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "62",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "64": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "63",
+    0
+   ],
+   "filename_prefix": "signal/chars_design/ash_rat_s5203"
+  }
+ },
+ "70": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": "pixel art, video game enemy, full body side view facing right, an irradiated zombie man, gaunt grey skin, hunched shuffling pose, tattered rags, glowing toxic green sores and veins on his body, empty glowing green eyes, plain white background"
+  }
+ },
+ "71": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 832,
+   "height": 1216,
+   "batch_size": 1
+  }
+ },
+ "72": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "positive": [
+    "70",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "71",
+    0
+   ],
+   "seed": 5301,
+   "steps": 8,
+   "cfg": 5.0,
+   "sampler_name": "euler",
+   "scheduler": "sgm_uniform",
+   "denoise": 1.0
+  }
+ },
+ "73": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "72",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "74": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "73",
+    0
+   ],
+   "filename_prefix": "signal/chars_design/husk_s5301"
+  }
+ },
+ "80": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": "pixel art, video game enemy, full body side view facing right, an irradiated zombie man, gaunt grey skin, hunched shuffling pose, tattered rags, glowing toxic green sores and veins on his body, empty glowing green eyes, plain white background"
+  }
+ },
+ "81": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 832,
+   "height": 1216,
+   "batch_size": 1
+  }
+ },
+ "82": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "positive": [
+    "80",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "81",
+    0
+   ],
+   "seed": 5302,
+   "steps": 8,
+   "cfg": 5.0,
+   "sampler_name": "euler",
+   "scheduler": "sgm_uniform",
+   "denoise": 1.0
+  }
+ },
+ "83": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "82",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "84": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "83",
+    0
+   ],
+   "filename_prefix": "signal/chars_design/husk_s5302"
+  }
+ },
+ "90": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": "pixel art, video game enemy, full body side view facing right, an irradiated zombie man, gaunt grey skin, hunched shuffling pose, tattered rags, glowing toxic green sores and veins on his body, empty glowing green eyes, plain white background"
+  }
+ },
+ "91": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 832,
+   "height": 1216,
+   "batch_size": 1
+  }
+ },
+ "92": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "positive": [
+    "90",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "91",
+    0
+   ],
+   "seed": 5303,
+   "steps": 8,
+   "cfg": 5.0,
+   "sampler_name": "euler",
+   "scheduler": "sgm_uniform",
+   "denoise": 1.0
+  }
+ },
+ "93": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "92",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "94": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "93",
+    0
+   ],
+   "filename_prefix": "signal/chars_design/husk_s5303"
+  }
+ },
+ "100": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": "pixel art, video game character, full body side view facing left, a post-apocalyptic settlement gate guard woman, dented steel helmet, padded grey armour vest, rust brown trousers, boots, holding an old rifle upright, standing at attention, plain white background"
+  }
+ },
+ "101": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 832,
+   "height": 1216,
+   "batch_size": 1
+  }
+ },
+ "102": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "positive": [
+    "100",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "101",
+    0
+   ],
+   "seed": 5401,
+   "steps": 8,
+   "cfg": 5.0,
+   "sampler_name": "euler",
+   "scheduler": "sgm_uniform",
+   "denoise": 1.0
+  }
+ },
+ "103": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "102",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "104": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "103",
+    0
+   ],
+   "filename_prefix": "signal/chars_design/guard_s5401"
+  }
+ },
+ "110": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": "pixel art, video game character, full body side view facing left, a post-apocalyptic settlement gate guard woman, dented steel helmet, padded grey armour vest, rust brown trousers, boots, holding an old rifle upright, standing at attention, plain white background"
+  }
+ },
+ "111": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 832,
+   "height": 1216,
+   "batch_size": 1
+  }
+ },
+ "112": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "positive": [
+    "110",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "111",
+    0
+   ],
+   "seed": 5402,
+   "steps": 8,
+   "cfg": 5.0,
+   "sampler_name": "euler",
+   "scheduler": "sgm_uniform",
+   "denoise": 1.0
+  }
+ },
+ "113": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "112",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "114": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "113",
+    0
+   ],
+   "filename_prefix": "signal/chars_design/guard_s5402"
+  }
+ },
+ "120": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": "pixel art, video game character, full body side view facing left, a post-apocalyptic settlement gate guard woman, dented steel helmet, padded grey armour vest, rust brown trousers, boots, holding an old rifle upright, standing at attention, plain white background"
+  }
+ },
+ "121": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 832,
+   "height": 1216,
+   "batch_size": 1
+  }
+ },
+ "122": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "positive": [
+    "120",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "121",
+    0
+   ],
+   "seed": 5403,
+   "steps": 8,
+   "cfg": 5.0,
+   "sampler_name": "euler",
+   "scheduler": "sgm_uniform",
+   "denoise": 1.0
+  }
+ },
+ "123": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "122",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "124": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "123",
+    0
+   ],
+   "filename_prefix": "signal/chars_design/guard_s5403"
+  }
+ },
+ "130": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": "pixel art, video game character, full body side view facing left, an older post-apocalyptic doctor man, grey beard, round glasses, long stained white coat, red cross armband, leather satchel, standing, plain white background"
+  }
+ },
+ "131": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 832,
+   "height": 1216,
+   "batch_size": 1
+  }
+ },
+ "132": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "positive": [
+    "130",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "131",
+    0
+   ],
+   "seed": 5501,
+   "steps": 8,
+   "cfg": 5.0,
+   "sampler_name": "euler",
+   "scheduler": "sgm_uniform",
+   "denoise": 1.0
+  }
+ },
+ "133": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "132",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "134": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "133",
+    0
+   ],
+   "filename_prefix": "signal/chars_design/medic_s5501"
+  }
+ },
+ "140": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": "pixel art, video game character, full body side view facing left, an older post-apocalyptic doctor man, grey beard, round glasses, long stained white coat, red cross armband, leather satchel, standing, plain white background"
+  }
+ },
+ "141": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 832,
+   "height": 1216,
+   "batch_size": 1
+  }
+ },
+ "142": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "positive": [
+    "140",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "141",
+    0
+   ],
+   "seed": 5502,
+   "steps": 8,
+   "cfg": 5.0,
+   "sampler_name": "euler",
+   "scheduler": "sgm_uniform",
+   "denoise": 1.0
+  }
+ },
+ "143": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "142",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "144": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "143",
+    0
+   ],
+   "filename_prefix": "signal/chars_design/medic_s5502"
+  }
+ },
+ "150": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": "pixel art, video game character, full body side view facing left, an older post-apocalyptic doctor man, grey beard, round glasses, long stained white coat, red cross armband, leather satchel, standing, plain white background"
+  }
+ },
+ "151": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 832,
+   "height": 1216,
+   "batch_size": 1
+  }
+ },
+ "152": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "positive": [
+    "150",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "151",
+    0
+   ],
+   "seed": 5503,
+   "steps": 8,
+   "cfg": 5.0,
+   "sampler_name": "euler",
+   "scheduler": "sgm_uniform",
+   "denoise": 1.0
+  }
+ },
+ "153": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "152",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "154": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "153",
+    0
+   ],
+   "filename_prefix": "signal/chars_design/medic_s5503"
+  }
+ },
+ "160": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": "pixel art, video game character, full body side view facing right, a stocky post-apocalyptic mechanic woman, welding goggles on her forehead, short dark hair, oil-stained orange overalls, tool belt, holding a large wrench, standing, plain white background"
+  }
+ },
+ "161": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 832,
+   "height": 1216,
+   "batch_size": 1
+  }
+ },
+ "162": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "positive": [
+    "160",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "161",
+    0
+   ],
+   "seed": 5601,
+   "steps": 8,
+   "cfg": 5.0,
+   "sampler_name": "euler",
+   "scheduler": "sgm_uniform",
+   "denoise": 1.0
+  }
+ },
+ "163": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "162",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "164": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "163",
+    0
+   ],
+   "filename_prefix": "signal/chars_design/mechanic_s5601"
+  }
+ },
+ "170": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": "pixel art, video game character, full body side view facing right, a stocky post-apocalyptic mechanic woman, welding goggles on her forehead, short dark hair, oil-stained orange overalls, tool belt, holding a large wrench, standing, plain white background"
+  }
+ },
+ "171": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 832,
+   "height": 1216,
+   "batch_size": 1
+  }
+ },
+ "172": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "positive": [
+    "170",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "171",
+    0
+   ],
+   "seed": 5602,
+   "steps": 8,
+   "cfg": 5.0,
+   "sampler_name": "euler",
+   "scheduler": "sgm_uniform",
+   "denoise": 1.0
+  }
+ },
+ "173": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "172",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "174": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "173",
+    0
+   ],
+   "filename_prefix": "signal/chars_design/mechanic_s5602"
+  }
+ },
+ "180": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": "pixel art, video game character, full body side view facing right, a stocky post-apocalyptic mechanic woman, welding goggles on her forehead, short dark hair, oil-stained orange overalls, tool belt, holding a large wrench, standing, plain white background"
+  }
+ },
+ "181": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 832,
+   "height": 1216,
+   "batch_size": 1
+  }
+ },
+ "182": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "positive": [
+    "180",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "181",
+    0
+   ],
+   "seed": 5603,
+   "steps": 8,
+   "cfg": 5.0,
+   "sampler_name": "euler",
+   "scheduler": "sgm_uniform",
+   "denoise": 1.0
+  }
+ },
+ "183": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "182",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "184": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "183",
+    0
+   ],
+   "filename_prefix": "signal/chars_design/mechanic_s5603"
+  }
+ }
+}

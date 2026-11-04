@@ -2,6 +2,10 @@ extends Node
 ## Player weapons: 3-hit melee combo and pistol. Lives on the Player as the "Weapons" node.
 
 signal ammo_changed(ammo: int)
+## A melee swing started (the sprite plays its swing).
+signal meleed
+## A bullet was fired in `aim` direction.
+signal shot(aim: Vector2)
 
 const BULLET_SCENE: PackedScene = preload("res://player/bullet.tscn")
 
@@ -28,8 +32,12 @@ var _shoot_cd: float = 0.0
 
 @onready var melee_hitbox = $"../MeleePivot/MeleeHitbox"
 @onready var melee_shape: CollisionShape2D = $"../MeleePivot/MeleeHitbox/CollisionShape2D"
-@onready var swing: CanvasItem = $"../MeleePivot/Swing"
+@onready var swing: AnimatedSprite2D = $"../MeleePivot/Swing"
 @onready var muzzle: Marker2D = $"../MeleePivot/Muzzle"
+
+
+func _ready() -> void:
+	swing.animation_finished.connect(func() -> void: swing.visible = false)
 
 
 func _physics_process(delta: float) -> void:
@@ -40,7 +48,6 @@ func _physics_process(delta: float) -> void:
 		_melee_timer -= delta
 		if _melee_timer <= 0.0:
 			melee_shape.set_deferred("disabled", true)
-			swing.visible = false
 	if _combo_timer <= 0.0:
 		_combo_index = 0
 
@@ -52,11 +59,15 @@ func melee() -> void:
 	melee_hitbox.damage = melee_damage[_combo_index] + melee_bonus
 	melee_hitbox.knockback = melee_knockback[_combo_index]
 	melee_shape.set_deferred("disabled", false)
+	# Swing smear for this combo hit (swing_1..swing_3); hides itself when it finishes.
 	swing.visible = true
+	swing.play(StringName("swing_%d" % (mini(_combo_index, 2) + 1)))
+	swing.frame = 0
 	_melee_timer = melee_active_time
 	_melee_cd = melee_active_time + melee_cooldown
 	_combo_index = (_combo_index + 1) % melee_damage.size()
 	_combo_timer = combo_window
+	meleed.emit()
 
 
 ## Fires one bullet in `aim` direction. `body_center` is used when shooting straight up or down.
@@ -70,6 +81,7 @@ func shoot(aim: Vector2, spawn_parent: Node, body_center: Vector2) -> void:
 	ammo -= 1
 	_shoot_cd = shoot_cooldown
 	ammo_changed.emit(ammo)
+	shot.emit(aim)
 
 
 ## Applies workshop upgrades and the carried ammo count.

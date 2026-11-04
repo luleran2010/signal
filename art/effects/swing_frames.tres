@@ -1,0 +1,84 @@
+[gd_resource type="SpriteFrames" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://art/effects/swing.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="swing_1_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="swing_1_1"]
+atlas = ExtResource("sheet")
+region = Rect2(40, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="swing_1_2"]
+atlas = ExtResource("sheet")
+region = Rect2(80, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="swing_2_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 40, 40, 40)
+
+[sub_resource type="AtlasTexture" id="swing_2_1"]
+atlas = ExtResource("sheet")
+region = Rect2(40, 40, 40, 40)
+
+[sub_resource type="AtlasTexture" id="swing_2_2"]
+atlas = ExtResource("sheet")
+region = Rect2(80, 40, 40, 40)
+
+[sub_resource type="AtlasTexture" id="swing_3_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 80, 40, 40)
+
+[sub_resource type="AtlasTexture" id="swing_3_1"]
+atlas = ExtResource("sheet")
+region = Rect2(40, 80, 40, 40)
+
+[sub_resource type="AtlasTexture" id="swing_3_2"]
+atlas = ExtResource("sheet")
+region = Rect2(80, 80, 40, 40)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("swing_1_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("swing_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("swing_1_2")
+}],
+"loop": false,
+"name": &"swing_1",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("swing_2_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("swing_2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("swing_2_2")
+}],
+"loop": false,
+"name": &"swing_2",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("swing_3_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("swing_3_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("swing_3_2")
+}],
+"loop": false,
+"name": &"swing_3",
+"speed": 30.0
+}]

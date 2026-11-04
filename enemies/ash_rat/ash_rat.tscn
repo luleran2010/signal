@@ -6,6 +6,8 @@
 [ext_resource type="Script" path="res://components/hitbox.gd" id="4"]
 [ext_resource type="PackedScene" path="res://levels/objects/pickup.tscn" id="5"]
 
+[ext_resource type="SpriteFrames" path="res://art/characters/ash_rat_frames.tres" id="frames"]
+
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(16, 10)
 
@@ -26,20 +28,11 @@ shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
 
-[node name="Body" type="ColorRect" parent="Visual"]
-offset_left = -8.0
-offset_top = -10.0
-offset_right = 8.0
-mouse_filter = 2
-color = Color(0.4, 0.23, 0.15, 1)
-
-[node name="Eye" type="ColorRect" parent="Visual"]
-offset_left = 4.0
-offset_top = -8.0
-offset_right = 7.0
-offset_bottom = -5.0
-mouse_filter = 2
-color = Color(0.82, 0.27, 0.18, 1)
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+sprite_frames = ExtResource("frames")
+animation = &"run"
+autoplay = "run"
+offset = Vector2(0, -8)
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("2")
