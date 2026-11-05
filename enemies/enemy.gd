@@ -48,6 +48,11 @@ const DEATH_SCENE: PackedScene = preload("res://enemies/enemy_death.tscn")
 ## Flying enemies: the corpse drops at this speed to the floor (0 = stays where it died).
 @export var corpse_fall_speed: float = 0.0
 
+@export_group("Sound")
+## Sound names from audio/sfx/ (without .wav). Raiders, drones and bosses set their own in _init().
+@export var hit_sound: StringName = &"enemy_creature_hit"
+@export var death_sound: StringName = &"enemy_creature_death"
+
 @export_group("Loot")
 @export var drop_scene: PackedScene
 @export_enum("food", "devices", "ammo", "cure") var drop_kind: String = "food"
@@ -80,6 +85,7 @@ func _ready() -> void:
 	_focus_limit = randf_range(attention_span.x, attention_span.y)
 	hurtbox.hit.connect(_on_hit)
 	health.died.connect(_on_died)
+	health.damaged.connect(_on_damaged)
 
 
 func _physics_process(delta: float) -> void:
@@ -206,7 +212,13 @@ func _on_hit(hitbox: Area2D) -> void:
 	create_tween().tween_property(visual, "modulate", Color.WHITE, 0.12)
 
 
+func _on_damaged(_amount: int) -> void:
+	if health.is_alive():
+		AudioManager.play_at(hit_sound, global_position)
+
+
 func _on_died() -> void:
+	AudioManager.play_at(death_sound, global_position)
 	if drop_scene and randf() < drop_chance:
 		var drop: Node2D = drop_scene.instantiate()
 		drop.set("kind", drop_kind)

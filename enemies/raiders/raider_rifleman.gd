@@ -5,6 +5,11 @@ extends "res://enemies/enemy.gd"
 
 enum Mode { HUNT, AIM, BURST, COOLDOWN }
 
+
+func _init() -> void:
+	hit_sound = &"enemy_human_hit"
+	death_sound = &"enemy_human_death"
+
 const BULLET_SCENE: PackedScene = preload("res://enemies/raiders/enemy_bullet.tscn")
 const LASER := Color(0.82, 0.27, 0.18, 0.75)
 const LASER_LOCKED := Color(0.94, 0.33, 0.2, 1.0)
@@ -123,6 +128,7 @@ func _fire() -> void:
 	b.set("direction", _aim_dir)
 	b.global_position = _muzzle()
 	get_parent().add_child(b)
+	AudioManager.play_at(&"raider_rifle_shot", b.global_position)
 
 
 func _set_mode(m: Mode, time: float) -> void:

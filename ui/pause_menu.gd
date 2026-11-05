@@ -58,6 +58,7 @@ func _open() -> void:
 	_haven_button.visible = _in_level()
 	_root.visible = true
 	get_tree().paused = true
+	AudioManager.play(&"ui_pause")
 	(_box.get_child(1) as Button).grab_focus()
 
 

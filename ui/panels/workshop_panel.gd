@@ -91,11 +91,13 @@ func _show_ammo_detail() -> void:
 func _activate(index: int) -> void:
 	if _is_ammo_row(index):
 		if GameState.craft_ammo():
+			AudioManager.play(&"workshop_craft")
 			EventBus.toast.emit(tr("TOAST_AMMO_MADE") % GameState.data.ammo_craft_amount)
 			SaveManager.save_game()
 		return
 	var u: Resource = _upgrades()[index]
 	if GameState.buy_upgrade(u.id):
+		AudioManager.play(&"workshop_craft")
 		EventBus.toast.emit(tr("TOAST_UPGRADED") % tr(u.name_key))
 		SaveManager.save_game()
 

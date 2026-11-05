@@ -9,6 +9,11 @@ extends "res://enemies/enemy.gd"
 
 enum Mode { IDLE, WALK, WINDUP, SWING, RECOVER, AIM, BURST, CROUCH, LEAP, LAND, ROAR, GUARD, THROW }
 
+
+func _init() -> void:
+	hit_sound = &"enemy_human_hit"
+	death_sound = &"boss_kiln_warlord_roar"
+
 const BULLET_SCENE: PackedScene = preload("res://enemies/raiders/enemy_bullet.tscn")
 const GRENADE_SCENE: PackedScene = preload("res://enemies/raiders/grenade.tscn")
 
@@ -79,6 +84,7 @@ func activate(markers: Array[Vector2]) -> void:
 	if not markers.is_empty():
 		_post_x = markers[0].x
 	EventBus.boss_started.emit(boss_id, name_key, health.max_health)
+	AudioManager.play_at(&"boss_kiln_warlord_roar", global_position)
 	_set_mode(Mode.ROAR, roar_time)
 
 
@@ -250,6 +256,7 @@ func _fire() -> void:
 	b.set("direction", _aim_dir)
 	b.global_position = _muzzle()
 	get_parent().add_child(b)
+	AudioManager.play_at(&"raider_rifle_shot", b.global_position)
 
 
 func _throw(player: Node2D) -> void:
@@ -261,14 +268,28 @@ func _throw(player: Node2D) -> void:
 	g.set("velocity", Vector2(d.x / t, (d.y - 0.5 * grav * t * t) / t))
 	g.global_position = start
 	get_parent().add_child(g)
+	AudioManager.play_at(&"melee_swing", start, 0.0, 0.2)
 
 
 func _set_mode(m: Mode, time: float) -> void:
 	mode = m
 	_timer = time
+	_play_mode_sound(m)
 	if m == Mode.SWING:
 		swing_box.reset_hits()
 	swing_shape.set_deferred("disabled", m != Mode.SWING)
+
+
+func _play_mode_sound(m: Mode) -> void:
+	match m:
+		Mode.ROAR:
+			AudioManager.play_at(&"boss_kiln_warlord_roar", global_position)
+		Mode.SWING:
+			AudioManager.play_at(&"melee_swing_heavy", global_position)
+		Mode.LEAP:
+			AudioManager.play_at(&"melee_swing_heavy", global_position, 0.0, -0.3)
+		Mode.LAND:
+			AudioManager.play_at(&"boss_kiln_warlord_slam", global_position)
 
 
 func _on_hit(hitbox: Area2D) -> void:

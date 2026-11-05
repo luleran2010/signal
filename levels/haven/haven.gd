@@ -17,6 +17,7 @@ var _open_panel: Control = null
 
 
 func _ready() -> void:
+	AudioManager.set_ambience(&"ambience_haven_loop", 0)
 	GameState.current_level = &""
 	player.combat_enabled = false
 	var cam: Camera2D = player.get_node("Camera2D")
@@ -42,6 +43,7 @@ func _on_interact(action: StringName) -> void:
 	if _open_panel != null:
 		return
 	if action == &"radio":
+		AudioManager.play(&"transmitter_signal")
 		EventBus.toast.emit(tr("RADIO_ACT_%d" % _current_act()))
 		return
 	var panel: Control = panels.get(action)

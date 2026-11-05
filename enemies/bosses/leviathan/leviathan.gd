@@ -8,6 +8,14 @@ extends "res://enemies/enemy.gd"
 
 enum Mode { IDLE, PATROL, TELL, SLAM, STUCK, RETRACT, SPIT }
 
+
+func _init() -> void:
+	hit_sound = &"enemy_creature_hit"
+	death_sound = &"boss_leviathan_roar"
+
+
+var _motor_sound: AudioStreamPlayer2D
+
 const SPIT_SCENE: PackedScene = preload("res://enemies/spitter/acid_spit.tscn")
 const NECK := [Color("1e2630"), Color("2f3d4a"), Color("4a5d6b")]
 const BARNACLE := Color("958d82")
@@ -59,10 +67,12 @@ func _ready() -> void:
 	head = Vector2(0.0, hang_y)
 	health.changed.connect(func(c: int, m: int) -> void: EventBus.boss_health_changed.emit(boss_id, c, m))
 	_place_head()
+	_motor_sound = AudioManager.attach_loop(self, &"crane_motor_loop", -6.0, false)
 
 
 func activate(_holes: Array[Vector2]) -> void:
 	EventBus.boss_started.emit(boss_id, name_key, health.max_health)
+	AudioManager.play_at(&"boss_leviathan_roar", global_position + head)
 	_set_mode(Mode.SPIT, spit_windup)
 
 
@@ -129,6 +139,7 @@ func _start_tell(player: Node2D) -> void:
 func _spit_volley(player: Node2D) -> void:
 	var count: int = spits + (rage_extra_spits if is_raging() else 0)
 	var mouth: Vector2 = global_position + head + Vector2(0.0, head_half - 4.0)
+	AudioManager.play_at(&"spitter_spit", mouth, 0.0, -0.3)
 	for i in count:
 		var t: float = 0.0 if count <= 1 else float(i) / float(count - 1) - 0.5
 		var target: Vector2 = player.global_position + Vector2(t * spit_spread * 2.0, -4.0)
@@ -144,6 +155,14 @@ func _spit_volley(player: Node2D) -> void:
 func _set_mode(m: Mode, time: float) -> void:
 	mode = m
 	_timer = time
+	var moving: bool = m == Mode.PATROL or m == Mode.TELL or m == Mode.RETRACT
+	if _motor_sound and moving != _motor_sound.playing:
+		if moving:
+			_motor_sound.play()
+		else:
+			_motor_sound.stop()
+	if m == Mode.STUCK:
+		AudioManager.play_at(&"boss_leviathan_splash", global_position + head)
 
 
 func _place_head() -> void:

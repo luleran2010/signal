@@ -12,6 +12,8 @@ const LightTexture = preload("res://levels/objects/light_texture.gd")
 @export var death_delay: float = 1.2
 ## Health the player arrives in Haven with after dying (radiation is cleared, pickups are kept).
 @export var death_return_hp: int = 3
+## Background loop from audio/sfx/. Storms and dock water ask for their own, which win.
+@export var ambience: StringName = &"ambience_wind_loop"
 
 @export_group("Darkness")
 ## Dark levels tint everything with `darkness`; only lamps and the player's lantern light it.
@@ -25,6 +27,7 @@ var _player: Node
 
 func _ready() -> void:
 	GameState.current_level = level_id
+	AudioManager.set_ambience(ambience, 0)
 	EventBus.level_completed.connect(_on_level_completed)
 	EventBus.checkpoint_reached.connect(_on_checkpoint)
 	EventBus.player_died.connect(_on_player_died)

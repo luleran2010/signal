@@ -34,6 +34,7 @@ var _t: float = 0.0
 var _y: float = 0.0
 var _hitbox: Area2D
 var _hit_shape: CollisionShape2D
+var _slammed: bool = false
 
 
 func _ready() -> void:
@@ -74,6 +75,10 @@ func _physics_process(delta: float) -> void:
 	else:
 		_y = drop * (1.0 - (_t - interval - warn_time - slam_time - hold_time) / rise_time)
 	_hit_shape.position = Vector2(width * 0.5, 6.0 + _y - head_height * 0.5)
+	var down: bool = _t >= interval + warn_time + slam_time
+	if down and not _slammed:
+		AudioManager.play_at(&"crusher_slam", global_position + Vector2(width * 0.5, drop))
+	_slammed = down
 	if _hit_shape.disabled == dangerous:
 		_hit_shape.set_deferred("disabled", not dangerous)
 		if dangerous:

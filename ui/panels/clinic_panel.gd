@@ -36,5 +36,6 @@ func _show_detail(index: int) -> void:
 func _activate(index: int) -> void:
 	var ok: bool = GameState.buy_treatment() if index == 0 else GameState.buy_cure()
 	if ok:
+		AudioManager.play(&"radiation_cure")
 		EventBus.toast.emit(tr("TOAST_TREATED") if index == 0 else tr("TOAST_CURE_BOUGHT"))
 		SaveManager.save_game()

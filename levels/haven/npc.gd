@@ -55,6 +55,7 @@ func talk() -> void:
 	_line = tr("%s_%d" % [line_prefix, index])
 	_bubble_timer = bubble_time
 	queue_redraw()
+	AudioManager.play_burst(&"npc_talk", global_position, 4, 0.08)
 
 
 func _process(delta: float) -> void:

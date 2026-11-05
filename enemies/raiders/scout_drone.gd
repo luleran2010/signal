@@ -6,6 +6,11 @@ extends "res://enemies/enemy.gd"
 const BEAM := Color(0.82, 0.27, 0.18, 0.35)
 const BEAM_DOT := Color(0.94, 0.33, 0.2, 0.9)
 
+
+func _init() -> void:
+	hit_sound = &"raider_shield_block"
+	death_sound = &"explosion"
+
 @export_group("Flight")
 @export var fly_speed: float = 60.0
 @export var hover_height: float = 64.0
@@ -24,12 +29,15 @@ const BEAM_DOT := Color(0.94, 0.33, 0.2, 0.9)
 var _home: Vector2 = Vector2.ZERO
 var _time: float = 0.0
 var _spotting: bool = false
+var _beam_sound: AudioStreamPlayer2D
 
 
 func _ready() -> void:
 	super()
 	_home = global_position
 	_time = randf() * TAU
+	AudioManager.attach_loop(self, &"drone_hover_loop", -8.0)
+	_beam_sound = AudioManager.attach_loop(self, &"drone_beam_loop", -6.0, false)
 
 
 func _physics_process(delta: float) -> void:
@@ -37,6 +45,11 @@ func _physics_process(delta: float) -> void:
 	_update_attention(delta)
 	var player: Node2D = get_tree().get_first_node_in_group("player") as Node2D
 	_spotting = player != null and _can_see(player)
+	if _spotting != _beam_sound.playing:
+		if _spotting:
+			_beam_sound.play()
+		else:
+			_beam_sound.stop()
 	var target: Vector2
 	if _spotting:
 		var side: float = signf(global_position.x - player.global_position.x)

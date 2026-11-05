@@ -34,11 +34,13 @@ func _physics_process(delta: float) -> void:
 		return
 	global_position = hit["position"] - Vector2(0.0, 4.0)
 	_shatter = 0.0
+	AudioManager.play_at(&"debris_impact", global_position)
 	set_deferred("monitorable", false)
 
 
 func on_hit() -> void:
 	super()
+	AudioManager.play_at(&"debris_impact", global_position)
 	_shatter = 0.0
 	set_deferred("monitorable", false)
 

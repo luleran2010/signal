@@ -8,3 +8,4 @@ func _on_death() -> void:
 	var burst: Node2D = BURST_SCENE.instantiate()
 	burst.position = position
 	get_parent().add_child.call_deferred(burst)
+	AudioManager.play_at(&"husk_radiation_burst", global_position)

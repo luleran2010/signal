@@ -34,6 +34,8 @@ func _ready() -> void:
 	_bottom = position.y + size.y
 	level = low_height
 	_clock = phase * period
+	if not Engine.is_editor_hint() and look == "water":
+		AudioManager.set_ambience(&"ambience_docks_loop", 1)
 	_apply()
 
 

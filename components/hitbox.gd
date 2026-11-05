@@ -8,6 +8,9 @@ extends Area2D
 @export var destroy_on_hit: bool = false
 @export var max_hits: int = 0
 
+## This hitbox just hit a hurtbox (the player's melee uses it for the impact sound).
+signal landed
+
 var _hits: int = 0
 
 
@@ -23,6 +26,7 @@ func can_hit() -> bool:
 ## Called by the hurtbox that was hit.
 func on_hit() -> void:
 	_hits += 1
+	landed.emit()
 	if destroy_on_hit:
 		queue_free()
 

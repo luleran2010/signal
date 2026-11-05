@@ -9,6 +9,9 @@ extends "res://levels/objects/sized_area.gd"
 @export var pulse_color: Color = Color(0.82, 0.18, 0.12, 0.22)
 @export var pulse_rate: float = 2.2
 
+## Seconds the siren wails after the alarm goes off.
+@export var siren_time: float = 4.0
+
 var triggered: bool = false
 var _overlay: ColorRect
 var _time: float = 0.0
@@ -31,6 +34,7 @@ func _on_body_entered(body: Node2D) -> void:
 		if t and t.has_method("activate"):
 			t.activate()
 	EventBus.toast.emit(tr(message_key))
+	AudioManager.play_loop_for(&"alarm_siren", siren_time)
 	var layer := CanvasLayer.new()
 	layer.layer = 5
 	_overlay = ColorRect.new()

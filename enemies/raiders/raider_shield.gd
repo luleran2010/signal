@@ -4,6 +4,11 @@ extends "res://enemies/enemy.gd"
 
 enum Mode { HUNT, WINDUP, BASH, RECOVER }
 
+
+func _init() -> void:
+	hit_sound = &"enemy_human_hit"
+	death_sound = &"enemy_human_death"
+
 const SPARK := Color("f0d29a")
 const SPARK_HOT := Color("e8b96e")
 
@@ -81,6 +86,7 @@ func _set_mode(m: Mode, time: float) -> void:
 	attack_pivot.scale.x = direction
 	if m == Mode.BASH:
 		bash_box.reset_hits()
+		AudioManager.play_at(&"melee_swing_heavy", global_position)
 	bash_shape.set_deferred("disabled", m != Mode.BASH)
 
 
@@ -93,6 +99,7 @@ func _on_hit(hitbox: Area2D) -> void:
 	if is_blocked_from(hitbox.global_position):
 		_refocus()
 		_spark = 0.12
+		AudioManager.play_at(&"raider_shield_block", hitbox.global_position)
 		_spark_y = clampf(hitbox.global_position.y - global_position.y, -30.0, -6.0)
 		queue_redraw()
 		return
