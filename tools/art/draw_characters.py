@@ -17,6 +17,7 @@ import draw_act1_enemies  # noqa: E402
 import draw_brood_mother  # noqa: E402
 import draw_enemies  # noqa: E402
 import draw_player  # noqa: E402
+import draw_raiders  # noqa: E402
 import draw_residents  # noqa: E402
 from char_rig import ROOT  # noqa: E402
 
@@ -41,7 +42,19 @@ def characters() -> dict:
                   "shoot_down": (1, False), "shoot_ddiag": (1, False), "run_shoot_down": (12, True),
                   "air_shoot_ddiag": (1, False), "hurt": (1, False), "roll": (14, True),
                   "dead": (1, False)}
-    return {
+    rd = draw_raiders.build()
+    raider_fps = {
+        "raider_grunt": {"walk": 7, "windup": 1, "swing": 14, "cower": 9, "die": 8},
+        "raider_rifleman": {"walk": 6, "aim": 1, "shoot": 14, "die": 8},
+        "raider_shield": {"walk": 5, "bash": 10, "die": 8},
+        "raider_grenadier": {"walk": 6, "windup": 1, "throw": 10, "die": 8},
+        "scout_drone": {"fly": 16, "die": 10},
+    }
+    once_r = {"die", "swing", "shoot", "bash", "throw", "windup", "aim"}
+    raiders = {name: ((draw_raiders.DRONE_W, draw_raiders.DRONE_H) if name == "scout_drone" else (draw_raiders.W, draw_raiders.H),
+                      {k: (rd[name][k], fps, k not in once_r) for k, fps in anims.items()})
+               for name, anims in raider_fps.items()}
+    return raiders | {
         "player": ((draw_player.W, draw_player.H),
                    {k: (p[k], fps, loop) for k, (fps, loop) in player_fps.items()}),
         "ash_rat": ((draw_enemies.RAT_W, draw_enemies.RAT_H), {"run": (e["rat_run"], 10, True), "die": (e["rat_die"], 10, False)}),

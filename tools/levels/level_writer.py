@@ -33,6 +33,12 @@ SCENES = {
     "spitter": "res://enemies/spitter/spitter.tscn",
     "crawler": "res://enemies/crawler/crawler.tscn",
     "brood": "res://enemies/bosses/brood_mother/brood_mother.tscn",
+    "weapon": "res://levels/objects/weapon_pickup.tscn",
+    "grunt": "res://enemies/raiders/raider_grunt.tscn",
+    "rifleman": "res://enemies/raiders/raider_rifleman.tscn",
+    "shield": "res://enemies/raiders/raider_shield.tscn",
+    "grenadier": "res://enemies/raiders/raider_grenadier.tscn",
+    "drone": "res://enemies/raiders/scout_drone.tscn",
 }
 GROUPS = ["Terrain", "Hazards", "Lights", "Signs", "Pickups", "Intel", "Checkpoints", "Gates", "Enemies"]
 
@@ -105,6 +111,9 @@ class Level:
 
     def pickup(self, name, x, y, kind="food"):
         self._node("Pickups", name, "pickup", (x, y), [] if kind == "food" else [f'kind = "{kind}"'])
+
+    def weapon(self, name, x, y, weapon_id):
+        self._node("Pickups", name, "weapon", (x, y), [f'weapon_id = &"{weapon_id}"'])
 
     def intel(self, name, x, y, doc):
         self._node("Intel", name, "intel", (x, y), [f'document_id = &"{doc}"'])

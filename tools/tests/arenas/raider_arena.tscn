@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/level.gd" id="level"]
+[ext_resource type="Resource" path="res://data/terrain/level01.tres" id="terrain"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/bg_level01_sky.png" id="tex_bg_level01_sky"]
+[ext_resource type="PackedScene" path="res://levels/objects/block.tscn" id="block"]
+[ext_resource type="PackedScene" path="res://enemies/raiders/raider_grunt.tscn" id="grunt"]
+[ext_resource type="PackedScene" path="res://enemies/raiders/raider_rifleman.tscn" id="rifleman"]
+[ext_resource type="PackedScene" path="res://enemies/raiders/raider_shield.tscn" id="shield"]
+[ext_resource type="PackedScene" path="res://enemies/raiders/raider_grenadier.tscn" id="grenadier"]
+[ext_resource type="PackedScene" path="res://enemies/raiders/scout_drone.tscn" id="drone"]
+[ext_resource type="PackedScene" path="res://levels/objects/weapon_pickup.tscn" id="weapon"]
+[ext_resource type="PackedScene" path="res://levels/objects/parallax_backdrop.tscn" id="backdrop"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="hud"]
+
+
+[node name="RaiderArena" type="Node2D"]
+script = ExtResource("level")
+level_id = &"test_arena"
+next_level = &""
+camera_limits = Rect2i(0, -200, 1920, 264)
+
+[node name="ParallaxBackdrop" parent="." instance=ExtResource("backdrop")]
+layers = Array[Texture2D]([ExtResource("tex_bg_level01_sky")])
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="WallLeft" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(-32, -192)
+style = ExtResource("terrain")
+size_tiles = Vector2i(2, 16)
+
+[node name="Ground" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(0, 0)
+style = ExtResource("terrain")
+size_tiles = Vector2i(120, 4)
+
+[node name="Ledge" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1408, -96)
+style = ExtResource("terrain")
+size_tiles = Vector2i(8, 6)
+
+[node name="WallRight" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1920, -192)
+style = ExtResource("terrain")
+size_tiles = Vector2i(2, 16)
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Lights" type="Node2D" parent="."]
+
+[node name="Signs" type="Node2D" parent="."]
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Shotgun" parent="Pickups" instance=ExtResource("weapon")]
+position = Vector2(64, -8)
+weapon_id = &"shotgun"
+
+[node name="Rifle" parent="Pickups" instance=ExtResource("weapon")]
+position = Vector2(96, -8)
+weapon_id = &"rifle"
+
+[node name="Intel" type="Node2D" parent="."]
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="Gates" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Grunt" parent="Enemies" instance=ExtResource("grunt")]
+position = Vector2(224, 0)
+
+[node name="Rifleman" parent="Enemies" instance=ExtResource("rifleman")]
+position = Vector2(640, 0)
+
+[node name="Shield" parent="Enemies" instance=ExtResource("shield")]
+position = Vector2(1024, 0)
+
+[node name="Grenadier" parent="Enemies" instance=ExtResource("grenadier")]
+position = Vector2(1472, -96)
+
+[node name="Drone" parent="Enemies" instance=ExtResource("drone")]
+position = Vector2(1664, -80)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(24, 0)
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://art/characters/scout_drone.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="fly_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="fly_1"]
+atlas = ExtResource("sheet")
+region = Rect2(24, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="die_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 16, 24, 16)
+
+[sub_resource type="AtlasTexture" id="die_1"]
+atlas = ExtResource("sheet")
+region = Rect2(24, 16, 24, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("fly_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("fly_1")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("die_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_1")
+}],
+"loop": false,
+"name": &"die",
+"speed": 10.0
+}]

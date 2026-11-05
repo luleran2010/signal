@@ -36,6 +36,8 @@ const DEATH_SCENE: PackedScene = preload("res://enemies/enemy_death.tscn")
 @export_group("Death")
 ## Seconds the body stays after its death animation (needs a "die" animation on the sprite).
 @export var corpse_time: float = 0.8
+## Flying enemies: the corpse drops at this speed to the floor (0 = stays where it died).
+@export var corpse_fall_speed: float = 0.0
 
 @export_group("Loot")
 @export var drop_scene: PackedScene
@@ -153,11 +155,18 @@ func _on_died() -> void:
 	if drop_scene and randf() < drop_chance:
 		var drop: Node2D = drop_scene.instantiate()
 		drop.set("kind", drop_kind)
-		drop.position = position + Vector2(0.0, -8.0)
+		drop.position = _floor_below(position) + Vector2(0.0, -8.0)
 		get_parent().add_child.call_deferred(drop)
 	_on_death()
 	_spawn_corpse()
 	queue_free()
+
+
+## The floor under `at` (so drops from flying enemies land where the player can reach them).
+func _floor_below(at: Vector2) -> Vector2:
+	var hit: Dictionary = get_world_2d().direct_space_state.intersect_ray(
+		PhysicsRayQueryParameters2D.create(global_position, global_position + Vector2(0.0, 240.0), 1 | 128))
+	return at if hit.is_empty() else at + Vector2(0.0, hit["position"].y - global_position.y)
 
 
 ## Leaves the death animation behind where the enemy fell (the enemy itself is removed at once).
@@ -170,6 +179,7 @@ func _spawn_corpse() -> void:
 	fx.scale.x = direction
 	fx.position = position
 	fx.set("corpse_time", corpse_time)
+	fx.set("fall_speed", corpse_fall_speed)
 	get_parent().add_child.call_deferred(fx)
 
 
