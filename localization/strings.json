@@ -403,5 +403,23 @@
 	},
 	"NPC_MECHANIC_4": {
 		"en": "Three towers on one line. If one still stands, I could build a radio to reach it."
+	},
+	"WORKSHOP_AMMO": {
+		"en": "Make ammo  (%d dev)"
+	},
+	"WORKSHOP_AMMO_NAME": {
+		"en": "Hand-loaded ammo"
+	},
+	"WORKSHOP_AMMO_DESC": {
+		"en": "Strip parts for powder and casings: %d rounds per batch."
+	},
+	"WORKSHOP_AMMO_STOCK": {
+		"en": "Ammo %d/%d"
+	},
+	"WORKSHOP_AMMO_FULL": {
+		"en": "You can't carry more ammo."
+	},
+	"TOAST_AMMO_MADE": {
+		"en": "+%d ammo"
 	}
 }

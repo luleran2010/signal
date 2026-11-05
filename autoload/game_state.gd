@@ -106,6 +106,26 @@ func current_hp() -> int:
 	return max_health() if player_hp < 0 else mini(player_hp, max_health())
 
 
+# --- Workshop ammo ------------------------------------------------------
+
+func ammo_full() -> bool:
+	return ammo >= max_ammo()
+
+
+func can_craft_ammo() -> bool:
+	return devices >= data.ammo_craft_cost and not ammo_full()
+
+
+## Spends devices on a batch of ammo (capped at the carry limit).
+func craft_ammo() -> bool:
+	if not can_craft_ammo():
+		return false
+	devices -= data.ammo_craft_cost
+	ammo = mini(max_ammo(), ammo + data.ammo_craft_amount)
+	_changed()
+	return true
+
+
 # --- Clinic -------------------------------------------------------------
 
 func needs_treatment() -> bool:

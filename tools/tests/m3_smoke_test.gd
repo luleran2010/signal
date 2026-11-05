@@ -185,6 +185,24 @@ func _haven_after_act1() -> void:
 	await _wait(0.3)
 	await _shot("m3_h_02_mechanic")
 	_check("radio room moves to Act 2", haven.call("_current_act") == 2)
+	# Workshop: devices into ammo (last row of the list).
+	GameState.devices = 2
+	GameState.ammo = 10
+	var workshop: Node = haven.get_node("UI/WorkshopPanel")
+	_place(296.0, 0.0)
+	await _wait(0.25)
+	_key("interact")
+	await _wait(0.4)
+	workshop.call("_on_focus", GameState.data.upgrades.size())
+	await _wait(0.1)
+	await _shot("m3_h_03_workshop_ammo")
+	workshop.call("_activate", GameState.data.upgrades.size())
+	await _wait(0.2)
+	_check("workshop turns a device into ammo", GameState.devices == 1 and GameState.ammo == 16, "dev=%d ammo=%d" % [GameState.devices, GameState.ammo])
+	_check("Haven player gets the new ammo", _player().weapons.ammo == 16, "ammo=%d" % _player().weapons.ammo)
+	GameState.ammo = GameState.max_ammo()
+	_check("no crafting past the carry limit", not GameState.craft_ammo() and GameState.devices == 1)
+	workshop.call("_on_cancel")
 
 
 ## Children of `parent` instanced from the scene file `scene_name`.tscn (spawned nodes get @-names).
