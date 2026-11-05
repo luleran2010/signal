@@ -9,6 +9,8 @@ const UiFont = preload("res://ui/ui_font.gd")
 
 @export var action: StringName = &""
 @export var prompt_key: String = ""
+## When 0 or more, the prompt text is a format string and this number is filled in ("Unlock (%d dev)").
+@export var prompt_value: int = -1
 @export var size: Vector2 = Vector2(24, 32):
 	set(value):
 		size = value
@@ -63,7 +65,7 @@ func _draw() -> void:
 	if not ((_player_near and enabled) or Engine.is_editor_hint()) or prompt_key == "":
 		return
 	var font: Font = UiFont.get_font()
-	var text: String = "E  " + tr(prompt_key)
+	var text: String = "E  " + (tr(prompt_key) % prompt_value if prompt_value >= 0 else tr(prompt_key))
 	var w: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 	var pos := Vector2(roundf(-w * 0.5), -size.y - prompt_offset)
 	draw_rect(Rect2(pos.x - 3.0, pos.y - 7.0, w + 6.0, 10.0), Color(0.05, 0.05, 0.07, 0.85))

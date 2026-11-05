@@ -1,0 +1,136 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bqwgk5825m72c"]
+
+[ext_resource type="Texture2D" uid="uid://bl6dsc3mhpdwu" path="res://art/characters/raider_grunt.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="cower_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 120, 40, 40)
+
+[sub_resource type="AtlasTexture" id="cower_1"]
+atlas = ExtResource("sheet")
+region = Rect2(40, 120, 40, 40)
+
+[sub_resource type="AtlasTexture" id="cower_2"]
+atlas = ExtResource("sheet")
+region = Rect2(80, 120, 40, 40)
+
+[sub_resource type="AtlasTexture" id="cower_3"]
+atlas = ExtResource("sheet")
+region = Rect2(120, 120, 40, 40)
+
+[sub_resource type="AtlasTexture" id="die_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 160, 40, 40)
+
+[sub_resource type="AtlasTexture" id="die_1"]
+atlas = ExtResource("sheet")
+region = Rect2(40, 160, 40, 40)
+
+[sub_resource type="AtlasTexture" id="die_2"]
+atlas = ExtResource("sheet")
+region = Rect2(80, 160, 40, 40)
+
+[sub_resource type="AtlasTexture" id="die_3"]
+atlas = ExtResource("sheet")
+region = Rect2(120, 160, 40, 40)
+
+[sub_resource type="AtlasTexture" id="swing_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 80, 40, 40)
+
+[sub_resource type="AtlasTexture" id="swing_1"]
+atlas = ExtResource("sheet")
+region = Rect2(40, 80, 40, 40)
+
+[sub_resource type="AtlasTexture" id="walk_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="walk_1"]
+atlas = ExtResource("sheet")
+region = Rect2(40, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="walk_2"]
+atlas = ExtResource("sheet")
+region = Rect2(80, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="walk_3"]
+atlas = ExtResource("sheet")
+region = Rect2(120, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="windup_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 40, 40, 40)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cower_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cower_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("cower_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("cower_3")
+}],
+"loop": 1,
+"name": &"cower",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("die_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_3")
+}],
+"loop": 0,
+"name": &"die",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("swing_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("swing_1")
+}],
+"loop": 0,
+"name": &"swing",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("walk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_3")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("windup_0")
+}],
+"loop": 0,
+"name": &"windup",
+"speed": 1.0
+}]

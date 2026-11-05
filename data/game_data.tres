@@ -10,7 +10,25 @@
 [ext_resource type="Resource" path="res://data/documents/doc_l03_note.tres" id="doc_l03_note"]
 [ext_resource type="Resource" path="res://data/documents/doc_l04_log.tres" id="doc_l04_log"]
 [ext_resource type="Resource" path="res://data/documents/doc_l04_map.tres" id="doc_l04_map"]
+[ext_resource type="Resource" path="res://data/documents/doc_l05_orders.tres" id="doc_l05_orders"]
+[ext_resource type="Resource" path="res://data/documents/doc_l05_shift.tres" id="doc_l05_shift"]
+[ext_resource type="Resource" path="res://data/documents/doc_l06_radio.tres" id="doc_l06_radio"]
+[ext_resource type="Resource" path="res://data/documents/doc_l06_letter.tres" id="doc_l06_letter"]
+[ext_resource type="Resource" path="res://data/documents/doc_l07_plans.tres" id="doc_l07_plans"]
+[ext_resource type="Resource" path="res://data/documents/doc_l07_memo.tres" id="doc_l07_memo"]
+[ext_resource type="Resource" path="res://data/documents/doc_l08_plan.tres" id="doc_l08_plan"]
+[ext_resource type="Resource" path="res://data/documents/doc_l08_prisoner.tres" id="doc_l08_prisoner"]
+[ext_resource type="Resource" path="res://data/documents/doc_world_map.tres" id="doc_world_map"]
+[ext_resource type="Resource" path="res://data/documents/doc_l09_broadcast.tres" id="doc_l09_broadcast"]
+[ext_resource type="Resource" path="res://data/documents/doc_l09_journal.tres" id="doc_l09_journal"]
+[ext_resource type="Resource" path="res://data/documents/doc_l10_keeper.tres" id="doc_l10_keeper"]
+[ext_resource type="Resource" path="res://data/documents/doc_l10_note.tres" id="doc_l10_note"]
+[ext_resource type="Resource" path="res://data/documents/doc_l10_reply.tres" id="doc_l10_reply"]
 [ext_resource type="Resource" path="res://data/upgrades/health.tres" id="health"]
+[ext_resource type="Resource" path="res://data/upgrades/gun.tres" id="gun"]
+[ext_resource type="Resource" path="res://data/weapons/pistol.tres" id="w_pistol"]
+[ext_resource type="Resource" path="res://data/weapons/shotgun.tres" id="w_shotgun"]
+[ext_resource type="Resource" path="res://data/weapons/rifle.tres" id="w_rifle"]
 [ext_resource type="Resource" path="res://data/levels/level_01.tres" id="level_01"]
 [ext_resource type="Resource" path="res://data/levels/level_02.tres" id="level_02"]
 [ext_resource type="Resource" path="res://data/levels/level_03.tres" id="level_03"]
@@ -28,5 +46,6 @@
 [resource]
 script = ExtResource("s")
 levels = Array[Resource]([ExtResource("level_01"), ExtResource("level_02"), ExtResource("level_03"), ExtResource("level_04"), ExtResource("level_05"), ExtResource("level_06"), ExtResource("level_07"), ExtResource("level_08"), ExtResource("level_09"), ExtResource("level_10")])
-upgrades = Array[Resource]([ExtResource("melee"), ExtResource("health"), ExtResource("rad_resist"), ExtResource("ammo_cap"), ExtResource("cure_cap")])
-documents = Array[Resource]([ExtResource("doc_l01_log"), ExtResource("doc_l01_letter"), ExtResource("doc_l02_letters"), ExtResource("doc_l02_diary"), ExtResource("doc_l03_manifest"), ExtResource("doc_l03_note"), ExtResource("doc_l04_map"), ExtResource("doc_l04_log")])
+upgrades = Array[Resource]([ExtResource("melee"), ExtResource("health"), ExtResource("rad_resist"), ExtResource("gun"), ExtResource("ammo_cap"), ExtResource("cure_cap")])
+documents = Array[Resource]([ExtResource("doc_l01_log"), ExtResource("doc_l01_letter"), ExtResource("doc_l02_letters"), ExtResource("doc_l02_diary"), ExtResource("doc_l03_manifest"), ExtResource("doc_l03_note"), ExtResource("doc_l04_map"), ExtResource("doc_l04_log"), ExtResource("doc_l05_orders"), ExtResource("doc_l05_shift"), ExtResource("doc_l06_radio"), ExtResource("doc_l06_letter"), ExtResource("doc_l07_plans"), ExtResource("doc_l07_memo"), ExtResource("doc_l08_plan"), ExtResource("doc_l08_prisoner"), ExtResource("doc_world_map"), ExtResource("doc_l09_broadcast"), ExtResource("doc_l09_journal"), ExtResource("doc_l10_keeper"), ExtResource("doc_l10_note"), ExtResource("doc_l10_reply")])
+weapons = Array[Resource]([ExtResource("w_pistol"), ExtResource("w_shotgun"), ExtResource("w_rifle")])

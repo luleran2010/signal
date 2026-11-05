@@ -34,10 +34,17 @@ func _physics_process(delta: float) -> void:
 	if mode == Mode.HANG or mode == Mode.TELL:
 		_hang(delta)
 		return
+	if mode == Mode.DROP:
+		# Falls straight down (no walking in mid-air), so it lands right under where it hung.
+		velocity.x = 0.0
+		velocity.y = minf(velocity.y + gravity * delta, max_fall_speed)
+		move_and_slide()
+		_animate()
+		if is_on_floor():
+			mode = Mode.GROUND
+			_turn_toward_player()
+		return
 	super(delta)
-	if mode == Mode.DROP and is_on_floor():
-		mode = Mode.GROUND
-		_turn_toward_player()
 
 
 func _hang(delta: float) -> void:

@@ -4,6 +4,8 @@ extends Resource
 @export var levels: Array[Resource] = []
 @export var upgrades: Array[Resource] = []
 @export var documents: Array[Resource] = []
+## Guns in the order the switch key cycles through them; the first is carried from the start.
+@export var weapons: Array[Resource] = []
 
 @export_group("Start")
 @export var start_cures: int = 2

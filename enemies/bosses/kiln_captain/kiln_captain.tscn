@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemies/bosses/kiln_captain/kiln_captain.gd" id="1"]
+[ext_resource type="Script" path="res://components/health.gd" id="2"]
+[ext_resource type="Script" path="res://components/hurtbox.gd" id="3"]
+[ext_resource type="Script" path="res://components/hitbox.gd" id="4"]
+[ext_resource type="PackedScene" path="res://levels/objects/pickup.tscn" id="5"]
+[ext_resource type="SpriteFrames" path="res://art/characters/kiln_captain_frames.tres" id="frames"]
+[ext_resource type="PackedScene" path="res://enemies/raiders/scout_drone.tscn" id="drone"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(20, 34)
+
+[sub_resource type="RectangleShape2D" id="attack"]
+size = Vector2(48, 14)
+
+[node name="KilnCaptain" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 385
+script = ExtResource("1")
+drop_scene = ExtResource("5")
+drop_kind = "food"
+drop_chance = 0.0
+chase_speed = 40.0
+knockback_resistance = 1.0
+stagger_time = 0.0
+corpse_time = 4.0
+drone_scene = ExtResource("drone")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -17)
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+sprite_frames = ExtResource("frames")
+animation = &"walk"
+autoplay = "walk"
+offset = Vector2(0, -24)
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2")
+max_health = 45
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -17)
+shape = SubResource("body")
+
+[node name="ContactHitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("4")
+damage = 1
+knockback = 140.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox"]
+position = Vector2(0, -17)
+shape = SubResource("body")
+
+[node name="AttackPivot" type="Node2D" parent="."]
+
+[node name="AttackHitbox" type="Area2D" parent="AttackPivot"]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("4")
+damage = 1
+knockback = 140.0
+max_hits = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackPivot/AttackHitbox"]
+position = Vector2(40, -26)
+shape = SubResource("attack")
+disabled = true
+
+[node name="WallRay" type="RayCast2D" parent="."]
+position = Vector2(0, -10)
+target_position = Vector2(8, 0)
+collision_mask = 257
+
+[node name="LedgeRay" type="RayCast2D" parent="."]
+position = Vector2(6, -1)
+target_position = Vector2(0, 6)
+collision_mask = 129

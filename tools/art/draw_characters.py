@@ -14,9 +14,11 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import draw_act1_enemies  # noqa: E402
+import draw_bosses  # noqa: E402
 import draw_brood_mother  # noqa: E402
 import draw_enemies  # noqa: E402
 import draw_player  # noqa: E402
+import draw_raiders  # noqa: E402
 import draw_residents  # noqa: E402
 from char_rig import ROOT  # noqa: E402
 
@@ -41,7 +43,30 @@ def characters() -> dict:
                   "shoot_down": (1, False), "shoot_ddiag": (1, False), "run_shoot_down": (12, True),
                   "air_shoot_ddiag": (1, False), "hurt": (1, False), "roll": (14, True),
                   "dead": (1, False)}
-    return {
+    rd = draw_raiders.build()
+    raider_fps = {
+        "raider_grunt": {"walk": 7, "windup": 1, "swing": 14, "cower": 9, "die": 8},
+        "raider_rifleman": {"walk": 6, "aim": 1, "shoot": 14, "die": 8},
+        "raider_shield": {"walk": 5, "bash": 10, "die": 8},
+        "raider_grenadier": {"walk": 6, "windup": 1, "throw": 10, "die": 8},
+        "scout_drone": {"fly": 16, "die": 10},
+    }
+    once_r = {"die", "swing", "shoot", "bash", "throw", "windup", "aim"}
+    raiders = {name: ((draw_raiders.DRONE_W, draw_raiders.DRONE_H) if name == "scout_drone" else (draw_raiders.W, draw_raiders.H),
+                      {k: (rd[name][k], fps, k not in once_r) for k, fps in anims.items()})
+               for name, anims in raider_fps.items()}
+    bo = draw_bosses.build()
+    lev_fps = {"idle": 3, "spit": 8, "slam": 1, "stun": 4, "die": 5}
+    cap_fps = {"walk": 5, "flame": 10, "shield": 4, "call": 3, "die": 5}
+    once_b = {"die", "slam"}
+    war_fps = {"walk": 5, "windup": 1, "swing": 12, "aim": 1, "shoot": 14, "leap": 1, "land": 1, "roar": 4, "throw": 8, "die": 5}
+    once_w = {"die", "swing", "shoot", "throw"}
+    bosses = {
+        "leviathan": ((draw_bosses.LEV_W, draw_bosses.LEV_H), {k: (bo["leviathan"][k], fps, k not in once_b) for k, fps in lev_fps.items()}),
+        "kiln_captain": ((draw_bosses.CAP_W, draw_bosses.CAP_H), {k: (bo["kiln_captain"][k], fps, k not in once_b) for k, fps in cap_fps.items()}),
+        "kiln_warlord": ((draw_bosses.WAR_W, draw_bosses.WAR_H), {k: (bo["kiln_warlord"][k], fps, k not in once_w) for k, fps in war_fps.items()}),
+    }
+    return raiders | bosses | {
         "player": ((draw_player.W, draw_player.H),
                    {k: (p[k], fps, loop) for k, (fps, loop) in player_fps.items()}),
         "ash_rat": ((draw_enemies.RAT_W, draw_enemies.RAT_H), {"run": (e["rat_run"], 10, True), "die": (e["rat_die"], 10, False)}),

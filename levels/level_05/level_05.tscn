@@ -1,0 +1,349 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/level.gd" id="level"]
+[ext_resource type="Resource" path="res://data/terrain/level05.tres" id="terrain"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/bg_act2_sky.png" id="tex_bg_act2_sky"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/bg_level05_far.png" id="tex_bg_level05_far"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/bg_level05_near.png" id="tex_bg_level05_near"]
+[ext_resource type="PackedScene" path="res://levels/objects/block.tscn" id="block"]
+[ext_resource type="PackedScene" path="res://levels/objects/conveyor.tscn" id="conveyor"]
+[ext_resource type="PackedScene" path="res://levels/objects/crusher.tscn" id="crusher"]
+[ext_resource type="PackedScene" path="res://levels/objects/liquid.tscn" id="liquid"]
+[ext_resource type="PackedScene" path="res://levels/objects/alarm_trigger.tscn" id="alarm"]
+[ext_resource type="PackedScene" path="res://levels/objects/kill_zone.tscn" id="kill"]
+[ext_resource type="PackedScene" path="res://levels/objects/sign.tscn" id="sign"]
+[ext_resource type="PackedScene" path="res://levels/objects/pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://levels/objects/intel_pickup.tscn" id="intel"]
+[ext_resource type="PackedScene" path="res://levels/objects/checkpoint.tscn" id="cp"]
+[ext_resource type="PackedScene" path="res://enemies/husk/husk.tscn" id="husk"]
+[ext_resource type="PackedScene" path="res://enemies/spitter/spitter.tscn" id="spitter"]
+[ext_resource type="PackedScene" path="res://enemies/raiders/raider_rifleman.tscn" id="rifleman"]
+[ext_resource type="PackedScene" path="res://enemies/raiders/raider_grunt.tscn" id="grunt"]
+[ext_resource type="PackedScene" path="res://enemies/glow_hound/glow_hound.tscn" id="hound"]
+[ext_resource type="PackedScene" path="res://levels/objects/level_exit.tscn" id="exit"]
+[ext_resource type="PackedScene" path="res://levels/objects/parallax_backdrop.tscn" id="backdrop"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="hud"]
+
+
+[node name="Level05" type="Node2D"]
+script = ExtResource("level")
+level_id = &"level_05"
+next_level = &"level_06"
+camera_limits = Rect2i(0, -224, 2400, 288)
+
+[node name="ParallaxBackdrop" parent="." instance=ExtResource("backdrop")]
+layers = Array[Texture2D]([ExtResource("tex_bg_act2_sky"), ExtResource("tex_bg_level05_far"), ExtResource("tex_bg_level05_near")])
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="WallLeft" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(-32, -224)
+style = ExtResource("terrain")
+size_tiles = Vector2i(2, 18)
+
+[node name="GroundStart" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(0, 0)
+style = ExtResource("terrain")
+size_tiles = Vector2i(20, 4)
+
+[node name="HallBase" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(320, 16)
+style = ExtResource("terrain")
+size_tiles = Vector2i(24, 3)
+
+[node name="Belt1" parent="Terrain" instance=ExtResource("conveyor")]
+position = Vector2(320, 0)
+size_tiles = Vector2i(8, 1)
+belt_speed = 45
+
+[node name="Belt2" parent="Terrain" instance=ExtResource("conveyor")]
+position = Vector2(448, 0)
+size_tiles = Vector2i(8, 1)
+belt_speed = -45
+
+[node name="Belt3" parent="Terrain" instance=ExtResource("conveyor")]
+position = Vector2(576, 0)
+size_tiles = Vector2i(8, 1)
+belt_speed = 45
+
+[node name="Catwalk1" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(336, -32)
+style = ExtResource("terrain")
+size_tiles = Vector2i(3, 1)
+one_way = true
+
+[node name="Catwalk2" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(528, -32)
+style = ExtResource("terrain")
+size_tiles = Vector2i(3, 1)
+one_way = true
+
+[node name="Ground2" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(704, 0)
+style = ExtResource("terrain")
+size_tiles = Vector2i(32, 4)
+
+[node name="Crates" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(800, -32)
+style = ExtResource("terrain")
+size_tiles = Vector2i(2, 2)
+
+[node name="RaiderDeck" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(864, -48)
+style = ExtResource("terrain")
+size_tiles = Vector2i(6, 1)
+one_way = true
+
+[node name="ChannelFloor" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1216, 32)
+style = ExtResource("terrain")
+size_tiles = Vector2i(24, 2)
+
+[node name="ChannelWalk1" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1248, -32)
+style = ExtResource("terrain")
+size_tiles = Vector2i(3, 1)
+one_way = true
+
+[node name="ChannelWalk2" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1328, -48)
+style = ExtResource("terrain")
+size_tiles = Vector2i(3, 1)
+one_way = true
+
+[node name="ChannelWalk3" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1408, -32)
+style = ExtResource("terrain")
+size_tiles = Vector2i(3, 1)
+one_way = true
+
+[node name="ChannelWalk4" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1488, -48)
+style = ExtResource("terrain")
+size_tiles = Vector2i(3, 1)
+one_way = true
+
+[node name="ControlStep" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1440, -80)
+style = ExtResource("terrain")
+size_tiles = Vector2i(2, 1)
+one_way = true
+
+[node name="ControlRoom" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1360, -112)
+style = ExtResource("terrain")
+size_tiles = Vector2i(4, 1)
+one_way = true
+
+[node name="ReactorFloor" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1600, 0)
+style = ExtResource("terrain")
+size_tiles = Vector2i(18, 4)
+
+[node name="Climb1" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1776, -32)
+style = ExtResource("terrain")
+size_tiles = Vector2i(3, 1)
+one_way = true
+
+[node name="Climb2" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1840, -64)
+style = ExtResource("terrain")
+size_tiles = Vector2i(2, 1)
+one_way = true
+
+[node name="HighGround" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1888, -80)
+style = ExtResource("terrain")
+size_tiles = Vector2i(32, 9)
+
+[node name="WallRight" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(2400, -224)
+style = ExtResource("terrain")
+size_tiles = Vector2i(2, 18)
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Press1" parent="Hazards" instance=ExtResource("crusher")]
+position = Vector2(400, -70)
+width = 32
+drop = 64
+offset = 0
+
+[node name="Press2" parent="Hazards" instance=ExtResource("crusher")]
+position = Vector2(496, -70)
+width = 32
+drop = 64
+offset = 1.5
+
+[node name="Press3" parent="Hazards" instance=ExtResource("crusher")]
+position = Vector2(640, -70)
+width = 32
+drop = 64
+offset = 0.8
+
+[node name="Channel" parent="Hazards" instance=ExtResource("liquid")]
+position = Vector2(1216, 0)
+size = Vector2(384, 32)
+mode = "surge"
+low_height = 32
+high_height = 32
+radiation_per_second = 45
+look = "sludge"
+
+[node name="ReactorFlood" parent="Hazards" instance=ExtResource("liquid")]
+position = Vector2(1600, -72)
+size = Vector2(288, 72)
+mode = "surge"
+low_height = 2
+high_height = 72
+radiation_per_second = 40
+rise_speed = 12.0
+look = "sludge"
+
+[node name="KillZone" parent="Hazards" instance=ExtResource("kill")]
+position = Vector2(-32, 96)
+size = Vector2(2464, 32)
+
+[node name="Lights" type="Node2D" parent="."]
+
+[node name="Signs" type="Node2D" parent="."]
+
+[node name="SignConveyor" parent="Signs" instance=ExtResource("sign")]
+position = Vector2(256, 0)
+text_key = "SIGN_CONVEYOR"
+
+[node name="SignRaider" parent="Signs" instance=ExtResource("sign")]
+position = Vector2(752, 0)
+text_key = "SIGN_RAIDER"
+
+[node name="SignRifleman" parent="Signs" instance=ExtResource("sign")]
+position = Vector2(848, 0)
+text_key = "SIGN_RIFLEMAN"
+
+[node name="SignAlarm" parent="Signs" instance=ExtResource("sign")]
+position = Vector2(1616, 0)
+text_key = "SIGN_ALARM"
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Ammo1" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(96, -8)
+kind = "ammo"
+
+[node name="Food1" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(224, -8)
+
+[node name="DevicesCatwalk" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(360, -40)
+kind = "devices"
+
+[node name="CureCatwalk" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(552, -40)
+kind = "cure"
+
+[node name="Ammo2" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(768, -8)
+kind = "ammo"
+
+[node name="CureCrates" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(816, -40)
+kind = "cure"
+
+[node name="Food2" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(992, -8)
+
+[node name="DevicesChannel" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1272, -40)
+kind = "devices"
+
+[node name="CureChannel" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1512, -56)
+kind = "cure"
+
+[node name="Ammo3" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1648, -8)
+kind = "ammo"
+
+[node name="FoodHigh" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(2080, -88)
+
+[node name="DevicesHigh" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(2240, -88)
+kind = "devices"
+
+[node name="Intel" type="Node2D" parent="."]
+
+[node name="StoryOrders" parent="Intel" instance=ExtResource("intel")]
+position = Vector2(1696, -12)
+document_id = &"doc_l05_orders"
+
+[node name="HiddenShiftLog" parent="Intel" instance=ExtResource("intel")]
+position = Vector2(1392, -124)
+document_id = &"doc_l05_shift"
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="CheckpointHall" parent="Checkpoints" instance=ExtResource("cp")]
+position = Vector2(720, 0)
+
+[node name="CheckpointChannel" parent="Checkpoints" instance=ExtResource("cp")]
+position = Vector2(1184, 0)
+
+[node name="CheckpointReactor" parent="Checkpoints" instance=ExtResource("cp")]
+position = Vector2(1568, 0)
+
+[node name="CheckpointHigh" parent="Checkpoints" instance=ExtResource("cp")]
+position = Vector2(1936, -80)
+
+[node name="Gates" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Husk1" parent="Enemies" instance=ExtResource("husk")]
+position = Vector2(192, -2)
+
+[node name="Spitter1" parent="Enemies" instance=ExtResource("spitter")]
+position = Vector2(816, -34)
+
+[node name="Rifleman1" parent="Enemies" instance=ExtResource("rifleman")]
+position = Vector2(912, -50)
+
+[node name="Grunt1" parent="Enemies" instance=ExtResource("grunt")]
+position = Vector2(1024, -2)
+
+[node name="Grunt2" parent="Enemies" instance=ExtResource("grunt")]
+position = Vector2(1088, -2)
+
+[node name="Hound1" parent="Enemies" instance=ExtResource("hound")]
+position = Vector2(1152, -2)
+
+[node name="Husk2" parent="Enemies" instance=ExtResource("husk")]
+position = Vector2(1344, -50)
+
+[node name="Grunt3" parent="Enemies" instance=ExtResource("grunt")]
+position = Vector2(1760, -2)
+
+[node name="Rifleman2" parent="Enemies" instance=ExtResource("rifleman")]
+position = Vector2(1984, -82)
+
+[node name="Grunt4" parent="Enemies" instance=ExtResource("grunt")]
+position = Vector2(2112, -82)
+
+[node name="Grunt5" parent="Enemies" instance=ExtResource("grunt")]
+position = Vector2(2192, -82)
+
+[node name="ReactorAlarm" parent="." instance=ExtResource("alarm")]
+position = Vector2(1664, -48)
+size = Vector2(64, 48)
+targets = Array[NodePath]([NodePath("../Hazards/ReactorFlood")])
+
+[node name="LevelExit" parent="." instance=ExtResource("exit")]
+position = Vector2(2352, -128)
+size = Vector2(48, 48)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(40, 0)
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

@@ -2,6 +2,8 @@ extends Control
 ## Title screen: continue a saved game, start a new one, or quit.
 
 const COL_ACCENT := Color("e8b96e")
+const COL_INK := Color("0e0e12")
+const BACKGROUND: Texture2D = preload("res://art/backgrounds/pic_title.png")
 
 var _box: VBoxContainer
 var _new_button: Button
@@ -9,33 +11,35 @@ var _confirm_new: bool = false
 
 
 func _ready() -> void:
-	var bg := ColorRect.new()
-	bg.color = Color("121115")
+	# Background: the scavenger on the road at dusk, the relay tower far off (art/backgrounds/pic_title.png).
+	var bg := TextureRect.new()
+	bg.texture = BACKGROUND
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	add_child(bg)
-	var horizon := ColorRect.new()
-	horizon.color = Color("2a2220")
-	horizon.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	horizon.offset_top = -50.0
-	add_child(horizon)
 	var title := Label.new()
 	title.text = tr("GAME_TITLE")
 	title.add_theme_font_size_override("font_size", 32)
 	title.add_theme_color_override("font_color", COL_ACCENT)
+	title.add_theme_color_override("font_outline_color", COL_INK)
+	title.add_theme_constant_override("outline_size", 4)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	title.offset_top = 28.0
+	title.offset_top = 14.0
 	title.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	add_child(title)
+	# Menu in a dark panel on the left, clear of the scavenger and the sun.
+	var panel := PanelContainer.new()
+	panel.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	panel.offset_left = 14.0
+	panel.offset_right = 132.0
+	panel.offset_top = -16.0
+	panel.offset_bottom = -16.0
+	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN  # fits the buttons, grows upward from the bottom
+	add_child(panel)
 	_box = VBoxContainer.new()
-	_box.set_anchors_preset(Control.PRESET_CENTER)
-	_box.custom_minimum_size = Vector2(110.0, 0.0)
-	_box.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_box.grow_vertical = Control.GROW_DIRECTION_BOTH
-	_box.offset_top = 20.0
-	_box.offset_bottom = 20.0
 	_box.add_theme_constant_override("separation", 3)
-	add_child(_box)
+	panel.add_child(_box)
 	if SaveManager.has_save():
 		_add_button(tr("TITLE_CONTINUE"), _continue)
 	_new_button = _add_button(tr("TITLE_NEW"), _new_game)

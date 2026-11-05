@@ -3,8 +3,10 @@
 Used by tools/levels/build_act1_levels.py to lay out the first versions of levels 2 to 4.
 Positions: blocks, gates and crumble platforms in 16 px tiles (x, y of the top-left corner);
 everything else in pixels. Ground level is y = 0, up is negative.
-Once written, a level is an ordinary scene: edit it in Godot (re-running the builder overwrites it).
+Once written, a level is an ordinary scene: edit it in Godot. A builder skips scenes the editor
+has saved (they may hold hand edits) unless run with --force.
 """
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -33,6 +35,24 @@ SCENES = {
     "spitter": "res://enemies/spitter/spitter.tscn",
     "crawler": "res://enemies/crawler/crawler.tscn",
     "brood": "res://enemies/bosses/brood_mother/brood_mother.tscn",
+    "weapon": "res://levels/objects/weapon_pickup.tscn",
+    "grunt": "res://enemies/raiders/raider_grunt.tscn",
+    "rifleman": "res://enemies/raiders/raider_rifleman.tscn",
+    "shield": "res://enemies/raiders/raider_shield.tscn",
+    "grenadier": "res://enemies/raiders/raider_grenadier.tscn",
+    "drone": "res://enemies/raiders/scout_drone.tscn",
+    "leviathan": "res://enemies/bosses/leviathan/leviathan.tscn",
+    "captain": "res://enemies/bosses/kiln_captain/kiln_captain.tscn",
+    "conveyor": "res://levels/objects/conveyor.tscn",
+    "crusher": "res://levels/objects/crusher.tscn",
+    "liquid": "res://levels/objects/liquid.tscn",
+    "alarm": "res://levels/objects/alarm_trigger.tscn",
+    "door": "res://levels/objects/device_door.tscn",
+    "crane": "res://levels/objects/crane.tscn",
+    "shelter": "res://levels/objects/shelter.tscn",
+    "storm": "res://levels/objects/storm.tscn",
+    "transmitter": "res://levels/objects/transmitter.tscn",
+    "warlord": "res://enemies/bosses/kiln_warlord/kiln_warlord.tscn",
 }
 GROUPS = ["Terrain", "Hazards", "Lights", "Signs", "Pickups", "Intel", "Checkpoints", "Gates", "Enemies"]
 
@@ -77,15 +97,52 @@ class Level:
             props.append("draw_top = false")
         self._node("Terrain", name, "block", (tx * T, ty * T), props)
 
-    def crumble(self, name, tx, ty, w, h=1):
+    def crumble(self, name, tx, ty, w, h=1, player_triggered=True, one_way=False):
         self._node("Terrain", name, "crumble", (tx * T, ty * T),
-                   ['style = ExtResource("terrain")', f"size_tiles = Vector2i({w}, {h})"])
+                   ['style = ExtResource("terrain")', f"size_tiles = Vector2i({w}, {h})"]
+                   + ([] if player_triggered else ["player_triggered = false"]) + (["one_way = true"] if one_way else []))
 
     def gate(self, name, tx, ty, w, h, look="shutter", closed=True):
         self._node("Gates", name, "gate", (tx * T, ty * T),
                    [f"size_tiles = Vector2i({w}, {h})", f'look = "{look}"', f"closed = {'true' if closed else 'false'}"])
 
+    def conveyor(self, name, tx, ty, w, speed):
+        self._node("Terrain", name, "conveyor", (tx * T, ty * T), [f"size_tiles = Vector2i({w}, 1)", f"belt_speed = {speed:g}"])
+
+    def crane(self, name, x, y, height, jib):
+        self._node("Terrain", name, "crane", (x, y), [f"height = {height:g}", f"jib_length = {jib:g}"])
+
+    def door(self, name, tx, ty, w, h, cost):
+        self._node("Gates", name, "door", (tx * T, ty * T), [f"size_tiles = Vector2i({w}, {h})", f"cost = {cost}"])
+
     # --- hazards and objects -----------------------------------------------
+    def shelter(self, name, x, floor_y, w, h=48):
+        """A roofed shelter from the storm: the sheltered area is w x h pixels above floor_y."""
+        self._node("Hazards", name, "shelter", (x, floor_y - h), [f"size = {v2(w, h)}"])
+
+    def storm(self, **props):
+        self._node("", "Storm", "storm", (0, 0), [f"{k} = {val}" for k, val in props.items()])
+
+    def transmitter(self, name, x, y):
+        self._node("", name, "transmitter", (x, y), [])
+
+    def crusher(self, name, x, floor_y, width=32, drop=64, offset=0.0, interval=None):
+        """A press over the floor at floor_y (pixels); its head lands on the floor."""
+        props = [f"width = {width:g}", f"drop = {drop:g}", f"offset = {offset:g}"] + ([f"interval = {interval:g}"] if interval else [])
+        self._node("Hazards", name, "crusher", (x, floor_y - 6 - drop), props)
+
+    def liquid(self, name, x, bottom, w, mode="tide", low=8, high=48, per_second=20, **kw):
+        """Moving contaminated liquid: bottom edge at `bottom` (pixels), surface between low and high."""
+        props = [f"size = {v2(w, high)}", f'mode = "{mode}"', f"low_height = {low:g}", f"high_height = {high:g}",
+                 f"radiation_per_second = {per_second:g}"] + [f"{k} = {val}" for k, val in kw.items()]
+        self._node("Hazards", name, "liquid", (x, bottom - high), props)
+
+    def alarm(self, name, x, y, w, h, targets):
+        self.names.add(name)
+        paths = ", ".join(f'NodePath("../Hazards/{t}")' for t in targets)
+        self.tail.append(f'[node name="{name}" parent="." instance=ExtResource("{self._scene("alarm")}")]\n'
+                         f"position = {v2(x, y)}\nsize = {v2(w, h)}\ntargets = Array[NodePath]([{paths}])")
+
     def rad(self, name, x, y, w, h, per_second=None):
         props = [f"size = {v2(w, h)}"] + ([f"radiation_per_second = {per_second:g}"] if per_second else [])
         self._node("Hazards", name, "rad", (x, y), props)
@@ -106,6 +163,9 @@ class Level:
     def pickup(self, name, x, y, kind="food"):
         self._node("Pickups", name, "pickup", (x, y), [] if kind == "food" else [f'kind = "{kind}"'])
 
+    def weapon(self, name, x, y, weapon_id):
+        self._node("Pickups", name, "weapon", (x, y), [f'weapon_id = &"{weapon_id}"'])
+
     def intel(self, name, x, y, doc):
         self._node("Intel", name, "intel", (x, y), [f'document_id = &"{doc}"'])
 
@@ -113,7 +173,8 @@ class Level:
         self._node("Checkpoints", name, "cp", (x, y), [])
 
     def enemy(self, name, kind, x, y=0, **kw):
-        self._node("Enemies", name, kind, (x, y), [f"{k} = {val}" for k, val in kw.items()])
+        # Spawn 2 px above the surface: a body placed exactly on a one-way platform can drop through it.
+        self._node("Enemies", name, kind, (x, y - 2), [f"{k} = {val}" for k, val in kw.items()])
 
     def arena(self, x, y, w, h, boss, gates, lamps, burrows):
         name = "BossArena"
@@ -143,7 +204,8 @@ class Level:
         cx, cy, cw, ch = self.camera
         out.append(f'\n[node name="{self.node_name}" type="Node2D"]\nscript = ExtResource("level")\n'
                    f'level_id = &"{self.level_id}"\nnext_level = &"{self.next_level}"\n'
-                   f"camera_limits = Rect2i({cx}, {cy}, {cw}, {ch})" + ("\ndark = true" if dark else ""))
+                   f"camera_limits = Rect2i({cx}, {cy}, {cw}, {ch})" + ("\ndark = true" if dark else "")
+                   + "".join("\n" + line for line in self.root_props))
         out.append(f'[node name="ParallaxBackdrop" parent="." instance=ExtResource("backdrop")]\n' + "\n".join(self.backdrop_props))
         for g in GROUPS:
             out.append(f'[node name="{g}" type="Node2D" parent="."]')
@@ -152,6 +214,11 @@ class Level:
         out.append(f'[node name="Player" parent="." instance=ExtResource("player")]\nposition = {v2(*player)}')
         out.append('[node name="HUD" parent="." instance=ExtResource("hud")]')
         target = ROOT / path
+        # A scene the Godot editor has saved carries a uid in its first line: it may hold hand edits,
+        # so it is only overwritten with --force on the command line.
+        if target.exists() and 'uid="' in target.read_text().split("\n", 1)[0] and "--force" not in sys.argv:
+            print("skipped", path, "(edited in Godot; pass --force to overwrite)")
+            return
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text("\n\n".join(out) + "\n")
         print("wrote", path, f"({sum(len(n) for n in self.nodes.values()) + len(self.tail)} nodes)")

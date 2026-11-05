@@ -1,7 +1,9 @@
 extends Control
 ## Base for Haven panels: a framed window with a title, a list of buttons on the left,
 ## a detail area on the right and a key hint. Subclasses fill the list and detail.
-## Up/down picks, E/Enter uses, Esc closes.
+## Up/down picks, E/Enter uses, Esc closes. Both the list and the detail area scroll when their
+## content is taller than the screen: the list follows the selection, A/D (or the mouse wheel)
+## scroll the detail.
 
 signal closed
 
@@ -14,12 +16,16 @@ const COL_GOOD := Color("7fb52a")
 ## Ignore activations for a moment after opening, so the key that opened the panel doesn't use it.
 @export var input_grace: float = 0.15
 @export var list_width: float = 112.0
+## Pixels per second the detail area scrolls while A or D is held.
+@export var detail_scroll_speed: float = 90.0
 ## Small illustration shown at the top of the detail area (art/ui/vignette_*.png).
 @export var vignette: Texture2D
 
 var title_label: Label
 var list_box: VBoxContainer
 var detail_box: VBoxContainer
+var list_scroll: ScrollContainer
+var detail_scroll: ScrollContainer
 var hint_label: Label
 var _grace: float = 0.0
 var _selected: int = 0
@@ -51,18 +57,26 @@ func _ready() -> void:
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation", 8)
 	root.add_child(body)
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size.x = list_width
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	body.add_child(scroll)
+	# Both columns scroll, so a long list or a long detail never pushes the window off screen.
+	list_scroll = ScrollContainer.new()
+	list_scroll.custom_minimum_size.x = list_width
+	list_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	list_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	list_scroll.follow_focus = true
+	body.add_child(list_scroll)
 	list_box = VBoxContainer.new()
 	list_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list_box.add_theme_constant_override("separation", 2)
-	scroll.add_child(list_box)
+	list_scroll.add_child(list_box)
+	detail_scroll = ScrollContainer.new()
+	detail_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	detail_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	body.add_child(detail_scroll)
 	detail_box = VBoxContainer.new()
 	detail_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	detail_box.add_theme_constant_override("separation", 3)
-	body.add_child(detail_box)
+	detail_scroll.add_child(detail_box)
 	hint_label = Label.new()
 	hint_label.add_theme_color_override("font_color", COL_DIM)
 	hint_label.text = tr("UI_HINT_PANEL")
@@ -75,7 +89,7 @@ func _ready() -> void:
 func open() -> void:
 	visible = true
 	_grace = input_grace
-	_selected = 0
+	_selected = _default_selection()
 	refresh()
 
 
@@ -86,12 +100,20 @@ func close() -> void:
 
 func _process(delta: float) -> void:
 	_grace -= delta
+	if visible:
+		var dir: float = Input.get_axis("ui_left", "ui_right")
+		if dir != 0.0:
+			detail_scroll.scroll_vertical += roundi(dir * detail_scroll_speed * delta)
 
 
 func _input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed("ui_cancel"):
+	if not visible:
+		return
+	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_on_cancel()
+	elif event.is_action("ui_left") or event.is_action("ui_right"):
+		get_viewport().set_input_as_handled()  # A/D scroll the detail (handled in _process), not the focus
 
 
 ## Esc: close by default; subclasses with sub-views override.
@@ -114,6 +136,7 @@ func refresh() -> void:
 		b.focus_entered.connect(_on_focus.bind(i))
 		b.pressed.connect(_on_pressed.bind(i))
 		list_box.add_child(b)
+		_decorate_item(b, i)
 	if items.is_empty():
 		_show_detail(-1)
 		return
@@ -134,6 +157,7 @@ func _on_pressed(index: int) -> void:
 
 
 func clear_detail() -> void:
+	detail_scroll.scroll_vertical = 0
 	for c in detail_box.get_children():
 		detail_box.remove_child(c)
 		c.queue_free()
@@ -162,6 +186,22 @@ func _list_items() -> Array[String]:
 
 func _item_enabled(_index: int) -> bool:
 	return true
+
+
+## Row selected when the panel opens.
+func _default_selection() -> int:
+	return 0
+
+
+## Styles a list row after it is created (text colour, a drawn bar...).
+func _decorate_item(_button: Button, _index: int) -> void:
+	pass
+
+
+## Gives a row's text one colour in every state (normal, focused, hovered, pressed).
+func color_item(button: Button, color: Color) -> void:
+	for state in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
+		button.add_theme_color_override(state, color)
 
 
 func _show_detail(_index: int) -> void:

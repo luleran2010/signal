@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"rifle"
+name_key = "WEAPON_RIFLE"
+damage = 3
+knockback = 200.0
+pellets = 1
+spread_degrees = 0.0
+ammo_per_shot = 1
+cooldown = 0.6
+bullet_speed = 520.0
+bullet_lifetime = 0.9
+bullet_length = 10
+bullet_color = Color(0.94, 0.82, 0.6, 1)
