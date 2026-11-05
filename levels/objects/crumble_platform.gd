@@ -3,7 +3,7 @@ extends "res://levels/objects/block.gd"
 ## A platform that gives way: shakes for a moment after the player lands on it, falls away,
 ## and comes back after a while. Used for collapsing overpasses and rotten floors.
 
-@export var crumble_delay: float = 0.45
+@export var crumble_delay: float = 1.0
 @export var respawn_time: float = 3.0
 @export var fall_distance: float = 40.0
 ## Off: only collapse() brings it down (the Warlord's landings), not the player standing on it.
