@@ -230,7 +230,7 @@ func _level_07() -> void:
 	_place(28.0 * T, 0.0)
 	await _wait(0.8)
 	await _shot("m4_l7_03_grenadier")
-	_place(77.0 * T, -130.0)
+	_place(76.0 * T, -114.0)
 	await _wait(0.3)
 	_check("relay plans collected", GameState.has_intel(&"doc_l07_plans"))
 	await _shot("m4_l7_04_records")

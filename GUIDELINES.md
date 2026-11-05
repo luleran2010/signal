@@ -49,6 +49,7 @@ Source of truth: the "Signal — Game Design & Production Plan" doc (Development
 ## Testing and quality
 - Tests use their own save file (`SaveManager.save_path`), never the player's save.
 - Run the game after every change; Godot output must show zero errors and zero warnings.
+- Levels laid out by a builder script must pass `python3 tools/levels/reach_check.py` (every intel, checkpoint, pickup and the exit reachable with the player's jump of about 39 px).
 - Every milestone ends with a playtest checklist that Leran plays through.
 - Target 60 fps on the Acer Swift Go 14 (Arc 140V).
 

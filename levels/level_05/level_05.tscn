@@ -68,13 +68,13 @@ size_tiles = Vector2i(8, 1)
 belt_speed = 45
 
 [node name="Catwalk1" parent="Terrain" instance=ExtResource("block")]
-position = Vector2(336, -80)
+position = Vector2(336, -32)
 style = ExtResource("terrain")
 size_tiles = Vector2i(3, 1)
 one_way = true
 
 [node name="Catwalk2" parent="Terrain" instance=ExtResource("block")]
-position = Vector2(528, -80)
+position = Vector2(528, -32)
 style = ExtResource("terrain")
 size_tiles = Vector2i(3, 1)
 one_way = true
@@ -90,7 +90,7 @@ style = ExtResource("terrain")
 size_tiles = Vector2i(2, 2)
 
 [node name="RaiderDeck" parent="Terrain" instance=ExtResource("block")]
-position = Vector2(896, -64)
+position = Vector2(864, -48)
 style = ExtResource("terrain")
 size_tiles = Vector2i(6, 1)
 one_way = true
@@ -236,11 +236,11 @@ kind = "ammo"
 position = Vector2(224, -8)
 
 [node name="DevicesCatwalk" parent="Pickups" instance=ExtResource("pickup")]
-position = Vector2(360, -88)
+position = Vector2(360, -40)
 kind = "devices"
 
 [node name="CureCatwalk" parent="Pickups" instance=ExtResource("pickup")]
-position = Vector2(552, -88)
+position = Vector2(552, -40)
 kind = "cure"
 
 [node name="Ammo2" parent="Pickups" instance=ExtResource("pickup")]
@@ -308,7 +308,7 @@ position = Vector2(192, 0)
 position = Vector2(816, -32)
 
 [node name="Rifleman1" parent="Enemies" instance=ExtResource("rifleman")]
-position = Vector2(944, -64)
+position = Vector2(912, -48)
 
 [node name="Grunt1" parent="Enemies" instance=ExtResource("grunt")]
 position = Vector2(1024, 0)

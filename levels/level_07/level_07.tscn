@@ -60,60 +60,80 @@ position = Vector2(2400, -224)
 style = ExtResource("terrain")
 size_tiles = Vector2i(2, 18)
 
+[node name="ShelfCrate" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(384, -16)
+style = ExtResource("terrain")
+size_tiles = Vector2i(1, 1)
+
 [node name="Shelf1" parent="Terrain" instance=ExtResource("block")]
-position = Vector2(416, -64)
+position = Vector2(416, -48)
 style = ExtResource("terrain")
 size_tiles = Vector2i(6, 1)
 one_way = true
 
 [node name="Shelf2" parent="Terrain" instance=ExtResource("block")]
-position = Vector2(544, -96)
+position = Vector2(528, -80)
 style = ExtResource("terrain")
 size_tiles = Vector2i(4, 1)
 one_way = true
 
 [node name="Stack1" parent="Terrain" instance=ExtResource("block")]
-position = Vector2(832, -48)
+position = Vector2(832, -32)
 style = ExtResource("terrain")
-size_tiles = Vector2i(4, 3)
+size_tiles = Vector2i(4, 2)
 
 [node name="Stack2" parent="Terrain" instance=ExtResource("block")]
-position = Vector2(928, -96)
+position = Vector2(912, -64)
 style = ExtResource("terrain")
 size_tiles = Vector2i(3, 1)
 one_way = true
 
 [node name="HighShelf" parent="Terrain" instance=ExtResource("block")]
-position = Vector2(864, -128)
+position = Vector2(848, -96)
 style = ExtResource("terrain")
 size_tiles = Vector2i(3, 1)
 one_way = true
 
-[node name="Stack3" parent="Terrain" instance=ExtResource("block")]
-position = Vector2(1024, -64)
+[node name="StackStep" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(976, -16)
 style = ExtResource("terrain")
-size_tiles = Vector2i(4, 4)
+size_tiles = Vector2i(1, 1)
+
+[node name="Stack3" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(992, -48)
+style = ExtResource("terrain")
+size_tiles = Vector2i(4, 3)
 
 [node name="Stack4" parent="Terrain" instance=ExtResource("block")]
-position = Vector2(1120, -112)
+position = Vector2(1088, -80)
 style = ExtResource("terrain")
 size_tiles = Vector2i(3, 1)
 one_way = true
 
 [node name="Records" parent="Terrain" instance=ExtResource("block")]
-position = Vector2(1184, -128)
+position = Vector2(1168, -112)
 style = ExtResource("terrain")
 size_tiles = Vector2i(6, 1)
 one_way = true
 
+[node name="BalconyCrate1" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1472, -32)
+style = ExtResource("terrain")
+size_tiles = Vector2i(2, 2)
+
 [node name="Balcony1" parent="Terrain" instance=ExtResource("block")]
-position = Vector2(1504, -80)
+position = Vector2(1504, -64)
 style = ExtResource("terrain")
 size_tiles = Vector2i(4, 1)
 one_way = true
 
+[node name="BalconyCrate2" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1696, -32)
+style = ExtResource("terrain")
+size_tiles = Vector2i(2, 2)
+
 [node name="Balcony2" parent="Terrain" instance=ExtResource("block")]
-position = Vector2(1728, -80)
+position = Vector2(1728, -64)
 style = ExtResource("terrain")
 size_tiles = Vector2i(4, 1)
 one_way = true
@@ -215,7 +235,7 @@ position = Vector2(320, -8)
 kind = "ammo"
 
 [node name="DevicesShelf" parent="Pickups" instance=ExtResource("pickup")]
-position = Vector2(576, -104)
+position = Vector2(560, -88)
 kind = "devices"
 
 [node name="Cure1" parent="Pickups" instance=ExtResource("pickup")]
@@ -227,14 +247,14 @@ position = Vector2(704, -8)
 kind = "devices"
 
 [node name="Food1" parent="Pickups" instance=ExtResource("pickup")]
-position = Vector2(848, -56)
+position = Vector2(848, -40)
 
 [node name="Ammo2" parent="Pickups" instance=ExtResource("pickup")]
-position = Vector2(1056, -72)
+position = Vector2(1024, -56)
 kind = "ammo"
 
 [node name="Cure2" parent="Pickups" instance=ExtResource("pickup")]
-position = Vector2(1248, -136)
+position = Vector2(1232, -120)
 kind = "cure"
 
 [node name="Ammo3" parent="Pickups" instance=ExtResource("pickup")]
@@ -246,7 +266,7 @@ position = Vector2(1632, -8)
 kind = "devices"
 
 [node name="Cure3" parent="Pickups" instance=ExtResource("pickup")]
-position = Vector2(1760, -88)
+position = Vector2(1760, -72)
 kind = "cure"
 
 [node name="Devices5" parent="Pickups" instance=ExtResource("pickup")]
@@ -263,11 +283,11 @@ kind = "devices"
 [node name="Intel" type="Node2D" parent="."]
 
 [node name="StoryPlans" parent="Intel" instance=ExtResource("intel")]
-position = Vector2(1232, -140)
+position = Vector2(1216, -124)
 document_id = &"doc_l07_plans"
 
 [node name="HiddenMemo" parent="Intel" instance=ExtResource("intel")]
-position = Vector2(888, -140)
+position = Vector2(872, -108)
 document_id = &"doc_l07_memo"
 
 [node name="Checkpoints" type="Node2D" parent="."]
@@ -304,7 +324,7 @@ cost = 2
 position = Vector2(352, 0)
 
 [node name="Grenadier1" parent="Enemies" instance=ExtResource("grenadier")]
-position = Vector2(464, -64)
+position = Vector2(464, -48)
 
 [node name="Drone1" parent="Enemies" instance=ExtResource("drone")]
 position = Vector2(608, -80)
@@ -313,7 +333,7 @@ position = Vector2(608, -80)
 position = Vector2(960, 0)
 
 [node name="Rifleman1" parent="Enemies" instance=ExtResource("rifleman")]
-position = Vector2(1056, -64)
+position = Vector2(1024, -48)
 
 [node name="Drone2" parent="Enemies" instance=ExtResource("drone")]
 position = Vector2(1152, -96)
@@ -322,7 +342,7 @@ position = Vector2(1152, -96)
 position = Vector2(1280, 0)
 
 [node name="Grenadier2" parent="Enemies" instance=ExtResource("grenadier")]
-position = Vector2(1536, -80)
+position = Vector2(1536, -64)
 
 [node name="Grunt3" parent="Enemies" instance=ExtResource("grunt")]
 position = Vector2(1600, 0)
@@ -331,7 +351,7 @@ position = Vector2(1600, 0)
 position = Vector2(1664, -100)
 
 [node name="Grenadier3" parent="Enemies" instance=ExtResource("grenadier")]
-position = Vector2(1760, -80)
+position = Vector2(1760, -64)
 
 [node name="Drone4" parent="Enemies" instance=ExtResource("drone")]
 position = Vector2(1824, -100)

@@ -63,7 +63,7 @@ style = ExtResource("terrain")
 size_tiles = Vector2i(6, 10)
 
 [node name="Watchtower" parent="Terrain" instance=ExtResource("block")]
-position = Vector2(416, -160)
+position = Vector2(416, -128)
 style = ExtResource("terrain")
 size_tiles = Vector2i(3, 1)
 one_way = true
@@ -110,6 +110,11 @@ position = Vector2(1152, 0)
 style = ExtResource("terrain")
 size_tiles = Vector2i(32, 4)
 
+[node name="TentCrate" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1440, -32)
+style = ExtResource("terrain")
+size_tiles = Vector2i(2, 2)
+
 [node name="Tent" parent="Terrain" instance=ExtResource("block")]
 position = Vector2(1472, -64)
 style = ExtResource("terrain")
@@ -122,13 +127,13 @@ style = ExtResource("terrain")
 size_tiles = Vector2i(34, 4)
 
 [node name="ArenaPlat1" parent="Terrain" instance=ExtResource("block")]
-position = Vector2(1792, -48)
+position = Vector2(1792, -32)
 style = ExtResource("terrain")
 size_tiles = Vector2i(4, 1)
 one_way = true
 
 [node name="ArenaPlat2" parent="Terrain" instance=ExtResource("block")]
-position = Vector2(2048, -48)
+position = Vector2(2048, -32)
 style = ExtResource("terrain")
 size_tiles = Vector2i(4, 1)
 one_way = true
@@ -172,7 +177,7 @@ position = Vector2(224, -8)
 kind = "ammo"
 
 [node name="Food1" parent="Pickups" instance=ExtResource("pickup")]
-position = Vector2(432, -168)
+position = Vector2(432, -136)
 
 [node name="Ammo2" parent="Pickups" instance=ExtResource("pickup")]
 position = Vector2(544, -8)
@@ -261,7 +266,7 @@ closed = true
 position = Vector2(240, 0)
 
 [node name="Rifleman1" parent="Enemies" instance=ExtResource("rifleman")]
-position = Vector2(432, -160)
+position = Vector2(432, -128)
 
 [node name="Shield1" parent="Enemies" instance=ExtResource("shield")]
 position = Vector2(640, 0)

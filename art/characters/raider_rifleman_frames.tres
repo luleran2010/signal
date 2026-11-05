@@ -1,34 +1,10 @@
-[gd_resource type="SpriteFrames" load_steps=13 format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cp3bbm80fbgpo"]
 
-[ext_resource type="Texture2D" path="res://art/characters/raider_rifleman.png" id="sheet"]
-
-[sub_resource type="AtlasTexture" id="walk_0"]
-atlas = ExtResource("sheet")
-region = Rect2(0, 0, 40, 40)
-
-[sub_resource type="AtlasTexture" id="walk_1"]
-atlas = ExtResource("sheet")
-region = Rect2(40, 0, 40, 40)
-
-[sub_resource type="AtlasTexture" id="walk_2"]
-atlas = ExtResource("sheet")
-region = Rect2(80, 0, 40, 40)
-
-[sub_resource type="AtlasTexture" id="walk_3"]
-atlas = ExtResource("sheet")
-region = Rect2(120, 0, 40, 40)
+[ext_resource type="Texture2D" uid="uid://b1p1fmoiqk0gp" path="res://art/characters/raider_rifleman.png" id="sheet"]
 
 [sub_resource type="AtlasTexture" id="aim_0"]
 atlas = ExtResource("sheet")
 region = Rect2(0, 40, 40, 40)
-
-[sub_resource type="AtlasTexture" id="shoot_0"]
-atlas = ExtResource("sheet")
-region = Rect2(0, 80, 40, 40)
-
-[sub_resource type="AtlasTexture" id="shoot_1"]
-atlas = ExtResource("sheet")
-region = Rect2(40, 80, 40, 40)
 
 [sub_resource type="AtlasTexture" id="die_0"]
 atlas = ExtResource("sheet")
@@ -46,43 +22,39 @@ region = Rect2(80, 120, 40, 40)
 atlas = ExtResource("sheet")
 region = Rect2(120, 120, 40, 40)
 
+[sub_resource type="AtlasTexture" id="shoot_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 80, 40, 40)
+
+[sub_resource type="AtlasTexture" id="shoot_1"]
+atlas = ExtResource("sheet")
+region = Rect2(40, 80, 40, 40)
+
+[sub_resource type="AtlasTexture" id="walk_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="walk_1"]
+atlas = ExtResource("sheet")
+region = Rect2(40, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="walk_2"]
+atlas = ExtResource("sheet")
+region = Rect2(80, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="walk_3"]
+atlas = ExtResource("sheet")
+region = Rect2(120, 0, 40, 40)
+
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("walk_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("walk_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("walk_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("walk_3")
-}],
-"loop": true,
-"name": &"walk",
-"speed": 6.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("aim_0")
 }],
-"loop": false,
+"loop": 0,
 "name": &"aim",
 "speed": 1.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("shoot_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("shoot_1")
-}],
-"loop": false,
-"name": &"shoot",
-"speed": 14.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -97,7 +69,35 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("die_3")
 }],
-"loop": false,
+"loop": 0,
 "name": &"die",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("shoot_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("shoot_1")
+}],
+"loop": 0,
+"name": &"shoot",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("walk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_3")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 6.0
 }]

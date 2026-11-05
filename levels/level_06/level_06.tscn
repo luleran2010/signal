@@ -63,9 +63,29 @@ style = ExtResource("terrain")
 size_tiles = Vector2i(3, 3)
 
 [node name="Container3" parent="Terrain" instance=ExtResource("block")]
-position = Vector2(544, -64)
+position = Vector2(544, -48)
 style = ExtResource("terrain")
-size_tiles = Vector2i(3, 4)
+size_tiles = Vector2i(3, 3)
+
+[node name="StepA1" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(288, -16)
+style = ExtResource("terrain")
+size_tiles = Vector2i(1, 1)
+
+[node name="StepA2" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(416, -16)
+style = ExtResource("terrain")
+size_tiles = Vector2i(1, 1)
+
+[node name="StepA3" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(528, -16)
+style = ExtResource("terrain")
+size_tiles = Vector2i(1, 1)
+
+[node name="StepA4" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(624, -16)
+style = ExtResource("terrain")
+size_tiles = Vector2i(1, 1)
 
 [node name="Pier" parent="Terrain" instance=ExtResource("block")]
 position = Vector2(640, -48)
@@ -76,6 +96,12 @@ size_tiles = Vector2i(10, 7)
 position = Vector2(800, -64)
 style = ExtResource("terrain")
 size_tiles = Vector2i(25, 8)
+
+[node name="BridgeStep" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(928, -96)
+style = ExtResource("terrain")
+size_tiles = Vector2i(2, 1)
+one_way = true
 
 [node name="Bridge" parent="Terrain" instance=ExtResource("block")]
 position = Vector2(992, -128)
@@ -109,6 +135,21 @@ position = Vector2(1472, -48)
 style = ExtResource("terrain")
 size_tiles = Vector2i(2, 3)
 
+[node name="StepB1" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1248, -16)
+style = ExtResource("terrain")
+size_tiles = Vector2i(1, 1)
+
+[node name="StepB2" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1360, -16)
+style = ExtResource("terrain")
+size_tiles = Vector2i(1, 1)
+
+[node name="StepB3" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1456, -16)
+style = ExtResource("terrain")
+size_tiles = Vector2i(1, 1)
+
 [node name="PreArena" parent="Terrain" instance=ExtResource("block")]
 position = Vector2(1552, -32)
 style = ExtResource("terrain")
@@ -125,9 +166,24 @@ style = ExtResource("terrain")
 size_tiles = Vector2i(3, 3)
 
 [node name="ArenaCrate2" parent="Terrain" instance=ExtResource("block")]
-position = Vector2(1824, -64)
+position = Vector2(1824, -48)
 style = ExtResource("terrain")
-size_tiles = Vector2i(4, 4)
+size_tiles = Vector2i(4, 3)
+
+[node name="ArenaStep1" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1680, -16)
+style = ExtResource("terrain")
+size_tiles = Vector2i(1, 1)
+
+[node name="ArenaStep2" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1808, -16)
+style = ExtResource("terrain")
+size_tiles = Vector2i(1, 1)
+
+[node name="ArenaStep3" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1952, -16)
+style = ExtResource("terrain")
+size_tiles = Vector2i(1, 1)
 
 [node name="ArenaCrate3" parent="Terrain" instance=ExtResource("block")]
 position = Vector2(1968, -48)
@@ -214,7 +270,7 @@ position = Vector2(456, -56)
 kind = "devices"
 
 [node name="Cure1" parent="Pickups" instance=ExtResource("pickup")]
-position = Vector2(568, -72)
+position = Vector2(568, -56)
 kind = "cure"
 
 [node name="Ammo2" parent="Pickups" instance=ExtResource("pickup")]
@@ -292,7 +348,7 @@ closed = true
 position = Vector2(448, -48)
 
 [node name="Spitter1" parent="Enemies" instance=ExtResource("spitter")]
-position = Vector2(568, -64)
+position = Vector2(568, -48)
 
 [node name="Shield1" parent="Enemies" instance=ExtResource("shield")]
 position = Vector2(752, -48)
