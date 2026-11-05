@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://fmex5hjeb3xv" path="res://player/player_inventory.gd" id="7"]
 [ext_resource type="SpriteFrames" uid="uid://b1mthyg52jgs1" path="res://art/characters/player_frames.tres" id="8"]
 [ext_resource type="Script" uid="uid://yc75lckkacfy" path="res://player/player_animator.gd" id="9"]
-[ext_resource type="SpriteFrames" path="res://art/effects/swing_frames.tres" id="10"]
+[ext_resource type="SpriteFrames" uid="uid://d10au7pj0by5h" path="res://art/effects/swing_frames.tres" id="10"]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(10, 28)
@@ -35,7 +35,7 @@ shape = SubResource("body")
 [node name="Sprite" type="AnimatedSprite2D" parent="Visual" unique_id=950991812]
 scale = Vector2(0.9, 0.9)
 sprite_frames = ExtResource("8")
-animation = &"run_shoot"
+animation = &"shoot_up"
 offset = Vector2(0, -20)
 script = ExtResource("9")
 
@@ -84,6 +84,18 @@ centered = false
 
 [node name="Muzzle" type="Marker2D" parent="MeleePivot" unique_id=426007571]
 position = Vector2(11, -18.5)
+
+[node name="MuzzleRunShootDown" type="Marker2D" parent="MeleePivot" unique_id=1154334534]
+position = Vector2(11, -9.5)
+
+[node name="MuzzleRunShootUp" type="Marker2D" parent="MeleePivot" unique_id=1930847501]
+position = Vector2(10, -27.5)
+
+[node name="MuzzleShootDown" type="Marker2D" parent="MeleePivot" unique_id=1541211239]
+position = Vector2(4, -5.5)
+
+[node name="MuzzleShootUp" type="Marker2D" parent="MeleePivot" unique_id=1485005083]
+position = Vector2(4, -29.5)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=955929002]
 position = Vector2(0, -24)

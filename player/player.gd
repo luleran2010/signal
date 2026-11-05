@@ -173,7 +173,7 @@ func _shoot() -> void:
 		aim = Vector2(facing, -1.0).normalized() if horizontal else Vector2.UP
 	elif Input.is_action_pressed("aim_down"):
 		aim = Vector2(facing, 1.0).normalized() if horizontal else Vector2.DOWN
-	weapons.shoot(aim, get_parent(), global_position + Vector2(0.0, -16.0))
+	weapons.shoot(aim, get_parent())
 
 
 # --- Called by level objects -------------------------------------------
