@@ -421,5 +421,29 @@
 	},
 	"TOAST_AMMO_MADE": {
 		"en": "+%d ammo"
+	},
+	"WEAPON_PISTOL": {
+		"en": "Pistol"
+	},
+	"WEAPON_SHOTGUN": {
+		"en": "Shotgun"
+	},
+	"WEAPON_RIFLE": {
+		"en": "Rifle"
+	},
+	"TOAST_WEAPON_FOUND": {
+		"en": "New gun: %s   L switches guns"
+	},
+	"UPG_GUN_NAME": {
+		"en": "Gun sights"
+	},
+	"UPG_GUN_DESC": {
+		"en": "Filed sights and better powder: every bullet deals +1 damage."
+	},
+	"SIGN_SHOTGUN": {
+		"en": "Shotgun: 3 pellets, 2 ammo a shot. Best up close"
+	},
+	"SIGN_RIFLE": {
+		"en": "Rifle: 3 damage a shot, long range"
 	}
 }

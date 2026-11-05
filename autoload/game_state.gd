@@ -4,7 +4,7 @@ extends Node
 ## Other autoloads are fetched by path (not global name) so this script parses on its own.
 
 const DATA_PATH := "res://data/game_data.tres"
-const SAVE_VERSION: int = 2
+const SAVE_VERSION: int = 3
 
 var data: Resource
 
@@ -20,6 +20,11 @@ var unlocked_levels: Array[StringName] = []
 var cleared_levels: Array[StringName] = []
 ## Upgrade id (String) -> bought tier (int).
 var upgrades: Dictionary = {}
+## Guns found so far (weapon ids) and the one in hand.
+var owned_weapons: Array[StringName] = []
+var current_weapon: StringName = &""
+## Set when the relay transmission has been sent (the game's ending was reached).
+var game_completed: bool = false
 var current_level: StringName = &""
 
 
@@ -39,6 +44,9 @@ func new_game() -> void:
 	unlocked_levels.assign([&"level_01"])
 	cleared_levels.clear()
 	upgrades = {}
+	owned_weapons.assign([data.weapons[0].id])
+	current_weapon = data.weapons[0].id
+	game_completed = false
 	current_level = &""
 
 
@@ -102,8 +110,49 @@ func melee_bonus() -> int:
 	return int(stat_value("melee_bonus"))
 
 
+func gun_bonus() -> int:
+	return int(stat_value("gun_bonus"))
+
+
 func current_hp() -> int:
 	return max_health() if player_hp < 0 else mini(player_hp, max_health())
+
+
+# --- Guns ---------------------------------------------------------------
+
+func get_weapon(id: StringName) -> Resource:
+	for w: Resource in data.weapons:
+		if w.id == id:
+			return w
+	return null
+
+
+func has_weapon(id: StringName) -> bool:
+	return owned_weapons.has(id)
+
+
+## Adds a gun found in a level and puts it in hand. Returns false if it was already owned.
+func add_weapon(id: StringName) -> bool:
+	if has_weapon(id) or get_weapon(id) == null:
+		return false
+	owned_weapons.append(id)
+	current_weapon = id
+	_changed()
+	return true
+
+
+## Owned guns in catalogue order (the order the switch key cycles through).
+func owned_weapon_list() -> Array[Resource]:
+	var out: Array[Resource] = []
+	for w: Resource in data.weapons:
+		if has_weapon(w.id):
+			out.append(w)
+	return out
+
+
+func current_weapon_data() -> Resource:
+	var w: Resource = get_weapon(current_weapon)
+	return w if w and has_weapon(current_weapon) else data.weapons[0]
 
 
 # --- Workshop ammo ------------------------------------------------------
@@ -233,6 +282,9 @@ func to_dict() -> Dictionary:
 		"unlocked_levels": _to_strings(unlocked_levels),
 		"cleared_levels": _to_strings(cleared_levels),
 		"upgrades": upgrades,
+		"owned_weapons": _to_strings(owned_weapons),
+		"current_weapon": String(current_weapon),
+		"game_completed": game_completed,
 	}
 
 
@@ -252,6 +304,14 @@ func from_dict(d: Dictionary) -> void:
 	if saved is Dictionary:
 		for k: Variant in saved:
 			upgrades[String(k)] = int(saved[k])
+	var guns: Array[StringName] = _to_names(d.get("owned_weapons", []))
+	for g in guns:
+		if get_weapon(g) and not owned_weapons.has(g):
+			owned_weapons.append(g)
+	var held := StringName(str(d.get("current_weapon", "")))
+	if has_weapon(held):
+		current_weapon = held
+	game_completed = bool(d.get("game_completed", false))
 
 
 func _to_strings(names: Array[StringName]) -> Array[String]:

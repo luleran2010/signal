@@ -29,6 +29,8 @@ var _time: float = 0.0
 var _boss_name: String = ""
 var _boss_hp: int = 0
 var _boss_max: int = 0
+## Name of the gun in hand; shown only once the player owns more than one.
+var _weapon_name: String = ""
 
 
 func _ready() -> void:
@@ -48,10 +50,18 @@ func _ready() -> void:
 	if player:
 		player.stats_changed.connect(_on_stats_changed)
 		_on_stats_changed(player.get_stats())
+		player.weapons.weapon_changed.connect(_on_weapon_changed)
+		if player.weapons.weapon:
+			_on_weapon_changed(player.weapons.weapon)
 
 
 func _on_stats_changed(stats: Dictionary) -> void:
 	_stats = stats
+	queue_redraw()
+
+
+func _on_weapon_changed(w: Resource) -> void:
+	_weapon_name = tr(w.name_key) if GameState.owned_weapons.size() > 1 else ""
 	queue_redraw()
 
 
@@ -105,6 +115,9 @@ func _draw() -> void:
 	draw_rect(Rect2(inner.position, Vector2(roundf(inner.size.x * fill), inner.size.y)), COL_RAD_HOT if hot else COL_RAD)
 	# Carried counters with item icons.
 	_icon_count(font, ICON_AMMO, Vector2(4.0, 23.0), int(_stats["ammo"]))
+	if _weapon_name != "":
+		var ax: float = 21.0 + font.get_string_size(str(_stats["ammo"]), HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+		_text(font, Vector2(ax + 4.0, 33.0), _weapon_name)
 	_icon_count(font, ICON_CURE, Vector2(4.0, 37.0), int(_stats["cures"]))
 	# Banked resources, top right.
 	var dev_text: String = str(_stats["devices"])

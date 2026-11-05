@@ -76,5 +76,7 @@ func _format(u: Resource, value: float) -> String:
 			return "%d%%" % roundi(value * 100.0)
 		"melee_bonus":
 			return tr("MELEE_TIER_%d" % int(value))
+		"gun_bonus":
+			return "+%d" % int(value)
 		_:
 			return str(int(value))

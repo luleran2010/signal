@@ -5,6 +5,6 @@ extends Resource
 @export var id: StringName = &""
 @export var name_key: String = ""
 @export var desc_key: String = ""
-@export_enum("max_health", "radiation_resistance", "max_ammo", "max_cures", "melee_bonus") var stat: String = "max_health"
+@export_enum("max_health", "radiation_resistance", "max_ammo", "max_cures", "melee_bonus", "gun_bonus") var stat: String = "max_health"
 @export var values: Array[float] = [0.0]
 @export var costs: Array[int] = []

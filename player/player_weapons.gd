@@ -1,11 +1,14 @@
 extends Node
-## Player weapons: 3-hit melee combo and pistol. Lives on the Player as the "Weapons" node.
+## Player weapons: 3-hit melee combo and guns (pistol, shotgun, rifle; data/weapons/). All guns share
+## one ammo pool. The switch key cycles through the guns found so far. Lives on the Player as "Weapons".
 
 signal ammo_changed(ammo: int)
 ## A melee swing started (the sprite plays its swing).
 signal meleed
 ## A bullet was fired in `aim` direction.
 signal shot(aim: Vector2)
+## The gun in hand changed (weapon data resource).
+signal weapon_changed(weapon: Resource)
 
 const BULLET_SCENE: PackedScene = preload("res://player/bullet.tscn")
 
@@ -17,12 +20,15 @@ const BULLET_SCENE: PackedScene = preload("res://player/bullet.tscn")
 @export var combo_window: float = 0.4
 
 @export_group("Gun")
-@export var shoot_cooldown: float = 0.25
 @export var max_ammo: int = 30
 
 var ammo: int = 0
 ## Extra damage on every melee hit from the workshop weapon tier.
 var melee_bonus: int = 0
+## Extra damage on every bullet from the workshop gun upgrade.
+var gun_bonus: int = 0
+## The gun in hand (a WeaponData resource from data/weapons/).
+var weapon: Resource
 
 var _combo_index: int = 0
 var _combo_timer: float = 0.0
@@ -54,6 +60,8 @@ func _physics_process(delta: float) -> void:
 			melee_shape.set_deferred("disabled", true)
 	if _combo_timer <= 0.0:
 		_combo_index = 0
+	if get_parent().get("combat_enabled") and Input.is_action_just_pressed("switch_weapon"):
+		cycle_weapon()
 
 
 func melee() -> void:
@@ -74,37 +82,67 @@ func melee() -> void:
 	meleed.emit()
 
 
-## Fires one bullet in `aim` direction from the muzzle marker that matches the gun in that pose
+## Fires the gun in hand in `aim` direction from the muzzle marker that matches the gun in that pose
 ## (forward, diagonal up/down, straight up/down; markers set up by Leran in player.tscn).
+## Multi-pellet guns fan their bullets evenly around `aim`.
 func shoot(aim: Vector2, spawn_parent: Node) -> void:
-	if _shoot_cd > 0.0 or ammo <= 0:
+	var w: Resource = weapon if weapon else GameState.current_weapon_data()
+	if _shoot_cd > 0.0 or ammo < w.ammo_per_shot:
 		return
-	var bullet: Node2D = BULLET_SCENE.instantiate()
-	bullet.set("direction", aim)
-	if aim.x != 0.0:
-		if aim.y < 0.0:
-			bullet.position = muzzle_run_shoot_up.global_position
-		elif aim.y > 0.0:
-			bullet.position = muzzle_run_shoot_down.global_position
-		else:
-			bullet.position = muzzle.global_position
-	else:
-		if aim.y < 0.0:
-			bullet.position = muzzle_shoot_up.global_position
-		else:
-			bullet.position = muzzle_shoot_down.global_position
-	spawn_parent.add_child(bullet)
-	ammo -= 1
-	_shoot_cd = shoot_cooldown
+	var origin: Vector2 = _muzzle_for(aim).global_position
+	for i in w.pellets:
+		var t: float = 0.0 if w.pellets <= 1 else float(i) / float(w.pellets - 1) - 0.5
+		var bullet: Node2D = BULLET_SCENE.instantiate()
+		bullet.set("direction", aim.rotated(deg_to_rad(w.spread_degrees * t)))
+		bullet.set("damage", w.damage + gun_bonus)
+		bullet.set("knockback", w.knockback)
+		bullet.set("speed", w.bullet_speed)
+		bullet.set("lifetime", w.bullet_lifetime)
+		bullet.set("length", w.bullet_length)
+		bullet.set("color", w.bullet_color)
+		bullet.position = origin
+		spawn_parent.add_child(bullet)
+	ammo -= w.ammo_per_shot
+	_shoot_cd = w.cooldown
 	ammo_changed.emit(ammo)
 	shot.emit(aim)
 
 
+func _muzzle_for(aim: Vector2) -> Marker2D:
+	if aim.x != 0.0:
+		if aim.y < 0.0:
+			return muzzle_run_shoot_up
+		if aim.y > 0.0:
+			return muzzle_run_shoot_down
+		return muzzle
+	return muzzle_shoot_up if aim.y < 0.0 else muzzle_shoot_down
+
+
+## Puts a gun in hand (must be owned; GameState remembers the choice).
+func set_weapon(w: Resource) -> void:
+	weapon = w
+	GameState.current_weapon = w.id
+	weapon_changed.emit(w)
+
+
+## Switches to the next gun the player owns.
+func cycle_weapon() -> void:
+	var owned: Array[Resource] = GameState.owned_weapon_list()
+	if owned.size() <= 1:
+		return
+	var i: int = owned.find(weapon)
+	set_weapon(owned[(i + 1) % owned.size()])
+	EventBus.toast.emit(tr(weapon.name_key))
+
+
 ## Applies workshop upgrades and the carried ammo count.
-func configure(new_max_ammo: int, new_ammo: int, new_melee_bonus: int) -> void:
+func configure(new_max_ammo: int, new_ammo: int, new_melee_bonus: int, new_gun_bonus: int = 0) -> void:
 	max_ammo = new_max_ammo
 	ammo = clampi(new_ammo, 0, max_ammo)
 	melee_bonus = new_melee_bonus
+	gun_bonus = new_gun_bonus
+	weapon = GameState.current_weapon_data()
+	weapon_changed.emit(weapon)
 	ammo_changed.emit(ammo)
 
 

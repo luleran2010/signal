@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shotgun"
+name_key = "WEAPON_SHOTGUN"
+damage = 1
+knockback = 170.0
+pellets = 3
+spread_degrees = 22.0
+ammo_per_shot = 2
+cooldown = 0.6
+bullet_speed = 300.0
+bullet_lifetime = 0.3
+bullet_length = 3
+bullet_color = Color(0.96, 0.84, 0.6, 1)

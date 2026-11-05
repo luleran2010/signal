@@ -21,7 +21,7 @@ func apply_game_state() -> void:
 	health.set_max(GameState.max_health(), GameState.current_hp())
 	radiation.resistance = GameState.radiation_resistance()
 	radiation.set_value(GameState.player_rad)
-	weapons.configure(GameState.max_ammo(), GameState.ammo, GameState.melee_bonus())
+	weapons.configure(GameState.max_ammo(), GameState.ammo, GameState.melee_bonus(), GameState.gun_bonus())
 	_applying = false
 
 
@@ -50,6 +50,13 @@ func collect(kind: String, amount: int) -> bool:
 			GameState.food += amount
 		"devices":
 			GameState.devices += amount
+		_:
+			if kind.begins_with("weapon:"):
+				var id := StringName(kind.substr(7))
+				if not GameState.add_weapon(id):
+					return false
+				weapons.set_weapon(GameState.get_weapon(id))
+				EventBus.toast.emit(tr("TOAST_WEAPON_FOUND") % tr(GameState.get_weapon(id).name_key))
 	EventBus.pickup_collected.emit(StringName(kind), amount)
 	return true
 
