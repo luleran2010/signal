@@ -1,30 +1,6 @@
-[gd_resource type="SpriteFrames" load_steps=17 format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://b5gomhmttkai2"]
 
-[ext_resource type="Texture2D" path="res://art/characters/husk.png" id="sheet"]
-
-[sub_resource type="AtlasTexture" id="walk_0"]
-atlas = ExtResource("sheet")
-region = Rect2(0, 0, 40, 40)
-
-[sub_resource type="AtlasTexture" id="walk_1"]
-atlas = ExtResource("sheet")
-region = Rect2(40, 0, 40, 40)
-
-[sub_resource type="AtlasTexture" id="walk_2"]
-atlas = ExtResource("sheet")
-region = Rect2(80, 0, 40, 40)
-
-[sub_resource type="AtlasTexture" id="walk_3"]
-atlas = ExtResource("sheet")
-region = Rect2(120, 0, 40, 40)
-
-[sub_resource type="AtlasTexture" id="walk_4"]
-atlas = ExtResource("sheet")
-region = Rect2(160, 0, 40, 40)
-
-[sub_resource type="AtlasTexture" id="walk_5"]
-atlas = ExtResource("sheet")
-region = Rect2(200, 0, 40, 40)
+[ext_resource type="Texture2D" uid="uid://crm8g656r458l" path="res://art/characters/husk.png" id="sheet"]
 
 [sub_resource type="AtlasTexture" id="die_0"]
 atlas = ExtResource("sheet")
@@ -62,31 +38,32 @@ region = Rect2(280, 40, 40, 40)
 atlas = ExtResource("sheet")
 region = Rect2(320, 40, 40, 40)
 
+[sub_resource type="AtlasTexture" id="walk_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="walk_1"]
+atlas = ExtResource("sheet")
+region = Rect2(40, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="walk_2"]
+atlas = ExtResource("sheet")
+region = Rect2(80, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="walk_3"]
+atlas = ExtResource("sheet")
+region = Rect2(120, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="walk_4"]
+atlas = ExtResource("sheet")
+region = Rect2(160, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="walk_5"]
+atlas = ExtResource("sheet")
+region = Rect2(200, 0, 40, 40)
+
 [resource]
 animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("walk_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("walk_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("walk_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("walk_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("walk_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("walk_5")
-}],
-"loop": true,
-"name": &"walk",
-"speed": 6.0
-}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("die_0")
@@ -115,7 +92,30 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("die_8")
 }],
-"loop": false,
+"loop": 0,
 "name": &"die",
 "speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("walk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_5")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 6.0
 }]
