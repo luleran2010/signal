@@ -89,7 +89,7 @@ func _ready() -> void:
 func open() -> void:
 	visible = true
 	_grace = input_grace
-	_selected = 0
+	_selected = _default_selection()
 	refresh()
 
 
@@ -136,6 +136,7 @@ func refresh() -> void:
 		b.focus_entered.connect(_on_focus.bind(i))
 		b.pressed.connect(_on_pressed.bind(i))
 		list_box.add_child(b)
+		_decorate_item(b, i)
 	if items.is_empty():
 		_show_detail(-1)
 		return
@@ -185,6 +186,22 @@ func _list_items() -> Array[String]:
 
 func _item_enabled(_index: int) -> bool:
 	return true
+
+
+## Row selected when the panel opens.
+func _default_selection() -> int:
+	return 0
+
+
+## Styles a list row after it is created (text colour, a drawn bar...).
+func _decorate_item(_button: Button, _index: int) -> void:
+	pass
+
+
+## Gives a row's text one colour in every state (normal, focused, hovered, pressed).
+func color_item(button: Button, color: Color) -> void:
+	for state in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
+		button.add_theme_color_override(state, color)
 
 
 func _show_detail(_index: int) -> void:

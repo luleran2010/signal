@@ -5,7 +5,7 @@ Usage: python3 tools/art/build_act23.py RAW_DIR [ACT1_RAW_DIR] [part ...]
 RAW_DIR holds the images from tools/art/workflows/act2_skies, level05..10_art and ending_art
 (named by asset, e.g. bg_level05_far.png). ACT1_RAW_DIR holds the Act 1 map paper
 (doc_map_fragment), reused for the second map fragment so the two halves match.
-Parts: skies sky3 l05 l06 l07 l08 l09 l10 docs ending (default: all).
+Parts: menu skies sky3 l05 l06 l07 l08 l09 l10 docs ending (default: all).
 Writes palette-snapped art into art/ and a TerrainStyle per level into data/terrain/.
 """
 import sys
@@ -183,6 +183,14 @@ def ending(raw: Path) -> None:
     doc_picture(raw, "doc_ship_photo", (96, 72), 6)
     img = find(raw, "pic_northlight").filter(ImageFilter.MedianFilter(5))
     save(pixelate(img, size=(320, 180), cols=PAL, colors_max=16), "backgrounds/pic_northlight.png")
+
+
+def menu(raw: Path) -> None:
+    """Title screen picture (320 x 180) and the gate's route map (172 x 100, the map panel's size)."""
+    img = find(raw, "pic_title").filter(ImageFilter.MedianFilter(5))
+    save(pixelate(img, size=(320, 180), cols=PAL, colors_max=16), "backgrounds/pic_title.png")
+    m = find(raw, "pic_route_map").filter(ImageFilter.MedianFilter(5))
+    save(pixelate(m, size=(172, 100), cols=PAL, colors_max=12), "ui/route_map.png")
 
 
 if __name__ == "__main__":

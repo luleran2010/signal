@@ -1,5 +1,8 @@
 extends "res://ui/panels/panel_base.gd"
 ## Workshop: spend devices on tiered upgrades from data/upgrades/, or hand-load ammo (last row).
+## Each upgrade row and its detail show the tiers as a segmented bar (tier_bar.gd).
+
+const TierBar = preload("res://ui/panels/tier_bar.gd")
 
 
 func open() -> void:
@@ -14,11 +17,34 @@ func _upgrades() -> Array[Resource]:
 func _list_items() -> Array[String]:
 	var out: Array[String] = []
 	for u: Resource in _upgrades():
-		var tier: int = GameState.upgrade_tier(u.id)
-		var pips: String = "#".repeat(tier) + "-".repeat(u.costs.size() - tier)
-		out.append("%s  %s" % [tr(u.name_key), pips])
+		out.append(tr(u.name_key))
 	out.append(tr("WORKSHOP_AMMO") % GameState.data.ammo_craft_cost)
 	return out
+
+
+## Upgrade rows get a small tier bar at their right edge.
+func _decorate_item(button: Button, index: int) -> void:
+	if _is_ammo_row(index):
+		return
+	var u: Resource = _upgrades()[index]
+	var bar := _make_bar(u)
+	bar.anchor_left = 1.0
+	bar.anchor_right = 1.0
+	bar.anchor_top = 0.5
+	bar.anchor_bottom = 0.5
+	bar.offset_left = -4.0 - 7.0 * float(u.costs.size())
+	bar.offset_right = -4.0
+	bar.offset_top = -2.0
+	bar.offset_bottom = 3.0
+	button.add_child(bar)
+
+
+func _make_bar(u: Resource) -> Control:
+	var bar: Control = TierBar.new()
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.set("tiers", u.costs.size())
+	bar.set("bought", GameState.upgrade_tier(u.id))
+	return bar
 
 
 func _is_ammo_row(index: int) -> bool:
@@ -36,6 +62,10 @@ func _show_detail(index: int) -> void:
 	var u: Resource = _upgrades()[index]
 	var tier: int = GameState.upgrade_tier(u.id)
 	add_detail(tr(u.name_key))
+	var big := _make_bar(u)
+	big.custom_minimum_size = Vector2(22.0 * float(u.costs.size()), 7.0)
+	big.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	detail_box.add_child(big)
 	add_detail(tr(u.desc_key), COL_DIM)
 	var now: String = _format(u, u.values[tier])
 	if tier >= u.costs.size():

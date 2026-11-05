@@ -8,4 +8,4 @@ id = &"level_04"
 name_key = "LEVEL_04_NAME"
 act = 1
 scene_path = "res://levels/level_04/level_04.tscn"
-map_position = Vector2(0.48, 0.44)
+map_position = Vector2(0.820, 0.680)

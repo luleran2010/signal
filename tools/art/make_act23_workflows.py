@@ -64,6 +64,10 @@ SETS = {
         ("bg_level09_far", 1536, 640, 4581, "pixel art, 2d side-scrolling game background layer, distant skyline of melted burnt skyscraper stumps and broken towers on the rim of a nuclear crater, flat dark silhouette, backlit against a bright pale grey-green sky, high contrast"),
         ("bg_level09_near", 1536, 640, 4582, "pixel art, 2d side-scrolling game background layer, foreground of jagged black glass shards, twisted steel beams and bent street lamps sticking out of the ground, very dark silhouette, backlit against a bright pale grey-green sky, high contrast"),
     ],
+    "menu_art": [
+        ("pic_title", 1536, 832, 4601, "pixel art, 2d game title screen background, a lone survivor with a backpack standing on a hill of rubble at dusk, seen from behind, looking at a distant tall radio tower on the horizon, ruined city silhouettes, dusty amber sky with a pale sun, wide empty sky in the upper half, no text"),
+        ("pic_route_map", 1024, 640, 4602, "pixel art, top-down old hand-drawn paper map of a wild ruined region, a coastline with a harbour on the left side, a winding river, a road network, a large round crater in the north, mountains along the top edge, forests, worn yellowed paper with creases and stains, no text, no letters, no labels"),
+    ],
     "ending_art": [
         ("pic_northlight", 1536, 832, 4571, "pixel art, 2d game illustration, a walled city on a hill at dusk with warm lights in many windows, a tall radio mast with a red light, snowy pine forest, calm sky with first stars, hopeful"),
         ("doc_ship_photo", 1024, 1024, 4572, "pixel art, faded old photograph of a cargo ship deck with a radio mast, sepia tones, torn corners, plain dark background, no text"),
