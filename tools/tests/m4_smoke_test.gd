@@ -19,6 +19,11 @@ func _run() -> void:
 	await _level_08()
 	_act2_story()
 	await _haven_act2()
+	for n in [9, 10]:
+		var l3: Resource = GameState.get_level(StringName("level_%02d" % n))
+		_check("level %d has a scene" % n, l3.scene_path != "" and ResourceLoader.exists(l3.scene_path), l3.scene_path)
+	await _level_09()
+	await _level_10_and_ending()
 
 
 ## Gives the player plenty of health so a test sequence can't end in a trip back to Haven.
@@ -336,6 +341,115 @@ func _haven_act2() -> void:
 	_check("the list scrolls to the selected document", panel.list_scroll.scroll_vertical > 0, str(panel.list_scroll.scroll_vertical))
 	await _shot("m4_h_05_archive_list_end")
 	panel.close()
+
+
+func _level_09() -> void:
+	GameState.owned_weapons.assign([&"pistol", &"shotgun"])
+	var level: Node = await _open("res://levels/level_09/level_09.tscn")
+	_check("level 9 opens", _scene_name() == "Level09", _scene_name())
+	var player: Node = _tough_player()
+	var storm: Node = level.get_node("Storm")
+	await _wait(0.5)
+	_check("shelter keeps the radiation off", player.radiation.value < 0.5, "rad=%.1f" % player.radiation.value)
+	_place(8.0 * T, 0.0)
+	await _wait(0.3)
+	_check("rifle found in the Dead Zone", GameState.has_weapon(&"rifle"))
+	_check("rifle does 3 damage a shot", player.weapons.weapon.damage == 3, str(player.weapons.weapon.damage))
+	await _shot("m4_l9_01_shelter")
+	_place(26.0 * T, 0.0)
+	player.radiation.cure()
+	await _wait(1.0)
+	_check("radiation rises outside the shelters", player.radiation.value > 3.0 and player.radiation.value < 8.0,
+		"rad=%.1f after 1 s" % player.radiation.value)
+	var s0: int = storm.strikes
+	_check("lightning strikes near the player", await _wait_for(func() -> bool: return storm.strikes > s0, 9.0))
+	await _shot("m4_l9_02_lightning")
+	_check("a gust of wind blows", await _wait_for(func() -> bool: return storm.is_gusting(), 14.0))
+	var gx: float = player.global_position.x
+	await _wait(0.8)
+	_check("the gust pushes the player", absf(player.global_position.x - gx) > 15.0, "%.0f -> %.0f" % [gx, player.global_position.x])
+	await _shot("m4_l9_03_gust")
+	_place(100.0 * T, -34.0)
+	await _wait(0.3)
+	_check("last broadcast collected", GameState.has_intel(&"doc_l09_broadcast"))
+	_place(140.0 * T, 0.0)
+	await _wait(0.5)
+	await _shot("m4_l9_04_camp")
+
+
+func _level_10_and_ending() -> void:
+	var level: Node = await _open("res://levels/level_10/level_10.tscn")
+	_check("level 10 opens", _scene_name() == "Level10", _scene_name())
+	var player: Node = _tough_player()
+	await _shot("m4_l10_01_base")
+	var rotten: Node2D = level.get_node("Terrain/Rotten6")
+	_place(rotten.global_position.x + 30.0, rotten.global_position.y - 1.0)
+	_check("rotten girder gives way", await _wait_for(func() -> bool: return rotten.get("_down") == true, 1.5))
+	_place(20.0 * T, -36.0 * T - 3.0)
+	await _wait(0.5)
+	await _shot("m4_l10_02_climb")
+	# The Warlord: roar, duel; phase 2 leaps and wrecks the upper girders; phase 3 guards the transmitter.
+	var boss: Node = level.get_node("Enemies/Warlord")
+	var transmitter: Node = level.get_node("Transmitter")
+	_check("transmitter is dead while the Warlord lives", not transmitter.awake)
+	_place(10.0 * T, -56.0 * T - 3.0)
+	_check("Warlord wakes with a roar", await _wait_for(func() -> bool: return boss.mode == 10, 2.0))
+	_check("...then fights", await _wait_for(func() -> bool: return boss.mode != 10 and boss.mode != 0, 3.0))
+	await _shot("m4_l10_03_warlord")
+	boss.health.take_damage(int(boss.health.max_health * 0.4))
+	_check("phase 2 at two thirds health", boss.phase == 2, str(boss.phase))
+	var leapt: bool = await _wait_for(func() -> bool: return boss.mode == 9, 12.0)
+	_check("Warlord leaps and lands", leapt)
+	await _wait(0.2)
+	var wrecked: bool = false
+	for n in get_tree().get_nodes_in_group("crumbles"):
+		if n.get("_timer") >= 0.0 or n.get("_down"):
+			wrecked = true
+	_check("his landing wrecks the upper girders", wrecked)
+	await _shot("m4_l10_04_landing")
+	boss.health.take_damage(boss.health.current - int(boss.health.max_health * 0.3))
+	_check("phase 3 below a third", boss.phase == 3, str(boss.phase))
+	_check("he falls back to the transmitter", await _wait_for(func() -> bool:
+		return absf(boss.global_position.x - 31.0 * T) < 10.0, 8.0),
+		"x=%.0f post=%.0f mode=%d y=%.0f" % [boss.global_position.x, 31.0 * T, boss.mode, boss.global_position.y])
+	_check("and throws grenades from there", await _wait_for(func() -> bool:
+		return _count_scene(level, "res://enemies/raiders/grenade.tscn") > 0, 8.0))
+	await _shot("m4_l10_05_guard")
+	boss.mode = 1
+	boss.health.take_damage(boss.health.current - 1)
+	boss.call("_on_hit", player.get_node("MeleePivot/MeleeHitbox"))
+	await _wait(0.6)
+	_check("Warlord dies", not is_instance_valid(boss))
+	_check("the transmitter wakes", transmitter.awake)
+	# Key the transmitter: the game is complete and the ending plays.
+	_place(transmitter.global_position.x - 6.0, transmitter.global_position.y)
+	await _wait(0.3)
+	await _key("interact")
+	await _wait(0.3)
+	_check("keying the transmitter completes the game", GameState.game_completed and GameState.is_cleared(&"level_10"))
+	_check("Northlight's reply is filed", GameState.has_intel(&"doc_l10_reply"))
+	await _shot("m4_l10_06_transmit")
+	_check("the ending plays", await _wait_for(func() -> bool: return _scene_name() == "Ending", 5.0), _scene_name())
+	await _wait(2.5)
+	await _shot("m4_e_01_northlight")
+	var ending: Node = get_tree().current_scene
+	var credits_shot: bool = false
+	for i in 14:
+		if ending.is_done():
+			break
+		if not credits_shot and ending.get("_stage") == "credits":
+			await _wait(1.5)
+			await _shot("m4_e_02_credits")
+			credits_shot = true
+		await _key("interact")
+		await _wait(0.7)
+	_check("credits finish", ending.is_done())
+	await _key("interact")
+	_check("E returns to the title", await _wait_for(func() -> bool: return _scene_name() == "Title", 3.0), _scene_name())
+	await _wait(1.2)  # let the title's fade finish first
+	var haven: Node = await _open("res://levels/haven/haven.tscn")
+	_check("Haven's transmitter shows the message got through", haven.get_node("Buildings/RadioProps").stage() == 4)
+	await _shot("m4_e_03_haven_after")
 
 
 func _count_bullets(root: Node) -> int:

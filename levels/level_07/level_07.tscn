@@ -321,40 +321,40 @@ cost = 2
 [node name="Enemies" type="Node2D" parent="."]
 
 [node name="Grunt1" parent="Enemies" instance=ExtResource("grunt")]
-position = Vector2(352, 0)
+position = Vector2(352, -2)
 
 [node name="Grenadier1" parent="Enemies" instance=ExtResource("grenadier")]
-position = Vector2(464, -48)
+position = Vector2(464, -50)
 
 [node name="Drone1" parent="Enemies" instance=ExtResource("drone")]
-position = Vector2(608, -80)
+position = Vector2(608, -82)
 
 [node name="Shield1" parent="Enemies" instance=ExtResource("shield")]
-position = Vector2(960, 0)
+position = Vector2(960, -2)
 
 [node name="Rifleman1" parent="Enemies" instance=ExtResource("rifleman")]
-position = Vector2(1024, -48)
+position = Vector2(1024, -50)
 
 [node name="Drone2" parent="Enemies" instance=ExtResource("drone")]
-position = Vector2(1152, -96)
+position = Vector2(1152, -98)
 
 [node name="Grunt2" parent="Enemies" instance=ExtResource("grunt")]
-position = Vector2(1280, 0)
+position = Vector2(1280, -2)
 
 [node name="Grenadier2" parent="Enemies" instance=ExtResource("grenadier")]
-position = Vector2(1536, -64)
+position = Vector2(1536, -66)
 
 [node name="Grunt3" parent="Enemies" instance=ExtResource("grunt")]
-position = Vector2(1600, 0)
+position = Vector2(1600, -2)
 
 [node name="Drone3" parent="Enemies" instance=ExtResource("drone")]
-position = Vector2(1664, -100)
+position = Vector2(1664, -102)
 
 [node name="Grenadier3" parent="Enemies" instance=ExtResource("grenadier")]
-position = Vector2(1760, -64)
+position = Vector2(1760, -66)
 
 [node name="Drone4" parent="Enemies" instance=ExtResource("drone")]
-position = Vector2(1824, -100)
+position = Vector2(1824, -102)
 
 [node name="LevelExit" parent="." instance=ExtResource("exit")]
 position = Vector2(2352, -48)

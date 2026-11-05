@@ -1,11 +1,11 @@
 extends "res://tools/tests/test_base.gd"
-## Frame-rate probe: measures fps at the start and the middle of each level (1 to 8), and in level 4
+## Frame-rate probe: measures fps at the start and the middle of each level (1 to 10), and in level 4
 ## with its lights switched off, to find what costs frames. Results in tools/tests/shots/fps_results.txt.
 
 
 func _run() -> void:
 	results_name = "fps_results"
-	for n in [1, 2, 3, 4, 5, 6, 7, 8]:
+	for n in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]:
 		var lvl: Node = await _open("res://levels/level_%02d/level_%02d.tscn" % [n, n])
 		_player().health.set_max(99)
 		await _wait(2.0)

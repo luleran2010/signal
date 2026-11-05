@@ -204,6 +204,7 @@ def level_04() -> None:
 
 
 if __name__ == "__main__":
-    wanted = sys.argv[1:] or ["level_02", "level_03", "level_04"]
+    wanted = [a for a in sys.argv[1:] if not a.startswith("--")] or ["level_02", "level_03", "level_04"]
+    wanted = [w for w in wanted if not w.startswith("--")]
     for name in wanted:
         globals()[name]()

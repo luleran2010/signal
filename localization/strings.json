@@ -616,5 +616,83 @@
 	},
 	"NPC_MECHANIC_10": {
 		"en": "It worked. It actually worked. Bring me parts: I want a second set for the next city."
+	},
+	"SIGN_STORM": {
+		"en": "The storm burns. Under a roof the radiation stops"
+	},
+	"SIGN_LIGHTNING": {
+		"en": "A green glow on the ground means lightning. Move"
+	},
+	"SIGN_GUST": {
+		"en": "Dust warns of wind. Brace before you jump"
+	},
+	"SIGN_TOWER": {
+		"en": "Relay 7. The storm is worse up there. Climb"
+	},
+	"SIGN_WARLORD": {
+		"en": "The Warlord holds the mast"
+	},
+	"TRANSMITTER_PROMPT": {
+		"en": "Key the transmitter"
+	},
+	"TOAST_TRANSMITTING": {
+		"en": "Transmitting to Northlight..."
+	},
+	"DOC_L09_BROADCAST_TITLE": {
+		"en": "The last broadcast"
+	},
+	"DOC_L09_BROADCAST_BODY": {
+		"en": "Recovered from a car radio's memory chip, still looping after thirty years.\n\nTHIS IS THE NATIONAL RELAY NETWORK. AT 0430 ALL CIVILIAN TRAFFIC WILL CEASE UNDER PROTOCOL SILENCE.\nSTAY INDOORS. DO NOT TRAVEL. KEEP YOUR RADIOS.\nRELAYS FIVE, SIX AND SEVEN WILL CARRY THE RESTART TONE WHEN THE DANGER HAS PASSED.\nLISTEN FOR THE TONE.\n\nThe tone never came. Everyone waited for someone else to speak first."
+	},
+	"DOC_L09_JOURNAL_TITLE": {
+		"en": "Survey journal"
+	},
+	"DOC_L09_JOURNAL_BODY": {
+		"en": "Survey party, crater crossing.\n\nDay 1. Compass spins. The glass rings when you walk on it.\nDay 2. The storm can't get under the old bus-stop roofs. We move roof to roof and count doses.\nDay 3. Kiln boot prints, all heading north. Lots of them.\nDay 4. I can see the tower. Half of us want to turn back. I don't.\n\nIf you're reading this at the depot roof, you're halfway. Keep going."
+	},
+	"DOC_L10_KEEPER_TITLE": {
+		"en": "Relay keeper's log"
+	},
+	"DOC_L10_KEEPER_BODY": {
+		"en": "RELAY 7 - KEEPER'S LOG\n\nBatteries at 9 percent. Dish aligned north, 012 degrees.\nThe transmitter works. Only the key is locked, by Protocol Silence. Today I cut the lock.\nThere's no one left to give the order, so I'm giving it to whoever climbs up here.\n\nPress the key. Hold it. Speak. Northlight listens on 4.1, every night at the hour.\nTell them someone is still here."
+	},
+	"DOC_L10_NOTE_TITLE": {
+		"en": "Deserter's note"
+	},
+	"DOC_L10_NOTE_BODY": {
+		"en": "Tied to a girder with wire.\n\nThe Warlord says whoever speaks first owns the air. I've seen what he does with the things he owns.\nI'm walking south. If you're from Haven: the rotten girders give way a moment after you land. Don't stop on them.\nAnd don't let him reach the key."
+	},
+	"DOC_L10_REPLY_TITLE": {
+		"en": "Northlight's reply"
+	},
+	"DOC_L10_REPLY_BODY": {
+		"en": "Written down word by word in the radio room as it came in.\n\nHaven, this is Northlight. Haven, this is Northlight.\nFor thirty years we heard nothing but our own echo. Your voice is the best thing that has happened here in a generation.\nWe have power, medicine and seed to spare. Tell us what you need.\nKeep the tower lit. We are coming south in spring."
+	},
+	"ENDING_1": {
+		"en": "HAVEN TO NORTHLIGHT. HAVEN TO NORTHLIGHT. DO YOU HEAR US?"
+	},
+	"ENDING_2": {
+		"en": "..."
+	},
+	"ENDING_3": {
+		"en": "...Northlight receiving. We hear you, Haven. We hear you."
+	},
+	"ENDING_4": {
+		"en": "Thirty years of silence ended on a broken tower."
+	},
+	"ENDING_5": {
+		"en": "The scavenger walked north for nine days, following the signal."
+	},
+	"ENDING_6": {
+		"en": "Northlight's gates were open before he reached them."
+	},
+	"ENDING_7": {
+		"en": "That night, two cities talked until dawn."
+	},
+	"ENDING_CREDITS": {
+		"en": "SIGNAL\n\nDesign and direction\nLeran Lu\n\nCode, art and writing\nClaude (Anthropic)\n\nArt generated with ComfyUI\nZavyChroma XL, pixel-art-xl, Hyper-SDXL\n\nFont\nTiny5 (SIL Open Font License)\n\nMade with Godot\n\nThank you for playing"
+	},
+	"ENDING_HINT": {
+		"en": "E to continue"
 	}
 }

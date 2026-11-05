@@ -5,7 +5,7 @@ Usage: python3 tools/art/build_act23.py RAW_DIR [ACT1_RAW_DIR] [part ...]
 RAW_DIR holds the images from tools/art/workflows/act2_skies, level05..10_art and ending_art
 (named by asset, e.g. bg_level05_far.png). ACT1_RAW_DIR holds the Act 1 map paper
 (doc_map_fragment), reused for the second map fragment so the two halves match.
-Parts: skies l05 l06 l07 l08 l09 l10 docs ending (default: all).
+Parts: skies sky3 l05 l06 l07 l08 l09 l10 docs ending (default: all).
 Writes palette-snapped art into art/ and a TerrainStyle per level into data/terrain/.
 """
 import sys
@@ -32,7 +32,12 @@ def sky(raw: Path, name: str, keep: float, colors: int = 7) -> None:
 
 def skies(raw: Path) -> None:
     sky(raw, "bg_act2_sky", 0.72)
-    sky(raw, "bg_act3_sky", 0.8)
+    sky3(raw)
+
+
+def sky3(raw: Path) -> None:
+    """Act 3 sky (second round, act3_sky_v2)."""
+    sky(raw, "bg_act3_sky", 0.85)
 
 
 def l05(raw: Path) -> None:
@@ -63,15 +68,18 @@ def l08(raw: Path) -> None:
 
 
 def l09(raw: Path) -> None:
-    skyline(raw, "bg_level09_far", 118, 72, RAD1, crop_top=0.2)
-    band(raw, "bg_level09_near", 70, 0.55, INK3, 0.5)
+    """Second round (level09_art_v2): backlit silhouettes keyed like the other skylines."""
+    skyline(raw, "bg_level09_far", 112, 120, RAD1, crop_top=0.2)
+    skyline(raw, "bg_level09_near", 88, 95, INK3, crop_top=0.2)
     terrain(raw, "level09", "tex_level09_ground", "tex_level09_slab", (0, 0, 384, 384), 0.75,
             ((63, 107, 28, 255), (44, 42, 47, 255)), (122, 143, 154, 255))
 
 
 def l10(raw: Path) -> None:
-    skyline(raw, "bg_level10_far", 120, 70, RAD1, crop_top=0.1)
-    band(raw, "bg_level10_near", 180, 0.0, INK3, 0.62)
+    """The far image (storm sky, mountains, the masts) is the whole backdrop; the near lattice is keyed."""
+    img = find(raw, "bg_level10_far").filter(ImageFilter.MedianFilter(5))
+    save(mirror_tile(pixelate(img, size=(320, 180), cols=PAL, colors_max=10)), "backgrounds/bg_level10_far.png")
+    skyline(raw, "bg_level10_near", 150, 70, INK3)
     terrain(raw, "level10", "tex_level10_ground", "tex_level10_girder", (0, 0, 384, 384), 0.7,
             ((115, 108, 101, 255), (87, 82, 79, 255)), (176, 106, 53, 255))
 

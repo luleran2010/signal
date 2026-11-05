@@ -6,6 +6,8 @@ extends "res://levels/objects/block.gd"
 @export var crumble_delay: float = 0.45
 @export var respawn_time: float = 3.0
 @export var fall_distance: float = 40.0
+## Off: only collapse() brings it down (the Warlord's landings), not the player standing on it.
+@export var player_triggered: bool = true
 
 var _timer: float = -1.0
 var _down: bool = false
@@ -17,6 +19,7 @@ func _ready() -> void:
 	super()
 	if Engine.is_editor_hint():
 		return
+	add_to_group("crumbles")
 	_sensor = Area2D.new()
 	_sensor.collision_layer = 0
 	_sensor.collision_mask = 2
@@ -31,7 +34,13 @@ func _ready() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if not _down and _timer < 0.0 and body.is_in_group("player"):
+	if player_triggered and body.is_in_group("player"):
+		collapse()
+
+
+## Starts the shake; the platform falls after crumble_delay and comes back after respawn_time.
+func collapse() -> void:
+	if not _down and _timer < 0.0:
 		_timer = crumble_delay
 		_home = position
 

@@ -149,5 +149,110 @@ def captain() -> dict:
     return {"walk": walk, "flame": flame, "shield": shield, "call": call, "die": die}
 
 
+# --- Kiln Warlord ---------------------------------------------------------------
+
+WAR_W = WAR_H = 48
+WAR_GROUND = 47
+WAR_LEGEND = {"h": "steel 1", "H": "steel 2", "N": "steel 3", "q": "steel 4", "V": "warning", "c": "rust 4",
+              "C": "blood 1", "R": "blood 2", "b": "shadow", "o": "amber", "k": "ink"}
+# Crested helmet, pauldrons, long coat; top-left at (WBX, WBY).
+WAR_BODY = [
+    ".......cc.........",
+    "......cRRc........",
+    ".....hhRRhh.......",
+    "....hHHHHHHh......",
+    "....hHNNHHHHh.....",
+    "....hHHVVVVVh.....",
+    "....hHHHHHHHh.....",
+    ".....hhhhhhh......",
+    "..hhhNNNNNNNhh....",
+    ".hHqHHHHHHHHHqh...",
+    ".hHHHCCCCCCHHHh...",
+    "..hHCCRCCCCCCh....",
+    "...CCCCCCCCCCC....",
+    "...CCCCooCCCCC....",
+    "...CbbbbbbbbbC....",
+    "...CCCCCCCCCCC....",
+    "..CCCCCCCCCCCCC...",
+    "..CCCCC..CCCCCC...",
+]
+WBX, WBY = 13, 6
+WAR_HIPS = ((21, 24), (25, 24))
+
+
+def _cape(f: Frame, sway: int) -> None:
+    """Long red cape behind the body, swaying with the step."""
+    for y in range(15, 40):
+        w = 3 + (y - 15) // 4
+        x0 = 15 - w - (sway if y > 28 else 0)
+        f.rect(x0, y, w + 2, 1, "blood 1")
+        f.put(x0, y, "rust 1")
+
+
+def _blade(f: Frame, hand, tip) -> None:
+    f.line(hand, tip, "steel 4", 2)
+    f.line((hand[0], hand[1] + 1), (tip[0], tip[1] + 1), "steel 3")
+    f.put(tip[0], tip[1], "bone")
+    f.rect(hand[0] - 1, hand[1] - 1, 3, 3, "rust 2")  # grip
+
+
+def _war(step=(0, 0, 0), arm=None, blade=None, rifle=None, flash=False, crouch: int = 0, grenade=None) -> Frame:
+    back, front, bob = step
+    b = bob + crouch
+    f = Frame(WAR_W, WAR_H)
+    _cape(f, 1 if back > 0 else 0)
+    hb, hf = WAR_HIPS
+    knee = 36 + crouch // 2
+    leg(f, (hb[0], hb[1] + b), (hb[0] + back // 2 - 1, knee), (hb[0] + back, WAR_GROUND), "steel 1", "shadow", boot_len=5)
+    f.line((hb[0] - 1, hb[1] + b), (hb[0] + back // 2 - 2, knee), "steel 1", 2)
+    f.blit(WAR_BODY, WAR_LEGEND, WBX, WBY + b)
+    leg(f, (hf[0], hf[1] + b), (hf[0] + front // 2 + 1, knee), (hf[0] + front, WAR_GROUND), "steel 2", "shadow", boot_len=5)
+    f.line((hf[0] + 1, hf[1] + b), (hf[0] + front // 2 + 2, knee), "steel 2", 2)
+    f.rect(hf[0] + front // 2, knee - 1, 4, 3, "steel 3")
+    if rifle:
+        a, z = rifle
+        f.line((a[0], a[1] + b), (z[0], z[1] + b), "ash 3")
+        f.line((a[0], a[1] + b + 1), (a[0] + 5, a[1] + b + 1), "rust 3")
+        if flash:
+            for (x, y), c in (((z[0] + 1, z[1] + b), "pale amber"), ((z[0] + 2, z[1] + b - 1), "amber"),
+                              ((z[0] + 2, z[1] + b + 1), "amber"), ((z[0] + 3, z[1] + b), "warning")):
+                f.put(x, y, c)
+    if arm:
+        sh, el, hand = arm
+        f.line((sh[0], sh[1] + b), (el[0], el[1] + b), "steel 2", 2)
+        f.line((el[0], el[1] + b), (hand[0], hand[1] + b), "steel 2", 2)
+    if blade:
+        hand, tip = blade
+        _blade(f, (hand[0], hand[1] + b), (tip[0], tip[1] + b))
+    if grenade:
+        f.rect(grenade[0], grenade[1] + b, 2, 2, "steel 3")
+        f.put(grenade[0] + 1, grenade[1] + b - 1, "warning")
+    f.outline()
+    return f
+
+
+SH = (26, 17)
+
+
+def warlord() -> dict:
+    walk = [_war(s, arm=(SH, (28, 21), (29, 24)), blade=((29, 24), (34, 14))) for s in CAP_WALK]
+    windup = [_war(arm=(SH, (22, 12), (19, 8)), blade=((19, 8), (10, 2)), crouch=1)]
+    swing = [_war((-3, 4, 0), arm=(SH, (31, 18), (34, 20)), blade=((34, 20), (46, 22))),
+             _war((-3, 4, 1), arm=(SH, (30, 21), (32, 26)), blade=((32, 26), (42, 36)))]
+    aim = [_war(arm=(SH, (29, 17), (31, 17)), rifle=((20, 17), (38, 16)))]
+    shoot = [_war(arm=(SH, (28, 17), (30, 17)), rifle=((20, 17), (38, 16)), flash=True),
+             _war(arm=(SH, (28, 17), (30, 17)), rifle=((20, 17), (38, 16)))]
+    leap = [_war((2, -2, 0), arm=(SH, (28, 14), (30, 10)), blade=((30, 10), (34, 1)), crouch=-2)]
+    land = [_war((-4, 5, 0), arm=(SH, (30, 22), (33, 30)), blade=((33, 30), (36, 46)), crouch=4)]
+    roar = [_war(arm=(SH, (31, 12), (35, 8)), blade=((35, 8), (42, 0))),
+            _war(arm=(SH, (31, 13), (35, 9)), blade=((35, 9), (42, 1)), step=(0, 0, 1))]
+    throw = [_war(arm=(SH, (22, 13), (18, 11)), grenade=(17, 9)),
+             _war((-3, 3, 0), arm=(SH, (30, 14), (33, 11)), grenade=(34, 9))]
+    die = [_war(crouch=2), recolor(_war(crouch=4), {"warning": "blood 1"}), lie_down(_war(), WAR_GROUND),
+           lie_down(_war(), WAR_GROUND)]
+    return {"walk": walk, "windup": windup, "swing": swing, "aim": aim, "shoot": shoot, "leap": leap,
+            "land": land, "roar": roar, "throw": throw, "die": die}
+
+
 def build() -> dict:
-    return {"leviathan": leviathan(), "kiln_captain": captain()}
+    return {"leviathan": leviathan(), "kiln_captain": captain(), "kiln_warlord": warlord()}

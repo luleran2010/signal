@@ -302,37 +302,37 @@ position = Vector2(1936, -80)
 [node name="Enemies" type="Node2D" parent="."]
 
 [node name="Husk1" parent="Enemies" instance=ExtResource("husk")]
-position = Vector2(192, 0)
+position = Vector2(192, -2)
 
 [node name="Spitter1" parent="Enemies" instance=ExtResource("spitter")]
-position = Vector2(816, -32)
+position = Vector2(816, -34)
 
 [node name="Rifleman1" parent="Enemies" instance=ExtResource("rifleman")]
-position = Vector2(912, -48)
+position = Vector2(912, -50)
 
 [node name="Grunt1" parent="Enemies" instance=ExtResource("grunt")]
-position = Vector2(1024, 0)
+position = Vector2(1024, -2)
 
 [node name="Grunt2" parent="Enemies" instance=ExtResource("grunt")]
-position = Vector2(1088, 0)
+position = Vector2(1088, -2)
 
 [node name="Hound1" parent="Enemies" instance=ExtResource("hound")]
-position = Vector2(1152, 0)
+position = Vector2(1152, -2)
 
 [node name="Husk2" parent="Enemies" instance=ExtResource("husk")]
-position = Vector2(1344, -48)
+position = Vector2(1344, -50)
 
 [node name="Grunt3" parent="Enemies" instance=ExtResource("grunt")]
-position = Vector2(1760, 0)
+position = Vector2(1760, -2)
 
 [node name="Rifleman2" parent="Enemies" instance=ExtResource("rifleman")]
-position = Vector2(1984, -80)
+position = Vector2(1984, -82)
 
 [node name="Grunt4" parent="Enemies" instance=ExtResource("grunt")]
-position = Vector2(2112, -80)
+position = Vector2(2112, -82)
 
 [node name="Grunt5" parent="Enemies" instance=ExtResource("grunt")]
-position = Vector2(2192, -80)
+position = Vector2(2192, -82)
 
 [node name="ReactorAlarm" parent="." instance=ExtResource("alarm")]
 position = Vector2(1664, -48)

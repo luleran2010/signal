@@ -59,9 +59,12 @@ def characters() -> dict:
     lev_fps = {"idle": 3, "spit": 8, "slam": 1, "stun": 4, "die": 5}
     cap_fps = {"walk": 5, "flame": 10, "shield": 4, "call": 3, "die": 5}
     once_b = {"die", "slam"}
+    war_fps = {"walk": 5, "windup": 1, "swing": 12, "aim": 1, "shoot": 14, "leap": 1, "land": 1, "roar": 4, "throw": 8, "die": 5}
+    once_w = {"die", "swing", "shoot", "throw"}
     bosses = {
         "leviathan": ((draw_bosses.LEV_W, draw_bosses.LEV_H), {k: (bo["leviathan"][k], fps, k not in once_b) for k, fps in lev_fps.items()}),
         "kiln_captain": ((draw_bosses.CAP_W, draw_bosses.CAP_H), {k: (bo["kiln_captain"][k], fps, k not in once_b) for k, fps in cap_fps.items()}),
+        "kiln_warlord": ((draw_bosses.WAR_W, draw_bosses.WAR_H), {k: (bo["kiln_warlord"][k], fps, k not in once_w) for k, fps in war_fps.items()}),
     }
     return raiders | bosses | {
         "player": ((draw_player.W, draw_player.H),

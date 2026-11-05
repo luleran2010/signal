@@ -1,6 +1,6 @@
 """Reachability check for builder levels: can the player get to every intel, checkpoint, pickup and the exit?
 
-Usage: python3 tools/levels/reach_check.py [level_05 ...]   (default: levels 2 to 8)
+Usage: python3 tools/levels/reach_check.py [level_05 ...]   (default: levels 2 to 10)
 Runs the level builders without writing scenes, turns block tops into standable surfaces, and walks
 them with the player's jump limits (jump_velocity -250, gravity 800 -> about 39 px; run 90 px/s).
 Solid blocks split the surface under them, so walls must be climbed. Gates are ignored (they open).
@@ -28,7 +28,7 @@ class Probe(level_writer.Level):
     def block(self, name, tx, ty, w, h, one_way=False, top=True):
         self.rects.append((name, tx * T, ty * T, w * T, h * T, one_way))
 
-    def crumble(self, name, tx, ty, w, h=1):
+    def crumble(self, name, tx, ty, w, h=1, player_triggered=True, one_way=False):
         self.rects.append((name, tx * T, ty * T, w * T, h * T, True))
 
     def conveyor(self, name, tx, ty, w, speed):
@@ -114,10 +114,13 @@ def report(L, path):
 if __name__ == "__main__":
     import build_act1_levels
     import build_act2_levels
+    import build_act3_levels
     level_writer.Level = Probe
+    build_act3_levels.Level = Probe
     build_act1_levels.Level = Probe
     build_act2_levels.Level = Probe
-    wanted = sys.argv[1:] or ["level_02", "level_03", "level_04", "level_05", "level_06", "level_07", "level_08"]
+    wanted = sys.argv[1:] or ["level_02", "level_03", "level_04", "level_05", "level_06", "level_07", "level_08", "level_09", "level_10"]
     for name in wanted:
-        mod = build_act1_levels if name in ("level_02", "level_03", "level_04") else build_act2_levels
+        mod = (build_act1_levels if name in ("level_02", "level_03", "level_04")
+               else build_act3_levels if name in ("level_09", "level_10") else build_act2_levels)
         getattr(mod, name)()

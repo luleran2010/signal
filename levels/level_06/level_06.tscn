@@ -457,31 +457,31 @@ look = "rubble"
 [node name="Enemies" type="Node2D" parent="." unique_id=1906336990]
 
 [node name="Grunt1" parent="Enemies" unique_id=567238165 instance=ExtResource("grunt")]
-position = Vector2(448, -48)
+position = Vector2(448, -50)
 
 [node name="Spitter1" parent="Enemies" unique_id=2107653352 instance=ExtResource("spitter")]
-position = Vector2(568, -48)
+position = Vector2(568, -50)
 
 [node name="Shield1" parent="Enemies" unique_id=1093486333 instance=ExtResource("shield")]
-position = Vector2(752, -48)
+position = Vector2(752, -50)
 
 [node name="Shield2" parent="Enemies" unique_id=536771689 instance=ExtResource("shield")]
-position = Vector2(896, -64)
+position = Vector2(896, -66)
 
 [node name="Rifleman1" parent="Enemies" unique_id=1871002194 instance=ExtResource("rifleman")]
-position = Vector2(1024, -128)
+position = Vector2(1024, -130)
 
 [node name="Grunt2" parent="Enemies" unique_id=986359116 instance=ExtResource("grunt")]
-position = Vector2(1152, -64)
+position = Vector2(1152, -66)
 
 [node name="Grunt3" parent="Enemies" unique_id=315035507 instance=ExtResource("grunt")]
-position = Vector2(1400, -48)
+position = Vector2(1400, -50)
 
 [node name="Spitter2" parent="Enemies" unique_id=1961522850 instance=ExtResource("spitter")]
-position = Vector2(1488, -48)
+position = Vector2(1488, -50)
 
 [node name="Leviathan" parent="Enemies" unique_id=1695661081 instance=ExtResource("leviathan")]
-position = Vector2(1856, -170)
+position = Vector2(1856, -172)
 
 [node name="BossArena" parent="." unique_id=2113967816 instance=ExtResource("arena")]
 position = Vector2(1664, -160)
