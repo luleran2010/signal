@@ -56,6 +56,7 @@ func _spit(player: Node2D) -> void:
 	spit.set("velocity", Vector2(d.x / t, (d.y - 0.5 * g * t * t) / t))
 	spit.global_position = start
 	get_parent().add_child(spit)
+	AudioManager.play_at(&"spitter_spit", start)
 
 
 func _on_hit(hitbox: Area2D) -> void:

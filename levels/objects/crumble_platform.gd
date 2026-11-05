@@ -43,6 +43,7 @@ func collapse() -> void:
 	if not _down and _timer < 0.0:
 		_timer = crumble_delay
 		_home = position
+		AudioManager.play_at(&"platform_crack", _center())
 
 
 func _physics_process(delta: float) -> void:
@@ -55,8 +56,13 @@ func _physics_process(delta: float) -> void:
 			_fall()
 
 
+func _center() -> Vector2:
+	return global_position + Vector2(size_tiles.x * TILE * 0.5, 0.0)
+
+
 func _fall() -> void:
 	_down = true
+	AudioManager.play_at(&"platform_collapse", _center())
 	var home: Vector2 = _home
 	position = home
 	_shape.set_deferred("disabled", true)

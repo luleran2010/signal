@@ -29,6 +29,9 @@ func _ready() -> void:
 	collision_mask = 0
 	constant_linear_velocity = Vector2(belt_speed, 0.0)
 	_rebuild()
+	if not Engine.is_editor_hint():
+		var hum: AudioStreamPlayer2D = AudioManager.attach_loop(self, &"conveyor_loop", -10.0)
+		hum.position = Vector2(size_tiles.x * TILE * 0.5, 0.0)
 
 
 func _rebuild() -> void:

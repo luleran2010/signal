@@ -68,6 +68,7 @@ func _hang(delta: float) -> void:
 
 func _drop() -> void:
 	mode = Mode.DROP
+	AudioManager.play_at(&"crawler_skitter", global_position)
 	visual.scale.y = 1.0
 	visual.position = Vector2.ZERO
 	velocity = Vector2(0.0, 40.0)

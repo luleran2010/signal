@@ -68,6 +68,8 @@ func _set_mode(m: Mode, time: float) -> void:
 	mode = m
 	_timer = time
 	contact.knockback = charge_knockback if m == Mode.CHARGE else _base_knockback
+	if m == Mode.WINDUP:
+		AudioManager.play_at(&"glow_hound_growl", global_position)
 	if glow:
 		glow.enabled = m == Mode.WINDUP or m == Mode.CHARGE
 

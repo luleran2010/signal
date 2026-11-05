@@ -21,6 +21,7 @@ func _ready() -> void:
 	shape.shape = rect
 	shape.position = Vector2(0.0, -2.0)
 	add_child(shape)
+	AudioManager.play_at(&"acid_sizzle", global_position)
 
 
 func _physics_process(delta: float) -> void:

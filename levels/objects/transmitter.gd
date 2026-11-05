@@ -45,6 +45,7 @@ func send() -> void:
 		player.lock_controls()
 		player.sync_to_game_state()
 	EventBus.toast.emit(tr("TOAST_TRANSMITTING"))
+	AudioManager.play(&"transmitter_signal")
 	GameState.game_completed = true
 	GameState.complete_level(level_id, &"")
 	GameState.add_intel(reply_document)

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bogp742ymkt5q"]
 
 [ext_resource type="Script" uid="uid://b3q7vm65dj1uo" path="res://player/player.gd" id="1"]
+[ext_resource type="Script" path="res://player/player_audio.gd" id="player_audio"]
 [ext_resource type="Script" uid="uid://dkpp67y3p4kxt" path="res://components/health.gd" id="2"]
 [ext_resource type="Script" uid="uid://1sgf53q35phg" path="res://components/radiation.gd" id="3"]
 [ext_resource type="Script" uid="uid://buwiadywpdeui" path="res://components/hurtbox.gd" id="4"]
@@ -101,3 +102,6 @@ position = Vector2(4, -29.5)
 position = Vector2(0, -24)
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
+
+[node name="Audio" type="Node" parent="."]
+script = ExtResource("player_audio")

@@ -42,6 +42,7 @@ var strikes: int = 0
 
 func _ready() -> void:
 	z_index = 5
+	AudioManager.set_ambience(&"ambience_storm_loop", 2)
 	_gust_t = randf_range(gust_interval.x, gust_interval.y)
 	_bolt_t = randf_range(lightning_interval.x, lightning_interval.y)
 	var layer := CanvasLayer.new()
@@ -87,6 +88,7 @@ func _update_gust(delta: float, player: CharacterBody2D, sheltered: bool) -> voi
 			if _gust_t <= 0.0:
 				_gust_phase = 2
 				_gust_t = gust_time
+				AudioManager.play(&"melee_swing_heavy", -2.0, -0.45)
 		2:
 			if player and not sheltered and player.get("state") != 3:  # not while dead
 				player.move_and_collide(Vector2(gust_dir * gust_speed * delta, 0.0))
@@ -122,6 +124,7 @@ func _strike() -> void:
 	_flash = 1.0
 	var blast: Node2D = EXPLOSION_SCENE.instantiate()
 	blast.set("radius", lightning_radius)
+	blast.set("sound", &"thunder")
 	blast.global_position = _bolt_at + Vector2(0.0, -6.0)
 	get_parent().add_child(blast)
 

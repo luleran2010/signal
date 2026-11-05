@@ -8,6 +8,11 @@ extends "res://enemies/enemy.gd"
 
 enum Mode { IDLE, CHASE, SCREECH, DIG, UNDER, TELL, CHARGE, STUN }
 
+
+func _init() -> void:
+	hit_sound = &"enemy_creature_hit"
+	death_sound = &"boss_brood_mother_roar"
+
 const DUST := Color("958d82")
 const DUST_DARK := Color("57524f")
 const ROCK := Color("3f3c3e")
@@ -71,6 +76,7 @@ func _ready() -> void:
 func activate(holes: Array[Vector2]) -> void:
 	_holes = holes
 	EventBus.boss_started.emit(boss_id, name_key, health.max_health)
+	AudioManager.play_at(&"boss_brood_mother_roar", global_position)
 	_set_mode(Mode.SCREECH, screech_time)
 
 
@@ -171,6 +177,7 @@ func _chase_time() -> float:
 func _set_mode(m: Mode, time: float) -> void:
 	mode = m
 	_timer = time
+	_play_mode_sound(m)
 	var under: bool = m == Mode.UNDER or m == Mode.TELL
 	visual.visible = not under
 	body_shape.set_deferred("disabled", under)
@@ -198,9 +205,20 @@ func _pick_hole(player: Node2D) -> void:
 	direction = 1 if center_x > best.x else -1
 
 
+func _play_mode_sound(m: Mode) -> void:
+	match m:
+		Mode.SCREECH:
+			AudioManager.play_at(&"boss_brood_mother_roar", global_position)
+		Mode.DIG:
+			AudioManager.play_at(&"platform_collapse", global_position, 0.0, -0.2)
+		Mode.CHARGE:
+			AudioManager.play_at(&"debris_impact", global_position)
+
+
 func _call_rats() -> void:
 	if rat_scene == null:
 		return
+	AudioManager.play_at(&"boss_brood_mother_spawn", global_position)
 	var alive: Array[Node] = []
 	for r in _rats:  # freed rats can't be passed to a typed lambda, so check them here
 		if is_instance_valid(r) and not r.is_queued_for_deletion():

@@ -28,10 +28,12 @@ func change_to(path: String) -> void:
 	t.tween_property(_rect, "color:a", 1.0, fade_time)
 	await t.finished
 	get_tree().paused = false
+	AudioManager.scene_leaving()
 	var err: Error = get_tree().change_scene_to_file(path)
 	if err != OK:
 		push_error("SceneLoader: could not open %s" % path)
 	await get_tree().process_frame
+	AudioManager.scene_entered()
 	var t2 := create_tween()
 	t2.tween_property(_rect, "color:a", 0.0, fade_time)
 	await t2.finished

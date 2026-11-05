@@ -9,6 +9,8 @@ signal meleed
 signal shot(aim: Vector2)
 ## The gun in hand changed (weapon data resource).
 signal weapon_changed(weapon: Resource)
+## Tried to shoot without enough ammo (the empty click).
+signal dry_fired
 
 const BULLET_SCENE: PackedScene = preload("res://player/bullet.tscn")
 
@@ -21,6 +23,8 @@ const BULLET_SCENE: PackedScene = preload("res://player/bullet.tscn")
 
 @export_group("Gun")
 @export var max_ammo: int = 30
+## Seconds between empty clicks while the trigger is held with no ammo.
+@export var dry_fire_interval: float = 0.35
 
 var ammo: int = 0
 ## Extra damage on every melee hit from the workshop weapon tier.
@@ -35,6 +39,7 @@ var _combo_timer: float = 0.0
 var _melee_timer: float = 0.0
 var _melee_cd: float = 0.0
 var _shoot_cd: float = 0.0
+var _dry_cd: float = 0.0
 
 @onready var melee_hitbox = $"../MeleePivot/MeleeHitbox"
 @onready var melee_shape: CollisionShape2D = $"../MeleePivot/MeleeHitbox/CollisionShape2D"
@@ -54,6 +59,7 @@ func _physics_process(delta: float) -> void:
 	_combo_timer -= delta
 	_melee_cd -= delta
 	_shoot_cd -= delta
+	_dry_cd -= delta
 	if _melee_timer > 0.0:
 		_melee_timer -= delta
 		if _melee_timer <= 0.0:
@@ -87,7 +93,12 @@ func melee() -> void:
 ## Multi-pellet guns fan their bullets evenly around `aim`.
 func shoot(aim: Vector2, spawn_parent: Node) -> void:
 	var w: Resource = weapon if weapon else GameState.current_weapon_data()
-	if _shoot_cd > 0.0 or ammo < w.ammo_per_shot:
+	if _shoot_cd > 0.0:
+		return
+	if ammo < w.ammo_per_shot:
+		if _dry_cd <= 0.0:
+			_dry_cd = dry_fire_interval
+			dry_fired.emit()
 		return
 	var origin: Vector2 = _muzzle_for(aim).global_position
 	for i in w.pellets:
@@ -132,6 +143,7 @@ func cycle_weapon() -> void:
 		return
 	var i: int = owned.find(weapon)
 	set_weapon(owned[(i + 1) % owned.size()])
+	AudioManager.play(&"gun_switch")
 	EventBus.toast.emit(tr(weapon.name_key))
 
 

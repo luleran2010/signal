@@ -40,8 +40,10 @@ func _physics_process(delta: float) -> void:
 		global_position = hit["position"] + Vector2(0.0, -2.0)
 		_landed = true
 		_timer = 0.0
+		AudioManager.play_at(&"grenade_bounce", global_position)
 	else:
 		velocity.x = -velocity.x * 0.4  # bounces off walls
+		AudioManager.play_at(&"grenade_bounce", global_position)
 	queue_redraw()
 
 

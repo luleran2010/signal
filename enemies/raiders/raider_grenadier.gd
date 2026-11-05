@@ -4,6 +4,11 @@ extends "res://enemies/enemy.gd"
 
 enum Mode { HUNT, WINDUP, THROW }
 
+
+func _init() -> void:
+	hit_sound = &"enemy_human_hit"
+	death_sound = &"enemy_human_death"
+
 const GRENADE_SCENE: PackedScene = preload("res://enemies/raiders/grenade.tscn")
 
 @export_group("Grenades")
@@ -67,6 +72,7 @@ func _throw(player: Node2D) -> void:
 	g.set("velocity", Vector2(d.x / t, (d.y - 0.5 * grav * t * t) / t))
 	g.global_position = start
 	get_parent().add_child(g)
+	AudioManager.play_at(&"melee_swing", start, 0.0, 0.2)
 
 
 func _set_mode(m: Mode, time: float) -> void:

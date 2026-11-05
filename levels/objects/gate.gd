@@ -41,6 +41,7 @@ func open() -> void:
 	if not closed:
 		return
 	closed = false
+	_door_sound(0.0)
 	var t := create_tween()
 	t.tween_method(_set_gone, 0.0, 1.0, move_time)
 
@@ -49,8 +50,14 @@ func close() -> void:
 	if closed:
 		return
 	closed = true
+	_door_sound(0.2)
 	var t := create_tween()
 	t.tween_method(_set_gone, 1.0, 0.0, move_time * 0.5)
+
+
+func _door_sound(pitch: float) -> void:
+	if not Engine.is_editor_hint():
+		AudioManager.play_at(&"door_open", global_position + Vector2(size_tiles * TILE) * 0.5, 0.0, pitch)
 
 
 func _set_gone(value: float) -> void:

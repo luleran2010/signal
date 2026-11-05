@@ -5,6 +5,11 @@ extends "res://enemies/enemy.gd"
 
 enum Mode { HUNT, WINDUP, SWING, RECOVER, COVER }
 
+
+func _init() -> void:
+	hit_sound = &"enemy_human_hit"
+	death_sound = &"enemy_human_death"
+
 @export_group("Club")
 ## Starts the wind-up when the player is this close horizontally.
 @export var swing_range: float = 20.0
@@ -66,6 +71,7 @@ func _set_mode(m: Mode, time: float) -> void:
 	attack_pivot.scale.x = direction
 	if m == Mode.SWING:
 		attack.reset_hits()
+		AudioManager.play_at(&"melee_swing", global_position, 0.0, -0.15)
 	attack_shape.set_deferred("disabled", m != Mode.SWING)
 
 

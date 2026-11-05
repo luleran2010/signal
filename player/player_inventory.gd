@@ -74,4 +74,5 @@ func use_cure() -> bool:
 	else:
 		return false  # nothing to cure: keep the dose
 	GameState.cure_doses -= 1
+	AudioManager.play(&"radiation_cure")
 	return true

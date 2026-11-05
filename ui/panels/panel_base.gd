@@ -111,6 +111,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
+		AudioManager.play(&"ui_back")
 		_on_cancel()
 	elif event.is_action("ui_left") or event.is_action("ui_right"):
 		get_viewport().set_input_as_handled()  # A/D scroll the detail (handled in _process), not the focus

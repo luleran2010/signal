@@ -8,6 +8,8 @@ const COLORS := [Color("f0d29a"), Color("e8b96e"), Color("d1452e"), Color("57524
 ## Seconds the blast can hurt (the flash lasts longer).
 @export var active_time: float = 0.12
 @export var show_time: float = 0.45
+## Sound from audio/sfx/ (lightning strikes set "thunder").
+@export var sound: StringName = &"explosion"
 
 var _age: float = 0.0
 var _shape: CollisionShape2D
@@ -16,6 +18,7 @@ var _shape: CollisionShape2D
 func _ready() -> void:
 	super()
 	max_hits = 1
+	AudioManager.play_at(sound, global_position)
 	_shape = CollisionShape2D.new()
 	var circle := CircleShape2D.new()
 	circle.radius = radius

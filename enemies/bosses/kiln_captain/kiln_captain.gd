@@ -7,6 +7,14 @@ extends "res://enemies/enemy.gd"
 
 enum Mode { IDLE, WALK, FLAME_WINDUP, FLAME, SHIELD, CALL, RECOVER }
 
+
+func _init() -> void:
+	hit_sound = &"enemy_human_hit"
+	death_sound = &"boss_kiln_captain_roar"
+
+
+var _flame_sound: AudioStreamPlayer2D
+
 const FIRE := [Color("f0d29a"), Color("e8b96e"), Color("d18e4a"), Color("d1452e"), Color("57524f")]
 
 @export var boss_id: StringName = &"kiln_captain"
@@ -53,10 +61,12 @@ var _time: float = 0.0
 func _ready() -> void:
 	super()
 	health.changed.connect(_on_health_changed)
+	_flame_sound = AudioManager.attach_loop(self, &"boss_kiln_captain_flame_loop", -2.0, false)
 
 
 func activate(_holes: Array[Vector2]) -> void:
 	EventBus.boss_started.emit(boss_id, name_key, health.max_health)
+	AudioManager.play_at(&"boss_kiln_captain_roar", global_position)
 	_set_mode(Mode.WALK, 1.0)
 
 
@@ -164,6 +174,13 @@ func _set_mode(m: Mode, time: float) -> void:
 	_timer = time
 	_tick = 0.0
 	flame_shape.set_deferred("disabled", m != Mode.FLAME)
+	if _flame_sound and (m == Mode.FLAME) != _flame_sound.playing:
+		if m == Mode.FLAME:
+			_flame_sound.play()
+		else:
+			_flame_sound.stop()
+	if m == Mode.CALL:
+		AudioManager.play_at(&"transmitter_signal", global_position)
 
 
 func is_blocked_from(from: Vector2) -> bool:
@@ -171,7 +188,10 @@ func is_blocked_from(from: Vector2) -> bool:
 
 
 func _on_hit(hitbox: Area2D) -> void:
-	if mode == Mode.IDLE or is_blocked_from(hitbox.global_position):
+	if mode == Mode.IDLE:
+		return
+	if is_blocked_from(hitbox.global_position):
+		AudioManager.play_at(&"raider_shield_block", hitbox.global_position)
 		return
 	health.take_damage(hitbox.get("damage"))
 	visual.modulate = Color(3, 3, 3)
