@@ -117,7 +117,7 @@ action = &"talk"
 prompt_key = "HAVEN_TALK"
 line_prefix = "NPC_GUARD"
 sprite_frames = ExtResource("guard_frames")
-line_count = 2
+line_count = 5
 body_color = Color(0.4, 0.38, 0.3, 1)
 facing = -1
 
@@ -127,7 +127,7 @@ action = &"talk"
 prompt_key = "HAVEN_TALK"
 line_prefix = "NPC_MEDIC"
 sprite_frames = ExtResource("medic_frames")
-line_count = 2
+line_count = 5
 body_color = Color(0.72, 0.69, 0.63, 1)
 facing = -1
 
@@ -137,7 +137,7 @@ action = &"talk"
 prompt_key = "HAVEN_TALK"
 line_prefix = "NPC_MECHANIC"
 sprite_frames = ExtResource("mechanic_frames")
-line_count = 2
+line_count = 5
 body_color = Color(0.54, 0.31, 0.17, 1)
 facing = -1
 

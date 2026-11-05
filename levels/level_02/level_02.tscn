@@ -1,0 +1,226 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/level.gd" id="level"]
+[ext_resource type="Resource" path="res://data/terrain/level02.tres" id="terrain"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/bg_level01_sky.png" id="tex_bg_level01_sky"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/bg_level02_far.png" id="tex_bg_level02_far"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/bg_level02_near.png" id="tex_bg_level02_near"]
+[ext_resource type="PackedScene" path="res://levels/objects/block.tscn" id="block"]
+[ext_resource type="PackedScene" path="res://levels/objects/radiation_zone.tscn" id="rad"]
+[ext_resource type="PackedScene" path="res://levels/objects/kill_zone.tscn" id="kill"]
+[ext_resource type="PackedScene" path="res://levels/objects/sign.tscn" id="sign"]
+[ext_resource type="PackedScene" path="res://levels/objects/pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://levels/objects/intel_pickup.tscn" id="intel"]
+[ext_resource type="PackedScene" path="res://levels/objects/checkpoint.tscn" id="cp"]
+[ext_resource type="PackedScene" path="res://enemies/glow_hound/glow_hound.tscn" id="hound"]
+[ext_resource type="PackedScene" path="res://enemies/husk/husk.tscn" id="husk"]
+[ext_resource type="PackedScene" path="res://enemies/ash_rat/ash_rat.tscn" id="rat"]
+[ext_resource type="PackedScene" path="res://levels/objects/level_exit.tscn" id="exit"]
+[ext_resource type="PackedScene" path="res://levels/objects/parallax_backdrop.tscn" id="backdrop"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="hud"]
+
+
+[node name="Level02" type="Node2D"]
+script = ExtResource("level")
+level_id = &"level_02"
+next_level = &"level_03"
+camera_limits = Rect2i(0, -200, 2080, 264)
+
+[node name="ParallaxBackdrop" parent="." instance=ExtResource("backdrop")]
+layers = Array[Texture2D]([ExtResource("tex_bg_level01_sky"), ExtResource("tex_bg_level02_far"), ExtResource("tex_bg_level02_near")])
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="WallLeft" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(-32, -192)
+style = ExtResource("terrain")
+size_tiles = Vector2i(2, 16)
+
+[node name="GroundStart" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(0, 0)
+style = ExtResource("terrain")
+size_tiles = Vector2i(24, 4)
+
+[node name="GroundHouse" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(432, 0)
+style = ExtResource("terrain")
+size_tiles = Vector2i(17, 4)
+
+[node name="PoolFloor" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(704, 16)
+style = ExtResource("terrain")
+size_tiles = Vector2i(3, 3)
+
+[node name="GroundGarden" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(752, 0)
+style = ExtResource("terrain")
+size_tiles = Vector2i(33, 4)
+
+[node name="Crate" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1248, -16)
+style = ExtResource("terrain")
+size_tiles = Vector2i(2, 1)
+
+[node name="Raised" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1280, -32)
+style = ExtResource("terrain")
+size_tiles = Vector2i(22, 6)
+
+[node name="GroundEnd" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1680, 0)
+style = ExtResource("terrain")
+size_tiles = Vector2i(25, 4)
+
+[node name="WallRight" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(2080, -192)
+style = ExtResource("terrain")
+size_tiles = Vector2i(2, 16)
+
+[node name="HouseFloor1" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(480, -32)
+style = ExtResource("terrain")
+size_tiles = Vector2i(6, 1)
+one_way = true
+
+[node name="HouseFloor2" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(496, -64)
+style = ExtResource("terrain")
+size_tiles = Vector2i(4, 1)
+one_way = true
+
+[node name="HouseRoof" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(512, -96)
+style = ExtResource("terrain")
+size_tiles = Vector2i(3, 1)
+one_way = true
+
+[node name="PorchStep" parent="Terrain" instance=ExtResource("block")]
+position = Vector2(1472, -64)
+style = ExtResource("terrain")
+size_tiles = Vector2i(3, 1)
+one_way = true
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="AshPool" parent="Hazards" instance=ExtResource("rad")]
+position = Vector2(704, 0)
+size = Vector2(48, 16)
+
+[node name="KillZone" parent="Hazards" instance=ExtResource("kill")]
+position = Vector2(-32, 96)
+size = Vector2(2144, 32)
+
+[node name="Lights" type="Node2D" parent="."]
+
+[node name="Signs" type="Node2D" parent="."]
+
+[node name="SignHound" parent="Signs" instance=ExtResource("sign")]
+position = Vector2(192, 0)
+text_key = "SIGN_HOUND"
+
+[node name="SignCure" parent="Signs" instance=ExtResource("sign")]
+position = Vector2(784, 0)
+text_key = "SIGN_CURE_FIELD"
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="FoodGarden" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(128, -8)
+
+[node name="CureHouse" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(528, -40)
+kind = "cure"
+
+[node name="FoodHouse" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(512, -72)
+
+[node name="DevicesHouse" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(544, -72)
+kind = "devices"
+
+[node name="Ammo1" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(832, -8)
+kind = "ammo"
+
+[node name="Cure2" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(960, -8)
+kind = "cure"
+
+[node name="FoodGarden2" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1024, -8)
+
+[node name="DevicesPorch" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1488, -72)
+kind = "devices"
+
+[node name="Ammo2" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1728, -8)
+kind = "ammo"
+
+[node name="FoodEnd" parent="Pickups" instance=ExtResource("pickup")]
+position = Vector2(1888, -8)
+
+[node name="Intel" type="Node2D" parent="."]
+
+[node name="StoryLetters" parent="Intel" instance=ExtResource("intel")]
+position = Vector2(1424, -44)
+document_id = &"doc_l02_letters"
+
+[node name="HiddenDiary" parent="Intel" instance=ExtResource("intel")]
+position = Vector2(536, -108)
+document_id = &"doc_l02_diary"
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="CheckpointGarden" parent="Checkpoints" instance=ExtResource("cp")]
+position = Vector2(800, 0)
+
+[node name="CheckpointLate" parent="Checkpoints" instance=ExtResource("cp")]
+position = Vector2(1696, 0)
+
+[node name="Gates" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Hound1" parent="Enemies" instance=ExtResource("hound")]
+position = Vector2(320, 0)
+
+[node name="Husk1" parent="Enemies" instance=ExtResource("husk")]
+position = Vector2(640, 0)
+
+[node name="Hound2" parent="Enemies" instance=ExtResource("hound")]
+position = Vector2(1056, 0)
+
+[node name="Husk2" parent="Enemies" instance=ExtResource("husk")]
+position = Vector2(1120, 0)
+
+[node name="Hound3" parent="Enemies" instance=ExtResource("hound")]
+position = Vector2(1200, 0)
+
+[node name="Rat1" parent="Enemies" instance=ExtResource("rat")]
+position = Vector2(1360, -32)
+
+[node name="Rat2" parent="Enemies" instance=ExtResource("rat")]
+position = Vector2(1392, -32)
+
+[node name="Husk3" parent="Enemies" instance=ExtResource("husk")]
+position = Vector2(1552, -32)
+
+[node name="Hound4" parent="Enemies" instance=ExtResource("hound")]
+position = Vector2(1824, 0)
+
+[node name="Husk4" parent="Enemies" instance=ExtResource("husk")]
+position = Vector2(1904, 0)
+
+[node name="Hound5" parent="Enemies" instance=ExtResource("hound")]
+position = Vector2(1984, 0)
+
+[node name="LevelExit" parent="." instance=ExtResource("exit")]
+position = Vector2(2032, -48)
+size = Vector2(48, 48)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(40, 0)
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

@@ -26,12 +26,23 @@ var _message: String = ""
 var _toasts: Array[String] = []
 var _toast_timer: float = 0.0
 var _time: float = 0.0
+var _boss_name: String = ""
+var _boss_hp: int = 0
+var _boss_max: int = 0
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	EventBus.level_completed.connect(func(_id: StringName) -> void: _show_message(tr("HUD_LEVEL_CLEAR")))
 	EventBus.toast.connect(_on_toast)
+	EventBus.boss_started.connect(_on_boss_started)
+	EventBus.boss_health_changed.connect(func(_id: StringName, c: int, m: int) -> void:
+		_boss_hp = c
+		_boss_max = m
+		queue_redraw())
+	EventBus.boss_defeated.connect(func(_id: StringName) -> void:
+		_boss_name = ""
+		_show_message(tr("HUD_BOSS_DOWN")))
 	await get_tree().process_frame
 	var player: Node = get_tree().get_first_node_in_group("player")
 	if player:
@@ -41,6 +52,13 @@ func _ready() -> void:
 
 func _on_stats_changed(stats: Dictionary) -> void:
 	_stats = stats
+	queue_redraw()
+
+
+func _on_boss_started(_id: StringName, name_key: String, max_health: int) -> void:
+	_boss_name = tr(name_key)
+	_boss_hp = max_health
+	_boss_max = max_health
 	queue_redraw()
 
 
@@ -97,6 +115,8 @@ func _draw() -> void:
 	_icon_count(font, ICON_DEVICES, Vector2(x, 3.0), int(_stats["devices"]))
 	x -= fw + 15.0 + 6.0
 	_icon_count(font, ICON_FOOD, Vector2(x, 3.0), int(_stats["food"]))
+	if _boss_name != "":
+		_draw_boss_bar(font)
 	if not _toasts.is_empty():
 		var t: String = _toasts[0]
 		var tw: float = font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
@@ -107,6 +127,20 @@ func _draw() -> void:
 	if _message != "":
 		var mw: float = font.get_string_size(_message, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size * 2).x
 		_text(font, Vector2((size.x - mw) * 0.5, size.y * 0.45), _message, font_size * 2)
+
+
+## Boss name and health, top centre.
+func _draw_boss_bar(font: Font) -> void:
+	var w: float = 120.0
+	var x: float = roundf((size.x - w) * 0.5)
+	var nw: float = font.get_string_size(_boss_name, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	_text(font, Vector2(roundf((size.x - nw) * 0.5), 11.0), _boss_name)
+	var frame := Rect2(x, 14.0, w, 5.0)
+	draw_rect(frame, COL_SHADOW)
+	var inner := frame.grow(-1.0)
+	draw_rect(inner, COL_HP_EMPTY)
+	var fill: float = clampf(float(_boss_hp) / maxf(float(_boss_max), 1.0), 0.0, 1.0)
+	draw_rect(Rect2(inner.position, Vector2(roundf(inner.size.x * fill), inner.size.y)), COL_HP)
 
 
 func _icon_count(font: Font, icon: Texture2D, pos: Vector2, value: int) -> void:

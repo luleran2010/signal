@@ -1,5 +1,7 @@
 extends Node2D
-## Level root: camera limits, checkpoint saves, and returning to Haven on completion or death.
+## Level root: camera limits, checkpoint saves, darkness, and returning to Haven on completion or death.
+
+const LightTexture = preload("res://levels/objects/light_texture.gd")
 
 @export var level_id: StringName = &"level_01"
 @export var next_level: StringName = &"level_02"
@@ -10,6 +12,13 @@ extends Node2D
 @export var death_delay: float = 1.2
 ## Health the player arrives in Haven with after dying (radiation is cleared, pickups are kept).
 @export var death_return_hp: int = 3
+
+@export_group("Darkness")
+## Dark levels tint everything with `darkness`; only lamps and the player's lantern light it.
+@export var dark: bool = false
+@export var darkness: Color = Color(0.13, 0.13, 0.17)
+@export var lantern_radius: int = 56
+@export var lantern_color: Color = Color("e8b96e")
 
 var _player: Node
 
@@ -27,6 +36,21 @@ func _ready() -> void:
 		cam.limit_right = camera_limits.end.x
 		cam.limit_bottom = camera_limits.end.y
 		cam.reset_smoothing()
+	if dark:
+		_make_dark()
+
+
+func _make_dark() -> void:
+	var cm := CanvasModulate.new()
+	cm.color = darkness
+	add_child(cm)
+	if _player:
+		var lantern := PointLight2D.new()
+		lantern.name = "Lantern"
+		lantern.texture = LightTexture.make(lantern_radius)
+		lantern.color = lantern_color
+		lantern.position = Vector2(0.0, -16.0)
+		_player.add_child(lantern)
 
 
 ## Checkpoints bank everything collected so far.

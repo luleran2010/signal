@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/objects/lamp.gd" id="1"]
+
+[node name="Lamp" type="Node2D"]
+script = ExtResource("1")

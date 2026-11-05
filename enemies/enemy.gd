@@ -76,7 +76,13 @@ func _physics_process(delta: float) -> void:
 		_move(delta)
 	move_and_slide()
 	visual.scale.x = direction
-	if sprite:  # step in time with the actual speed; freeze mid-stride when stopped
+	_animate()
+
+
+## Steps the walk cycle in time with the actual speed; freezes mid-stride when stopped.
+## Enemy types with more animations override this.
+func _animate() -> void:
+	if sprite:
 		sprite.speed_scale = clampf(absf(velocity.x) / maxf(move_speed, 1.0), 0.0, 2.0)
 
 
