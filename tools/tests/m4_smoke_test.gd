@@ -313,6 +313,29 @@ func _haven_act2() -> void:
 	_place(570.0, 0.0)
 	await _wait(0.4)
 	await _shot("m4_h_02_radio_act3")
+	# Archive with every document: the window fits the screen; list and detail scroll.
+	for d: Resource in GameState.data.documents:
+		GameState.add_intel(d.id)
+	GameState.unlocked_levels.assign(GameState.cleared_levels)
+	haven.call("_on_interact", &"archive")
+	var panel: Control = haven.get_node("UI/ArchivePanel")
+	await _wait(0.3)
+	var frame: Control = panel.get_child(1)
+	var view: Vector2 = panel.get_viewport_rect().size
+	_check("archive window fits on screen", frame.get_global_rect().end.y <= view.y + 0.5,
+		"bottom=%.0f screen=%.0f" % [frame.get_global_rect().end.y, view.y])
+	await _shot("m4_h_03_archive")
+	_hold("ui_right", true)
+	await _wait(0.5)
+	_hold("ui_right", false)
+	_check("D scrolls the archive detail", panel.detail_scroll.scroll_vertical > 0, str(panel.detail_scroll.scroll_vertical))
+	await _shot("m4_h_04_archive_scrolled")
+	var last: Button = panel.list_box.get_child(panel.list_box.get_child_count() - 1)
+	last.grab_focus()
+	await _wait(0.3)
+	_check("the list scrolls to the selected document", panel.list_scroll.scroll_vertical > 0, str(panel.list_scroll.scroll_vertical))
+	await _shot("m4_h_05_archive_list_end")
+	panel.close()
 
 
 func _count_bullets(root: Node) -> int:

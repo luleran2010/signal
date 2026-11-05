@@ -66,7 +66,7 @@
 		"en": "Quit to title"
 	},
 	"UI_HINT_PANEL": {
-		"en": "W/S choose   E use   ESC close"
+		"en": "W/S choose   A/D scroll   E use   ESC close"
 	},
 	"UI_HINT_READER": {
 		"en": "W/S scroll   ESC back"
