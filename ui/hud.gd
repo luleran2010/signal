@@ -42,15 +42,18 @@ func _ready() -> void:
 		_boss_hp = c
 		_boss_max = m
 		queue_redraw())
-	EventBus.boss_defeated.connect(func(_id: StringName) -> void:
+	EventBus.boss_defeated.connect(func(id: StringName) -> void:
 		_boss_name = ""
-		_show_message(tr("HUD_BOSS_DOWN")))
+		var key: String = "HUD_BOSS_DOWN_" + String(id).to_upper()
+		_show_message(tr(key) if tr(key) != key else tr("HUD_BOSS_DOWN")))
 	await get_tree().process_frame
 	var player: Node = get_tree().get_first_node_in_group("player")
 	if player:
 		player.stats_changed.connect(_on_stats_changed)
 		_on_stats_changed(player.get_stats())
 		player.weapons.weapon_changed.connect(_on_weapon_changed)
+		# Devices spent in a level (device doors) change GameState directly.
+		EventBus.progress_changed.connect(func() -> void: _on_stats_changed(player.get_stats()))
 		if player.weapons.weapon:
 			_on_weapon_changed(player.weapons.weapon)
 

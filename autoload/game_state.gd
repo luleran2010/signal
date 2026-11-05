@@ -25,6 +25,8 @@ var owned_weapons: Array[StringName] = []
 var current_weapon: StringName = &""
 ## Set when the relay transmission has been sent (the game's ending was reached).
 var game_completed: bool = false
+## Device doors opened so far ("level_id/DoorName"), so a door stays open on replays.
+var opened_doors: Array[StringName] = []
 var current_level: StringName = &""
 
 
@@ -47,6 +49,7 @@ func new_game() -> void:
 	owned_weapons.assign([data.weapons[0].id])
 	current_weapon = data.weapons[0].id
 	game_completed = false
+	opened_doors.clear()
 	current_level = &""
 
 
@@ -218,6 +221,9 @@ func add_intel(id: StringName) -> bool:
 		return false
 	collected_intel.append(id)
 	get_node("/root/EventBus").intel_found.emit(id)
+	# The two map fragments together make the world map (filed in the archive automatically).
+	if has_intel(&"doc_l04_map") and has_intel(&"doc_l07_plans"):
+		add_intel(&"doc_world_map")
 	_changed()
 	return true
 
@@ -267,6 +273,11 @@ func complete_level(id: StringName, next_id: StringName) -> void:
 	_changed()
 
 
+## For objects that change GameState directly (device doors) so the HUD and panels refresh.
+func progress_changed_notify() -> void:
+	_changed()
+
+
 func _changed() -> void:
 	get_node("/root/EventBus").progress_changed.emit()
 
@@ -285,6 +296,7 @@ func to_dict() -> Dictionary:
 		"owned_weapons": _to_strings(owned_weapons),
 		"current_weapon": String(current_weapon),
 		"game_completed": game_completed,
+		"opened_doors": _to_strings(opened_doors),
 	}
 
 
@@ -312,6 +324,7 @@ func from_dict(d: Dictionary) -> void:
 	if has_weapon(held):
 		current_weapon = held
 	game_completed = bool(d.get("game_completed", false))
+	opened_doors = _to_names(d.get("opened_doors", []))
 
 
 func _to_strings(names: Array[StringName]) -> Array[String]:

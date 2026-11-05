@@ -10,6 +10,15 @@ const ARENA := "res://tools/tests/arenas/raider_arena.tscn"
 func _run() -> void:
 	results_name = "m4_results"
 	await _raiders_and_guns()
+	for n in [5, 6, 7, 8]:
+		var l: Resource = GameState.get_level(StringName("level_0%d" % n))
+		_check("level %d has a scene" % n, l.scene_path != "" and ResourceLoader.exists(l.scene_path), l.scene_path)
+	await _level_05()
+	await _level_06()
+	await _level_07()
+	await _level_08()
+	_act2_story()
+	await _haven_act2()
 
 
 ## Gives the player plenty of health so a test sequence can't end in a trip back to Haven.
@@ -80,6 +89,7 @@ func _raiders_and_guns() -> void:
 	rifleman.health.take_damage(9)
 	# Drone dies to bullets fired up and drops devices on the floor.
 	player.weapons.set_weapon(GameState.get_weapon(&"pistol"))
+	var dev0: int = GameState.devices
 	_place(drone.global_position.x, 0.0)
 	_hold("aim_up", true)
 	var down: bool = false
@@ -92,9 +102,10 @@ func _raiders_and_guns() -> void:
 	_hold("aim_up", false)
 	_check("drone shot down from below", down)
 	await _wait(0.2)
+	# The devices land on the floor under the wreck (the player standing there picks them up at once).
 	var drop: Node2D = _find_drop(arena, "devices")
-	_check("drone drops devices within reach", drop != null and drop.global_position.y > -20.0,
-		"y=%s" % (str(drop.global_position.y) if drop else "none"))
+	_check("drone drops devices within reach", GameState.devices > dev0 or (drop != null and drop.global_position.y > -20.0),
+		"devices %d -> %d, drop y=%s" % [dev0, GameState.devices, str(drop.global_position.y) if drop else "none"])
 	# Shield raider: blocks from the front, hit from behind works.
 	var shield: Node = arena.get_node("Enemies/Shield")
 	shield.direction = -1
@@ -121,6 +132,168 @@ func _raiders_and_guns() -> void:
 	await _wait(0.6)
 	await _shot("m4_a_06_grenade")
 	_check("grenade explodes", await _wait_for(func() -> bool: return _count_scene(arena, "res://enemies/raiders/explosion.tscn") > 0, 2.5))
+
+
+func _level_05() -> void:
+	var level: Node = await _open("res://levels/level_05/level_05.tscn")
+	_check("level 5 opens", _scene_name() == "Level05", _scene_name())
+	var player: Node = _tough_player()
+	await _shot("m4_l5_01_start")
+	# Conveyor carries the player.
+	var belt: Node2D = level.get_node("Terrain/Belt1")
+	_place(belt.global_position.x + 12.0, -1.0)
+	var x0: float = player.global_position.x
+	await _wait(0.6)
+	_check("conveyor carries the player", player.global_position.x > x0 + 8.0, "%.0f -> %.0f" % [x0, player.global_position.x])
+	# Press: warns, then slams and hurts whoever is under it.
+	var press: Node2D = level.get_node("Hazards/Press2")
+	_check("press warns before it slams", await _wait_for(func() -> bool: return press.is_warning(), 6.0))
+	_place(press.global_position.x + 16.0, -1.0)
+	player.set_physics_process(false)  # hold still under the press
+	await _shot("m4_l5_02_press_warn")
+	var hp0: int = player.health.current
+	var hurt: bool = await _wait_for(func() -> bool: return player.health.current < hp0, 1.5)
+	player.set_physics_process(true)
+	_check("press hurts the player under it", hurt, "%d -> %d" % [hp0, player.health.current])
+	_place(60.0 * T, 0.0)
+	await _wait(0.5)
+	await _shot("m4_l5_03_raiders")
+	# Reactor alarm: picking up the orders floods the hall.
+	var flood: Node = level.get_node("Hazards/ReactorFlood")
+	var level0: float = flood.level
+	_place(106.0 * T, 0.0)
+	await _wait(0.3)
+	_check("Kiln orders collected", GameState.has_intel(&"doc_l05_orders"))
+	_check("reactor alarm triggers", level.get_node("ReactorAlarm").triggered)
+	await _wait(2.0)
+	_check("the reactor hall floods", flood.level > level0 + 15.0, "%.0f -> %.0f" % [level0, flood.level])
+	await _shot("m4_l5_04_alarm")
+	_place(130.0 * T, -80.0)
+	await _wait(0.4)
+	await _shot("m4_l5_05_high_ground")
+
+
+func _level_06() -> void:
+	var level: Node = await _open("res://levels/level_06/level_06.tscn")
+	_check("level 6 opens", _scene_name() == "Level06", _scene_name())
+	var player: Node = _tough_player()
+	await _shot("m4_l6_01_start")
+	var tide: Node = level.get_node("Hazards/TideA")
+	var t0: float = tide.level
+	var moved: bool = await _wait_for(func() -> bool: return absf(tide.level - t0) > 12.0, 8.0)
+	_check("the tide rises and falls", moved, "%.0f -> %.0f" % [t0, tide.level])
+	_place(30.0 * T, -48.0)
+	await _wait(0.3)
+	await _shot("m4_l6_02_tide")
+	# Leviathan Crane: wakes, slams, gets stuck; dies; gates open.
+	var boss: Node = level.get_node("Enemies/Leviathan")
+	var started: Array[bool] = [false]
+	EventBus.boss_started.connect(func(_id: StringName, _k: String, _m: int) -> void: started[0] = true, CONNECT_ONE_SHOT)
+	_place(110.0 * T, -48.0)
+	_check("Leviathan wakes when the player enters", await _wait_for(func() -> bool: return started[0], 2.0))
+	_check("entry gate closes", level.get_node("Gates/EntryGate").closed)
+	await _wait(1.5)
+	await _shot("m4_l6_03_leviathan")
+	var stuck: bool = await _wait_for(func() -> bool: return boss.mode == 4, 14.0)
+	_check("Leviathan slams and is stuck for a moment", stuck)
+	await _shot("m4_l6_04_slam")
+	var spat: bool = await _wait_for(func() -> bool: return _count_scene(level, "res://enemies/spitter/acid_spit.tscn") > 0, 14.0)
+	_check("Leviathan spits acid", spat)
+	boss.health.take_damage(boss.health.current - 1)
+	boss.call("_on_hit", player.get_node("MeleePivot/MeleeHitbox"))
+	await _wait(0.6)
+	_check("Leviathan dies", not is_instance_valid(boss))
+	_check("exit opens after the Leviathan", not level.get_node("Gates/ExitRubble").closed)
+	await _shot("m4_l6_05_after_boss")
+
+
+func _level_07() -> void:
+	var level: Node = await _open("res://levels/level_07/level_07.tscn")
+	_check("level 7 opens", _scene_name() == "Level07", _scene_name())
+	_tough_player()
+	await _shot("m4_l7_01_start")
+	var door: Node = level.get_node("Gates/Door1")
+	_check("device door starts locked", door.closed)
+	GameState.devices = 0
+	_place(door.global_position.x - 8.0, 0.0)
+	await _wait(0.3)
+	await _key("interact")
+	await _wait(0.2)
+	_check("door stays locked without devices", door.closed)
+	GameState.devices = 3
+	await _key("interact")
+	await _wait(0.7)
+	_check("door opens for devices", not door.closed)
+	_check("door costs its devices", GameState.devices == 2, str(GameState.devices))
+	_check("opened door is remembered", GameState.opened_doors.has(&"level_07/Door1"))
+	await _shot("m4_l7_02_door")
+	_place(28.0 * T, 0.0)
+	await _wait(0.8)
+	await _shot("m4_l7_03_grenadier")
+	_place(77.0 * T, -130.0)
+	await _wait(0.3)
+	_check("relay plans collected", GameState.has_intel(&"doc_l07_plans"))
+	await _shot("m4_l7_04_records")
+
+
+func _level_08() -> void:
+	GameState.owned_weapons.assign([&"pistol"])
+	var level: Node = await _open("res://levels/level_08/level_08.tscn")
+	_check("level 8 opens", _scene_name() == "Level08", _scene_name())
+	_tough_player()
+	_place(11.0 * T, 0.0)
+	await _wait(0.4)
+	_check("shotgun found at the outpost", GameState.has_weapon(&"shotgun"))
+	await _shot("m4_l8_01_shotgun")
+	_place(40.0 * T, 0.0)
+	await _wait(0.6)
+	await _shot("m4_l8_02_yard")
+	var boss: Node = level.get_node("Enemies/Captain")
+	_place(116.0 * T, 0.0)
+	_check("Kiln Captain wakes", await _wait_for(func() -> bool: return boss.mode != 0, 2.0))
+	var flamed: bool = await _wait_for(func() -> bool: return boss.mode == 3, 10.0)
+	_check("Captain uses the flamethrower", flamed)
+	await _shot("m4_l8_03_flame")
+	var shielded: bool = await _wait_for(func() -> bool: return boss.mode == 4, 10.0)
+	_check("Captain raises his shield", shielded)
+	await _shot("m4_l8_04_shield")
+	var drones0: int = _count_scene(level, "res://enemies/raiders/scout_drone.tscn")
+	boss.health.take_damage(int(boss.health.max_health * 0.4))
+	_check("Captain calls drones at two thirds health", await _wait_for(func() -> bool:
+		return _count_scene(level, "res://enemies/raiders/scout_drone.tscn") > drones0, 3.0))
+	await _shot("m4_l8_05_drones")
+	boss.mode = 1
+	boss.health.take_damage(boss.health.current - 1)
+	boss.call("_on_hit", _player().get_node("MeleePivot/MeleeHitbox"))
+	await _wait(0.6)
+	_check("Captain dies", not is_instance_valid(boss))
+	_check("exit opens after the Captain", not level.get_node("Gates/ExitGate").closed)
+
+
+func _act2_story() -> void:
+	GameState.add_intel(&"doc_l04_map")
+	_check("both map fragments file the world map", GameState.has_intel(&"doc_world_map"))
+	for d in [&"doc_l05_orders", &"doc_l05_shift", &"doc_l06_radio", &"doc_l06_letter", &"doc_l07_plans",
+			&"doc_l07_memo", &"doc_l08_plan", &"doc_l08_prisoner"]:
+		var doc: Resource = GameState.get_document(d)
+		_check("document %s has text" % d, doc != null and tr(doc.body_key) != doc.body_key)
+
+
+func _haven_act2() -> void:
+	GameState.cleared_levels.assign([&"level_01", &"level_02", &"level_03", &"level_04"])
+	var haven: Node = await _open("res://levels/haven/haven.tscn")
+	var props: Node = haven.get_node("Buildings/RadioProps")
+	_check("radio room shows a bench of parts in Act 2", props.stage() == 2, str(props.stage()))
+	_place(570.0, 0.0)
+	await _wait(0.4)
+	await _shot("m4_h_01_radio_act2")
+	GameState.cleared_levels.append_array([&"level_05", &"level_06", &"level_07", &"level_08"])
+	haven = await _open("res://levels/haven/haven.tscn")
+	props = haven.get_node("Buildings/RadioProps")
+	_check("radio room has a transmitter in Act 3", props.stage() == 3, str(props.stage()))
+	_place(570.0, 0.0)
+	await _wait(0.4)
+	await _shot("m4_h_02_radio_act3")
 
 
 func _count_bullets(root: Node) -> int:

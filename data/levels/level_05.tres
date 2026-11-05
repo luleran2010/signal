@@ -7,5 +7,5 @@ script = ExtResource("1")
 id = &"level_05"
 name_key = "LEVEL_05_NAME"
 act = 2
-scene_path = ""
+scene_path = "res://levels/level_05/level_05.tscn"
 map_position = Vector2(0.58, 0.66)

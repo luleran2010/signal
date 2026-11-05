@@ -255,10 +255,10 @@
 		"en": "An empty room. Someday, maybe."
 	},
 	"RADIO_ACT_2": {
-		"en": "A bench of salvaged parts."
+		"en": "A bench of salvaged parts. The mechanic hums while he works."
 	},
 	"RADIO_ACT_3": {
-		"en": "The transmitter hums."
+		"en": "The transmitter hums. It waits for a tower."
 	},
 	"TOAST_INTEL_FOUND": {
 		"en": "Intel found: %s"
@@ -445,5 +445,176 @@
 	},
 	"SIGN_RIFLE": {
 		"en": "Rifle: 3 damage a shot, long range"
+	},
+	"BOSS_LEVIATHAN": {
+		"en": "Leviathan Crane"
+	},
+	"BOSS_KILN_CAPTAIN": {
+		"en": "Kiln Captain"
+	},
+	"BOSS_KILN_WARLORD": {
+		"en": "Kiln Warlord"
+	},
+	"HUD_BOSS_DOWN_LEVIATHAN": {
+		"en": "THE CRANE FALLS SILENT"
+	},
+	"HUD_BOSS_DOWN_KILN_CAPTAIN": {
+		"en": "THE OUTPOST IS BROKEN"
+	},
+	"HUD_BOSS_DOWN_KILN_WARLORD": {
+		"en": "THE TOWER IS YOURS"
+	},
+	"SIGN_CONVEYOR": {
+		"en": "Belts carry you. Presses slam when their lamp flashes"
+	},
+	"SIGN_RAIDER": {
+		"en": "Kiln raiders. Melee is risky: they hit back hard"
+	},
+	"SIGN_RIFLEMAN": {
+		"en": "Red laser = a burst is coming. Roll through or jump"
+	},
+	"SIGN_ALARM": {
+		"en": "Reactor hall. Grab what you came for and run"
+	},
+	"SIGN_TIDE": {
+		"en": "The water rises and falls. Wait it out on high ground"
+	},
+	"SIGN_SHIELD": {
+		"en": "Shields block from the front. Jump over, hit the back"
+	},
+	"SIGN_DOOR": {
+		"en": "Locked doors take devices. E at a door to unlock"
+	},
+	"SIGN_GRENADE": {
+		"en": "Grenades blink before they blow. Keep moving"
+	},
+	"SIGN_DRONE": {
+		"en": "Drones mark you for riflemen. Shoot them down first"
+	},
+	"SIGN_CRANE": {
+		"en": "Something nests in the big crane. The tide comes and goes"
+	},
+	"SIGN_CAPTAIN": {
+		"en": "Outpost command ahead. Bring ammo"
+	},
+	"DOOR_PROMPT": {
+		"en": "Unlock (%d dev)"
+	},
+	"TOAST_DOOR_LOCKED": {
+		"en": "Not enough devices (%d needed)"
+	},
+	"TOAST_DOOR_OPEN": {
+		"en": "Door unlocked"
+	},
+	"TOAST_REACTOR_ALARM": {
+		"en": "REACTOR ALARM - get out before it floods!"
+	},
+	"DOC_L05_ORDERS_TITLE": {
+		"en": "Kiln field orders"
+	},
+	"DOC_L05_ORDERS_BODY": {
+		"en": "Found on a dead raider, folded inside his glove.\n\nBY ORDER OF THE WARLORD\nSquad 4 to the old power plant.\nStrip: relay valves, quartz crystals, copper coil, anything stamped SIGNAL CORPS.\nTower drawings to be brought to the Warlord unread. Readers lose the eyes.\nAny scavenger carrying the same: kill and search.\n\nThe Kiln is hunting the same tech we are. They know about the relays."
+	},
+	"DOC_L05_SHIFT_TITLE": {
+		"en": "Reactor shift log"
+	},
+	"DOC_L05_SHIFT_BODY": {
+		"en": "0412  Grid order from the capital: full output, all lines.\n0430  Signal relays switched to military band. Civilian traffic cut.\n0517  Sirens in the city. Lost contact with the capital.\n0518  Lost contact with everyone.\n0520  Manual scram. Coolant pumps on backup.\n0600  Sending the day shift home. Told them the sky was only dust.\n\nI'm staying with the pumps. Someone has to."
+	},
+	"DOC_L06_RADIO_TITLE": {
+		"en": "Ship's radio log"
+	},
+	"DOC_L06_RADIO_BODY": {
+		"en": "MV ARDEN - RADIO ROOM LOG\n\nDay 3 after. All bands dead except one. A carrier from the north, faint, every night at the same hour.\nDay 7. Got words through the noise: '...NORTHLIGHT... power... receiving... anyone...'\nDay 9. They can hear. They can't answer: no transmitter route. Their signal bounced off RELAY 7.\nDay 14. Fuel gone. Crew going ashore.\n\nIf the relay is ever fixed, they will hear you. Tune to 4.1. Wait for the hour."
+	},
+	"DOC_L06_LETTER_TITLE": {
+		"en": "Dock worker's letter"
+	},
+	"DOC_L06_LETTER_BODY": {
+		"en": "Nell,\n\nThe water came in over the quay this morning and went out again by noon, like the sea is breathing. The cranes groan all night. Something lives up in the big one now. We hear it moving.\n\nI'm sending this with the last boat. Don't wait for me at the bridge. Go to the hills, go north if you can. They say the lights are still on up there.\n\nTom"
+	},
+	"DOC_L07_PLANS_TITLE": {
+		"en": "Map fragment: Northlight"
+	},
+	"DOC_L07_PLANS_BODY": {
+		"en": "The second half of the signals map, filed in the archive under RELAY NETWORK - NORTH SECTOR.\n\nThe dotted line runs on from RELAY 7, over the crater, to a city marked with a star: NORTHLIGHT.\n\nA stamp: 'Relay 7 is the last link. If 7 transmits, Northlight receives.'\n\nThe two fragments fit together. The route is complete."
+	},
+	"DOC_L07_MEMO_TITLE": {
+		"en": "Memo: Protocol Silence"
+	},
+	"DOC_L07_MEMO_BODY": {
+		"en": "TOP SECRET - SIGNAL COMMAND\n\nOn declaration of war, all relay towers will cease civilian transmission (PROTOCOL SILENCE) to deny the enemy guidance and location data.\n\nTowers are to be restarted by command order only. No restart without the code.\n\n(Handwritten across the bottom:) Nobody is left to give the order. The towers are waiting for a voice that will never come. We did this to ourselves."
+	},
+	"DOC_L08_PLAN_TITLE": {
+		"en": "Kiln plan: the tower"
+	},
+	"DOC_L08_PLAN_BODY": {
+		"en": "A tower blueprint from the archive, stolen and marked up in red grease pencil.\n\nWARLORD'S ORDER: Take Relay 7. Whoever holds the tower holds the only voice left.\nAll squads north after the outpost is resupplied. Burn anyone at the mast.\n\nThe Warlord means to own the signal. If he reaches the tower first, Northlight will only ever hear the Kiln."
+	},
+	"DOC_L08_PRISONER_TITLE": {
+		"en": "Scratched in a cell wall"
+	},
+	"DOC_L08_PRISONER_BODY": {
+		"en": "Ivo. From Haven. Day 40 here.\nThey make us carry scrap up the hill. They don't feed the ones who fall.\nThe captain talks to the drones like they're dogs.\nIf someone from Haven reads this: the wall at the back of the yard is thin. Tell my sister I tried."
+	},
+	"DOC_WORLD_MAP_TITLE": {
+		"en": "The world map"
+	},
+	"DOC_WORLD_MAP_BODY": {
+		"en": "Both fragments pinned side by side in the archive.\n\nHaven in the south. The metro, the highway, the docks. The Kiln to the west. And the dotted red line of the relays running north: 5, 6, 7, and on across the crater to Northlight.\n\nSomeone has written HOME next to Haven, and underneath, smaller: AND THEM."
+	},
+	"NPC_GUARD_5": {
+		"en": "Kiln marks on the factory walls? Then they're closer than we thought. I'm doubling the watch."
+	},
+	"NPC_GUARD_6": {
+		"en": "Northlight. My mother said that name like a prayer. I thought she made it up."
+	},
+	"NPC_GUARD_7": {
+		"en": "The Kiln will want those plans as badly as we do. Their outpost sits right on the road north."
+	},
+	"NPC_GUARD_8": {
+		"en": "You broke the outpost. The road north is open, and the whole wall is talking about you."
+	},
+	"NPC_GUARD_9": {
+		"en": "Nobody crosses the Dead Zone and comes back. Well. Nobody did."
+	},
+	"NPC_GUARD_10": {
+		"en": "Northlight answered. I keep saying it out loud to make sure it's real."
+	},
+	"NPC_MEDIC_5": {
+		"en": "Factory dust sticks in the lungs. Breathe through cloth and dose early."
+	},
+	"NPC_MEDIC_6": {
+		"en": "Salt water, rust and worse. Let me look at those cuts."
+	},
+	"NPC_MEDIC_7": {
+		"en": "Bunker air is stale but clean. Strange to see you back without a fever."
+	},
+	"NPC_MEDIC_8": {
+		"en": "Burns. Of course it's burns. Sit still."
+	},
+	"NPC_MEDIC_9": {
+		"en": "The crater cooks you from the inside. Carry every dose you can. I mean it."
+	},
+	"NPC_MEDIC_10": {
+		"en": "Their doctor asked over the radio what medicine we need. Imagine that."
+	},
+	"NPC_MECHANIC_5": {
+		"en": "Kiln rifles. Crude, but the barrels are good steel. Bring me what they drop."
+	},
+	"NPC_MECHANIC_6": {
+		"en": "That crane thing had a relay crystal in its nest. Don't ask me how. I'm keeping it."
+	},
+	"NPC_MECHANIC_7": {
+		"en": "Tower schematics! With these and the parts on my bench, I can build a transmitter."
+	},
+	"NPC_MECHANIC_8": {
+		"en": "The transmitter's built. It hums. It just needs a tower tall enough to reach anyone."
+	},
+	"NPC_MECHANIC_9": {
+		"en": "The dish on Relay 7 is the last piece. Point it north and key the transmitter."
+	},
+	"NPC_MECHANIC_10": {
+		"en": "It worked. It actually worked. Bring me parts: I want a second set for the next city."
 	}
 }

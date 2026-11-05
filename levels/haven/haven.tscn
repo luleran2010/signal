@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" path="res://art/haven/haven_workshop.png" id="b_workshop"]
 [ext_resource type="Texture2D" path="res://art/haven/haven_archive.png" id="b_archive"]
 [ext_resource type="Texture2D" path="res://art/haven/haven_radio.png" id="b_radio"]
+[ext_resource type="Script" path="res://levels/haven/radio_props.gd" id="radio_props"]
 [ext_resource type="Texture2D" path="res://art/ui/vignette_clinic.png" id="v_clinic"]
 [ext_resource type="Texture2D" path="res://art/ui/vignette_workshop.png" id="v_workshop"]
 [ext_resource type="Texture2D" path="res://art/ui/vignette_archive.png" id="v_archive"]
@@ -70,6 +71,10 @@ texture = ExtResource("b_radio")
 centered = false
 offset = Vector2(-26, -112)
 
+[node name="RadioProps" type="Node2D" parent="Buildings"]
+position = Vector2(584, 0)
+script = ExtResource("radio_props")
+
 [node name="Terrain" type="Node2D" parent="."]
 
 [node name="Ground" parent="Terrain" instance=ExtResource("block")]
@@ -117,7 +122,7 @@ action = &"talk"
 prompt_key = "HAVEN_TALK"
 line_prefix = "NPC_GUARD"
 sprite_frames = ExtResource("guard_frames")
-line_count = 5
+line_count = 11
 body_color = Color(0.4, 0.38, 0.3, 1)
 facing = -1
 
@@ -127,7 +132,7 @@ action = &"talk"
 prompt_key = "HAVEN_TALK"
 line_prefix = "NPC_MEDIC"
 sprite_frames = ExtResource("medic_frames")
-line_count = 5
+line_count = 11
 body_color = Color(0.72, 0.69, 0.63, 1)
 facing = -1
 
@@ -137,7 +142,7 @@ action = &"talk"
 prompt_key = "HAVEN_TALK"
 line_prefix = "NPC_MECHANIC"
 sprite_frames = ExtResource("mechanic_frames")
-line_count = 5
+line_count = 11
 body_color = Color(0.54, 0.31, 0.17, 1)
 facing = -1
 

@@ -39,6 +39,14 @@ SCENES = {
     "shield": "res://enemies/raiders/raider_shield.tscn",
     "grenadier": "res://enemies/raiders/raider_grenadier.tscn",
     "drone": "res://enemies/raiders/scout_drone.tscn",
+    "leviathan": "res://enemies/bosses/leviathan/leviathan.tscn",
+    "captain": "res://enemies/bosses/kiln_captain/kiln_captain.tscn",
+    "conveyor": "res://levels/objects/conveyor.tscn",
+    "crusher": "res://levels/objects/crusher.tscn",
+    "liquid": "res://levels/objects/liquid.tscn",
+    "alarm": "res://levels/objects/alarm_trigger.tscn",
+    "door": "res://levels/objects/device_door.tscn",
+    "crane": "res://levels/objects/crane.tscn",
 }
 GROUPS = ["Terrain", "Hazards", "Lights", "Signs", "Pickups", "Intel", "Checkpoints", "Gates", "Enemies"]
 
@@ -91,7 +99,33 @@ class Level:
         self._node("Gates", name, "gate", (tx * T, ty * T),
                    [f"size_tiles = Vector2i({w}, {h})", f'look = "{look}"', f"closed = {'true' if closed else 'false'}"])
 
+    def conveyor(self, name, tx, ty, w, speed):
+        self._node("Terrain", name, "conveyor", (tx * T, ty * T), [f"size_tiles = Vector2i({w}, 1)", f"belt_speed = {speed:g}"])
+
+    def crane(self, name, x, y, height, jib):
+        self._node("Terrain", name, "crane", (x, y), [f"height = {height:g}", f"jib_length = {jib:g}"])
+
+    def door(self, name, tx, ty, w, h, cost):
+        self._node("Gates", name, "door", (tx * T, ty * T), [f"size_tiles = Vector2i({w}, {h})", f"cost = {cost}"])
+
     # --- hazards and objects -----------------------------------------------
+    def crusher(self, name, x, floor_y, width=32, drop=64, offset=0.0, interval=None):
+        """A press over the floor at floor_y (pixels); its head lands on the floor."""
+        props = [f"width = {width:g}", f"drop = {drop:g}", f"offset = {offset:g}"] + ([f"interval = {interval:g}"] if interval else [])
+        self._node("Hazards", name, "crusher", (x, floor_y - 6 - drop), props)
+
+    def liquid(self, name, x, bottom, w, mode="tide", low=8, high=48, per_second=20, **kw):
+        """Moving contaminated liquid: bottom edge at `bottom` (pixels), surface between low and high."""
+        props = [f"size = {v2(w, high)}", f'mode = "{mode}"', f"low_height = {low:g}", f"high_height = {high:g}",
+                 f"radiation_per_second = {per_second:g}"] + [f"{k} = {val}" for k, val in kw.items()]
+        self._node("Hazards", name, "liquid", (x, bottom - high), props)
+
+    def alarm(self, name, x, y, w, h, targets):
+        self.names.add(name)
+        paths = ", ".join(f'NodePath("../Hazards/{t}")' for t in targets)
+        self.tail.append(f'[node name="{name}" parent="." instance=ExtResource("{self._scene("alarm")}")]\n'
+                         f"position = {v2(x, y)}\nsize = {v2(w, h)}\ntargets = Array[NodePath]([{paths}])")
+
     def rad(self, name, x, y, w, h, per_second=None):
         props = [f"size = {v2(w, h)}"] + ([f"radiation_per_second = {per_second:g}"] if per_second else [])
         self._node("Hazards", name, "rad", (x, y), props)
@@ -152,7 +186,8 @@ class Level:
         cx, cy, cw, ch = self.camera
         out.append(f'\n[node name="{self.node_name}" type="Node2D"]\nscript = ExtResource("level")\n'
                    f'level_id = &"{self.level_id}"\nnext_level = &"{self.next_level}"\n'
-                   f"camera_limits = Rect2i({cx}, {cy}, {cw}, {ch})" + ("\ndark = true" if dark else ""))
+                   f"camera_limits = Rect2i({cx}, {cy}, {cw}, {ch})" + ("\ndark = true" if dark else "")
+                   + "".join("\n" + line for line in self.root_props))
         out.append(f'[node name="ParallaxBackdrop" parent="." instance=ExtResource("backdrop")]\n' + "\n".join(self.backdrop_props))
         for g in GROUPS:
             out.append(f'[node name="{g}" type="Node2D" parent="."]')
