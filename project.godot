@@ -11,7 +11,15 @@ config_version=5
 [application]
 
 config/name="Signal"
+config/description="The war ended the world. In the ruins, the city of Haven holds on, and you are the one who goes outside its walls.
+
+Scavenge the wasteland for supplies, fight off what lurks out there with blade and gun, and keep the radiation at bay long enough to make it home. Somewhere beyond the ash, a faint signal is calling. Follow it, and find out who else is still out there.
+
+A hand-crafted pixel-art action platformer across 10 levels."
+config/version="0.1"
 run/main_scene="res://ui/title/title.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Signal"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.png"
 config/windows_native_icon="res://icon.ico"
@@ -21,6 +29,7 @@ config/windows_native_icon="res://icon.ico"
 Localization="*res://autoload/localization.gd"
 EventBus="*res://autoload/event_bus.gd"
 AudioManager="*res://autoload/audio_manager.gd"
+Settings="*res://autoload/settings.gd"
 GameState="*res://autoload/game_state.gd"
 SaveManager="*res://autoload/save_manager.gd"
 SceneLoader="*res://autoload/scene_loader.gd"

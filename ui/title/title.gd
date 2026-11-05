@@ -1,12 +1,16 @@
 extends Control
-## Title screen: continue a saved game, start a new one, or quit.
+## Title screen: continue a saved game, start a new one, change settings, or quit.
 
 const COL_ACCENT := Color("e8b96e")
 const COL_INK := Color("0e0e12")
 const BACKGROUND: Texture2D = preload("res://art/backgrounds/pic_title.png")
+const SettingsPanel = preload("res://ui/settings_panel.gd")
 
 var _box: VBoxContainer
 var _new_button: Button
+var _menu: PanelContainer
+var _settings: SettingsPanel
+var _settings_button: Button
 var _confirm_new: bool = false
 
 
@@ -37,13 +41,24 @@ func _ready() -> void:
 	panel.offset_bottom = -16.0
 	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN  # fits the buttons, grows upward from the bottom
 	add_child(panel)
+	_menu = panel
 	_box = VBoxContainer.new()
 	_box.add_theme_constant_override("separation", 3)
 	panel.add_child(_box)
 	if SaveManager.has_save():
 		_add_button(tr("TITLE_CONTINUE"), _continue)
 	_new_button = _add_button(tr("TITLE_NEW"), _new_game)
+	_settings_button = _add_button(tr("TITLE_SETTINGS"), _open_settings)
 	_add_button(tr("TITLE_QUIT"), func() -> void: get_tree().quit())
+	# Settings sit low and centred, under the game title.
+	_settings = SettingsPanel.new()
+	_settings.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_settings.offset_top = -12.0
+	_settings.offset_bottom = -12.0
+	_settings.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_settings.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_settings.closed.connect(_on_settings_closed)
+	add_child(_settings)
 	(_box.get_child(0) as Button).grab_focus.call_deferred()
 
 
@@ -68,3 +83,13 @@ func _new_game() -> void:
 	GameState.new_game()
 	SaveManager.save_game()
 	SceneLoader.go_to_haven()
+
+
+func _open_settings() -> void:
+	_menu.visible = false
+	_settings.open()
+
+
+func _on_settings_closed() -> void:
+	_menu.visible = true
+	_settings_button.grab_focus()

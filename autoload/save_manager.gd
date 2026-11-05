@@ -4,7 +4,7 @@ extends Node
 ## parses even when the editor loads it before the autoloads are registered.
 
 ## Tests point this at a separate file so they never touch the real save.
-var save_path: String = "user://save.json"
+var save_path: String = "user://save_dev.json" if OS.is_debug_build() else "user://save.json"
 
 @onready var _game_state = get_node("/root/GameState")
 
