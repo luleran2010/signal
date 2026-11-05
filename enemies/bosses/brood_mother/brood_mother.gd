@@ -36,7 +36,7 @@ const ROCK := Color("3f3c3e")
 
 @export_group("Rats")
 @export var rat_scene: PackedScene
-@export var rats_per_screech: int = 2
+@export var rats_per_screech: int = 1
 @export var max_rats: int = 5
 
 @export_group("Rage")

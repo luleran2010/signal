@@ -1,70 +1,69 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cvqvh8vg1nxom"]
 
-[ext_resource type="Script" path="res://enemies/bosses/brood_mother/brood_mother.gd" id="1"]
-[ext_resource type="Script" path="res://components/health.gd" id="2"]
-[ext_resource type="Script" path="res://components/hurtbox.gd" id="3"]
-[ext_resource type="Script" path="res://components/hitbox.gd" id="4"]
+[ext_resource type="Script" uid="uid://bjkxujdgdm0ij" path="res://enemies/bosses/brood_mother/brood_mother.gd" id="1"]
+[ext_resource type="Script" uid="uid://dkpp67y3p4kxt" path="res://components/health.gd" id="2"]
+[ext_resource type="Script" uid="uid://buwiadywpdeui" path="res://components/hurtbox.gd" id="3"]
+[ext_resource type="Script" uid="uid://bdt76y5vqhh3h" path="res://components/hitbox.gd" id="4"]
 [ext_resource type="PackedScene" path="res://levels/objects/pickup.tscn" id="5"]
-[ext_resource type="SpriteFrames" path="res://art/characters/brood_mother_frames.tres" id="frames"]
+[ext_resource type="SpriteFrames" uid="uid://m71wrtisp7u0" path="res://art/characters/brood_mother_frames.tres" id="frames"]
 [ext_resource type="PackedScene" path="res://enemies/ash_rat/ash_rat.tscn" id="rat"]
 
 [sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(32, 16)
+size = Vector2(32, 20)
 
-[node name="BroodMother" type="CharacterBody2D"]
+[node name="BroodMother" type="CharacterBody2D" unique_id=303293956]
 collision_layer = 4
 collision_mask = 385
 script = ExtResource("1")
-drop_scene = ExtResource("5")
+rat_scene = ExtResource("rat")
 chase_speed = 42.0
 knockback_resistance = 1.0
 stagger_time = 0.0
 corpse_time = 4.0
+drop_scene = ExtResource("5")
 drop_chance = 0.0
-rat_scene = ExtResource("rat")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -8.0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1328092020]
+position = Vector2(0, -10)
 shape = SubResource("body")
 
-[node name="Visual" type="Node2D" parent="."]
+[node name="Visual" type="Node2D" parent="." unique_id=1377209699]
 
-[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual" unique_id=1271863117]
 sprite_frames = ExtResource("frames")
-animation = &"idle"
+animation = &"charge"
 autoplay = "idle"
 offset = Vector2(0, -15)
 
-[node name="Health" type="Node" parent="."]
+[node name="Health" type="Node" parent="." unique_id=1504906829]
 script = ExtResource("2")
 max_health = 36
 
-[node name="Hurtbox" type="Area2D" parent="."]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=2080047334]
 collision_layer = 0
 collision_mask = 8
 script = ExtResource("3")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
-position = Vector2(0, -8.0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=994081822]
+position = Vector2(0, -10)
 shape = SubResource("body")
 
-[node name="ContactHitbox" type="Area2D" parent="."]
+[node name="ContactHitbox" type="Area2D" parent="." unique_id=857755765]
 collision_layer = 16
 collision_mask = 0
 script = ExtResource("4")
-damage = 1
 knockback = 140.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox"]
-position = Vector2(0, -8.0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox" unique_id=930270893]
+position = Vector2(0, -10)
 shape = SubResource("body")
 
-[node name="WallRay" type="RayCast2D" parent="."]
-position = Vector2(0, -8.0)
+[node name="WallRay" type="RayCast2D" parent="." unique_id=285228976]
+position = Vector2(0, -8)
 target_position = Vector2(20, 0)
 collision_mask = 257
 
-[node name="LedgeRay" type="RayCast2D" parent="."]
+[node name="LedgeRay" type="RayCast2D" parent="." unique_id=1592093735]
 position = Vector2(18, -1)
 target_position = Vector2(0, 6)
 collision_mask = 129
