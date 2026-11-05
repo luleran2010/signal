@@ -37,7 +37,9 @@ def characters() -> dict:
     player_fps = {"idle": (4, True), "run": (12, True), "jump": (1, False), "fall": (6, True),
                   "melee": (20, False), "shoot": (1, False), "shoot_up": (1, False),
                   "run_shoot": (12, True), "run_shoot_up": (12, True), "air_shoot": (1, False),
-                  "air_shoot_down": (1, False), "hurt": (1, False), "roll": (14, True),
+                  "air_shoot_down": (1, False),
+                  "shoot_down": (1, False), "shoot_ddiag": (1, False), "run_shoot_down": (12, True),
+                  "air_shoot_ddiag": (1, False), "hurt": (1, False), "roll": (14, True),
                   "dead": (1, False)}
     return {
         "player": ((draw_player.W, draw_player.H),

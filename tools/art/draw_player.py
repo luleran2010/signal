@@ -92,6 +92,10 @@ def _gun(f: Frame, hand, aim: str) -> None:
     elif aim == "down":
         f.rect(hx, hy + 1, 1, 4, "ash 4")
         f.put(hx, hy + 5, "ash 6")
+    elif aim == "ddiag":
+        for i in range(4):
+            f.put(hx + i, hy + 1 + i, "ash 4")
+        f.put(hx + 4, hy + 5, "ash 6")
 
 
 def compose(p: dict) -> Frame:
@@ -203,6 +207,16 @@ def poses() -> dict:
                                  weapon=("gun", "diag")))
     anims["run_shoot"] = run_shoot
     anims["run_shoot_up"] = run_shoot_up
+    # Aiming down (S): straight down and diagonally down, standing, running and in the air.
+    down = ((23, 23), (24, 27))
+    ddiag = ((24, 22), (27, 24))
+    anims["shoot_down"] = [{"legs": _stand(), "arm": down, "weapon": ("gun", "down")}]
+    anims["shoot_ddiag"] = [{"legs": _stand(), "arm": ddiag, "weapon": ("gun", "ddiag")}]
+    anims["run_shoot_down"] = [
+        {"bob": RUN_BOB[i], "legs": RUN_LEGS[i], "scarf": 1 + i % 2, "sway": -1, "weapon": ("gun", "ddiag"),
+         "arm": ((ddiag[0][0], ddiag[0][1] + RUN_BOB[i]), (ddiag[1][0], ddiag[1][1] + RUN_BOB[i]))}
+        for i in range(6)]
+    anims["air_shoot_ddiag"] = [{"bob": -1, "legs": tuck, "arm": ddiag, "weapon": ("gun", "ddiag"), "scarf": 2}]
     anims["air_shoot"] = [{"bob": -1, "legs": tuck, "arm": ((24, 19), (27, 19)),
                            "weapon": ("gun", "fwd"), "scarf": 2}]
     anims["air_shoot_down"] = [{"bob": -1, "legs": tuck, "arm": ((24, 22), (26, 25)),

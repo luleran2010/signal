@@ -31,6 +31,22 @@ func _level_02() -> void:
 	await _shot("m3_l2_02_hound_glow")
 	_check("hound charges after the wind-up", await _wait_for(func() -> bool: return hound.mode == 2, 1.5))
 	_check("hound pants after the charge", await _wait_for(func() -> bool: return hound.mode == 3, 2.0))
+	# Aiming down with S: straight down, or diagonally down with A/D held (on the ground too).
+	var player: Node = _player()
+	var aims: Array[Vector2] = []
+	player.weapons.shot.connect(func(aim: Vector2) -> void: aims.append(aim))
+	_place(4.0 * T, 0.0)
+	await _wait(0.3)
+	_hold("aim_down", true)
+	player.call("_shoot")
+	await _wait(0.3)
+	_hold("move_right", true)
+	player.call("_shoot")
+	_hold("move_right", false)
+	_hold("aim_down", false)
+	await _wait(0.2)
+	_check("S aims the gun straight down", aims.size() >= 1 and aims[0] == Vector2.DOWN, str(aims))
+	_check("S + D aims diagonally down", aims.size() >= 2 and aims[1].x > 0.0 and aims[1].y > 0.0, str(aims))
 	_place(30.0 * T, -40.0)  # out of the way on the house floor
 	await _wait(0.3)
 	await _shot("m3_l2_03_house")

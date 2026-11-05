@@ -30,7 +30,7 @@
 		"en": "Green = radiation. Q: cure (heals too if radiation is under half)"
 	},
 	"SIGN_SHOOT": {
-		"en": "K shoot   hold W to aim up"
+		"en": "K shoot   hold W or S to aim up or down"
 	},
 	"SIGN_HUSK": {
 		"en": "Husks burst when they die. Step back"
