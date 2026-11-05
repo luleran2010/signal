@@ -48,7 +48,7 @@ func is_marked() -> bool:
 	return _marked > 0.0
 
 
-func _can_see(player: Node2D) -> bool:
+func _in_range(player: Node2D) -> bool:
 	var d: Vector2 = player.global_position - global_position
 	var s: float = marked_range_scale if is_marked() else 1.0
 	return absf(d.x) <= detect_range * s and absf(d.y) <= detect_height * s

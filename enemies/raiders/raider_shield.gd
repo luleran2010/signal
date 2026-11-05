@@ -91,6 +91,7 @@ func is_blocked_from(from: Vector2) -> bool:
 
 func _on_hit(hitbox: Area2D) -> void:
 	if is_blocked_from(hitbox.global_position):
+		_refocus()
 		_spark = 0.12
 		_spark_y = clampf(hitbox.global_position.y - global_position.y, -30.0, -6.0)
 		queue_redraw()

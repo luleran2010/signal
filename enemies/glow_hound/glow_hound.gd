@@ -61,7 +61,7 @@ func _move(delta: float) -> void:
 
 func _can_charge(player: Node2D) -> bool:
 	var d: Vector2 = player.global_position - global_position
-	return absf(d.x) <= charge_range and absf(d.y) <= detect_height
+	return not is_bored() and absf(d.x) <= charge_range and absf(d.y) <= detect_height
 
 
 func _set_mode(m: Mode, time: float) -> void:
@@ -75,6 +75,7 @@ func _set_mode(m: Mode, time: float) -> void:
 ## A hit during the wind-up or charge doesn't stop it; a hit while panting staggers as usual.
 func _on_hit(hitbox: Area2D) -> void:
 	if mode == Mode.WINDUP or mode == Mode.CHARGE:
+		_refocus()
 		health.take_damage(hitbox.get("damage"))
 		visual.modulate = Color(3, 3, 3)
 		create_tween().tween_property(visual, "modulate", Color.WHITE, 0.12)

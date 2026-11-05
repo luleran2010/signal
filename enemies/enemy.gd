@@ -2,6 +2,9 @@ extends CharacterBody2D
 ## Base enemy: patrols, chases the player when close, takes hits, staggers, dies, may drop loot.
 ## A little randomness (own pace, a pause and a random turn after losing the player, occasional
 ## patrol turns) keeps enemies that chased together from walking around as one stack.
+## Attention: after watching the player for a while without a break, an enemy loses interest,
+## turns away and ignores them for a few seconds (a hit brings it straight back), so enemies that
+## can't reach the player don't stand there forever.
 ## Enemy types extend this script and override _on_death() for special behaviour.
 
 const DEATH_SCENE: PackedScene = preload("res://enemies/enemy_death.tscn")
@@ -29,6 +32,12 @@ const DEATH_SCENE: PackedScene = preload("res://enemies/enemy_death.tscn")
 @export var patrol_turn_interval: Vector2 = Vector2(2.5, 6.0)
 @export_range(0.0, 1.0) var patrol_turn_chance: float = 0.5
 
+@export_group("Attention")
+## Seconds of watching the player without a break (random in this range) before losing interest...
+@export var attention_span: Vector2 = Vector2(4.0, 7.0)
+## ...and seconds it then ignores the player (random in this range), unless hit.
+@export var bored_time: Vector2 = Vector2(2.5, 4.0)
+
 @export_group("Hits")
 @export_range(0.0, 1.0) var knockback_resistance: float = 0.0
 @export var stagger_time: float = 0.2
@@ -51,6 +60,9 @@ var _chase_factor: float = 1.0
 var _was_chasing: bool = false
 var _pause: float = 0.0
 var _turn_timer: float = 0.0
+var _focus: float = 0.0
+var _focus_limit: float = 5.0
+var _bored: float = 0.0
 
 @onready var health = $Health
 @onready var hurtbox = $Hurtbox
@@ -65,11 +77,13 @@ func _ready() -> void:
 	_patrol_factor = randf_range(1.0 - patrol_speed_variation, 1.0 + patrol_speed_variation)
 	_chase_factor = randf_range(1.0 - chase_speed_variation, 1.0 + chase_speed_variation)
 	_turn_timer = randf_range(patrol_turn_interval.x, patrol_turn_interval.y)
+	_focus_limit = randf_range(attention_span.x, attention_span.y)
 	hurtbox.hit.connect(_on_hit)
 	health.died.connect(_on_died)
 
 
 func _physics_process(delta: float) -> void:
+	_update_attention(delta)
 	velocity.y = minf(velocity.y + gravity * delta, max_fall_speed)
 	if _stagger > 0.0:
 		_stagger -= delta
@@ -128,9 +142,49 @@ func _lost_player() -> void:
 	_turn_timer = randf_range(patrol_turn_interval.x, patrol_turn_interval.y)
 
 
+## True while the enemy is paying attention to a player inside its detection area.
 func _can_see(player: Node2D) -> bool:
+	return _bored <= 0.0 and _in_range(player)
+
+
+## The player is inside the detection area (whether or not the enemy still cares).
+func _in_range(player: Node2D) -> bool:
 	var d: Vector2 = player.global_position - global_position
 	return absf(d.x) <= detect_range and absf(d.y) <= detect_height
+
+
+func is_bored() -> bool:
+	return _bored > 0.0
+
+
+## Counts how long the player has been watched; past the attention span the enemy loses interest.
+## Out of range, the count drains away again.
+func _update_attention(delta: float) -> void:
+	if _bored > 0.0:
+		_bored -= delta
+		return
+	var player: Node2D = get_tree().get_first_node_in_group("player") as Node2D
+	if player != null and _in_range(player):
+		_focus += delta
+		if _focus >= _focus_limit:
+			_lose_interest(player)
+	else:
+		_focus = maxf(0.0, _focus - delta)
+
+
+func _lose_interest(player: Node2D) -> void:
+	_bored = randf_range(bored_time.x, bored_time.y)
+	_focus = 0.0
+	_focus_limit = randf_range(attention_span.x, attention_span.y)
+	_was_chasing = false
+	_pause = 0.0
+	direction = -1 if player.global_position.x > global_position.x else 1  # turn away
+
+
+## A hit brings the enemy's attention straight back.
+func _refocus() -> void:
+	_bored = 0.0
+	_focus = 0.0
 
 
 func _update_rays() -> void:
@@ -141,6 +195,7 @@ func _update_rays() -> void:
 
 
 func _on_hit(hitbox: Area2D) -> void:
+	_refocus()
 	health.take_damage(hitbox.get("damage"))
 	var push: float = signf(global_position.x - hitbox.global_position.x)
 	var kb: float = hitbox.get("knockback")

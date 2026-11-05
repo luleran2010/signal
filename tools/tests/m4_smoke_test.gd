@@ -32,6 +32,9 @@ func _raiders_and_guns() -> void:
 	var arena: Node = await _open(ARENA)
 	_check("raider arena opens", _scene_name() == "RaiderArena", _scene_name())
 	var player: Node = _tough_player()
+	# These checks need enemies that keep watching; attention is tested on its own at the end.
+	for e in get_tree().get_nodes_in_group("enemies"):
+		e.set("_focus_limit", 999.0)
 	# Guns: pick up the shotgun and rifle, cycle, check pellets and damage.
 	_place(4.0 * T, 0.0)
 	await _wait(0.3)
@@ -85,8 +88,13 @@ func _raiders_and_guns() -> void:
 	var drone: Node = arena.get_node("Enemies/Drone")
 	drone.global_position = player.global_position + Vector2(0.0, -70.0)
 	_check("drone marks the player for nearby riflemen", await _wait_for(func() -> bool: return rifleman.is_marked(), 1.5))
-	await _shot("m4_a_04_drone_mark")
 	rifleman.health.take_damage(9)
+	player.radiation.cure()
+	await _wait(1.0)
+	_check("drone beam slowly irradiates the player", player.radiation.value > 2.0 and player.radiation.value < 15.0,
+		"rad=%.1f after 1 s" % player.radiation.value)
+	player.radiation.cure()
+	await _shot("m4_a_04_drone_mark")
 	# Drone dies to bullets fired up and drops devices on the floor.
 	player.weapons.set_weapon(GameState.get_weapon(&"pistol"))
 	var dev0: int = GameState.devices
@@ -132,6 +140,17 @@ func _raiders_and_guns() -> void:
 	await _wait(0.6)
 	await _shot("m4_a_06_grenade")
 	_check("grenade explodes", await _wait_for(func() -> bool: return _count_scene(arena, "res://enemies/raiders/explosion.tscn") > 0, 2.5))
+	# Attention: an enemy watching the player too long loses interest; a hit brings it back.
+	gren.set("_focus", 0.0)
+	gren.set("_focus_limit", 1.0)
+	_check("enemy loses interest after watching the player a while", await _wait_for(func() -> bool: return gren.is_bored(), 2.5))
+	var thrown: int = _count_scene(arena, "res://enemies/raiders/grenade.tscn")
+	await _wait(1.0)
+	_check("...and stops attacking meanwhile", _count_scene(arena, "res://enemies/raiders/grenade.tscn") <= thrown)
+	var swing: Node = player.get_node("MeleePivot/MeleeHitbox")
+	swing.damage = 1
+	gren.call("_on_hit", swing)
+	_check("a hit brings its attention back", not gren.is_bored())
 
 
 func _level_05() -> void:
