@@ -1,6 +1,6 @@
-[gd_resource type="SpriteFrames" load_steps=11 format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://d10au7pj0by5h"]
 
-[ext_resource type="Texture2D" path="res://art/effects/swing.png" id="sheet"]
+[ext_resource type="Texture2D" uid="uid://bpv33ri4s6c" path="res://art/effects/swing.png" id="sheet"]
 
 [sub_resource type="AtlasTexture" id="swing_1_0"]
 atlas = ExtResource("sheet")
@@ -50,7 +50,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("swing_1_2")
 }],
-"loop": false,
+"loop": 0,
 "name": &"swing_1",
 "speed": 30.0
 }, {
@@ -64,7 +64,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("swing_2_2")
 }],
-"loop": false,
+"loop": 0,
 "name": &"swing_2",
 "speed": 30.0
 }, {
@@ -78,7 +78,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("swing_3_2")
 }],
-"loop": false,
+"loop": 0,
 "name": &"swing_3",
 "speed": 30.0
 }]

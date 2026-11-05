@@ -1,0 +1,98 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://l3ne2y6oe8f0"]
+
+[ext_resource type="Texture2D" uid="uid://c84hdyetdnqjf" path="res://art/characters/spitter.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="die_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 56, 28, 28)
+
+[sub_resource type="AtlasTexture" id="die_1"]
+atlas = ExtResource("sheet")
+region = Rect2(28, 56, 28, 28)
+
+[sub_resource type="AtlasTexture" id="die_2"]
+atlas = ExtResource("sheet")
+region = Rect2(56, 56, 28, 28)
+
+[sub_resource type="AtlasTexture" id="die_3"]
+atlas = ExtResource("sheet")
+region = Rect2(84, 56, 28, 28)
+
+[sub_resource type="AtlasTexture" id="spit_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 28, 28, 28)
+
+[sub_resource type="AtlasTexture" id="spit_1"]
+atlas = ExtResource("sheet")
+region = Rect2(28, 28, 28, 28)
+
+[sub_resource type="AtlasTexture" id="spit_2"]
+atlas = ExtResource("sheet")
+region = Rect2(56, 28, 28, 28)
+
+[sub_resource type="AtlasTexture" id="walk_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="walk_1"]
+atlas = ExtResource("sheet")
+region = Rect2(28, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="walk_2"]
+atlas = ExtResource("sheet")
+region = Rect2(56, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="walk_3"]
+atlas = ExtResource("sheet")
+region = Rect2(84, 0, 28, 28)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("die_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_3")
+}],
+"loop": 0,
+"name": &"die",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("spit_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("spit_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("spit_2")
+}],
+"loop": 0,
+"name": &"spit",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("walk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("walk_3")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]

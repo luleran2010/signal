@@ -171,9 +171,9 @@ func _shoot() -> void:
 	var horizontal: bool = Input.get_axis("move_left", "move_right") != 0.0
 	if Input.is_action_pressed("aim_up"):
 		aim = Vector2(facing, -1.0).normalized() if horizontal else Vector2.UP
-	elif Input.is_action_pressed("aim_down") and not is_on_floor():
-		aim = Vector2.DOWN
-	weapons.shoot(aim, get_parent(), global_position + Vector2(0.0, -16.0))
+	elif Input.is_action_pressed("aim_down"):
+		aim = Vector2(facing, 1.0).normalized() if horizontal else Vector2.DOWN
+	weapons.shoot(aim, get_parent())
 
 
 # --- Called by level objects -------------------------------------------

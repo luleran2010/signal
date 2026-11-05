@@ -34,6 +34,10 @@ var _shoot_cd: float = 0.0
 @onready var melee_shape: CollisionShape2D = $"../MeleePivot/MeleeHitbox/CollisionShape2D"
 @onready var swing: AnimatedSprite2D = $"../MeleePivot/Swing"
 @onready var muzzle: Marker2D = $"../MeleePivot/Muzzle"
+@onready var muzzle_run_shoot_down: Marker2D = $"../MeleePivot/MuzzleRunShootDown"
+@onready var muzzle_run_shoot_up: Marker2D = $"../MeleePivot/MuzzleRunShootUp"
+@onready var muzzle_shoot_down: Marker2D = $"../MeleePivot/MuzzleShootDown"
+@onready var muzzle_shoot_up: Marker2D = $"../MeleePivot/MuzzleShootUp"
 
 
 func _ready() -> void:
@@ -70,13 +74,25 @@ func melee() -> void:
 	meleed.emit()
 
 
-## Fires one bullet in `aim` direction. `body_center` is used when shooting straight up or down.
-func shoot(aim: Vector2, spawn_parent: Node, body_center: Vector2) -> void:
+## Fires one bullet in `aim` direction from the muzzle marker that matches the gun in that pose
+## (forward, diagonal up/down, straight up/down; markers set up by Leran in player.tscn).
+func shoot(aim: Vector2, spawn_parent: Node) -> void:
 	if _shoot_cd > 0.0 or ammo <= 0:
 		return
 	var bullet: Node2D = BULLET_SCENE.instantiate()
 	bullet.set("direction", aim)
-	bullet.position = muzzle.global_position if aim.x != 0.0 else body_center
+	if aim.x != 0.0:
+		if aim.y < 0.0:
+			bullet.position = muzzle_run_shoot_up.global_position
+		elif aim.y > 0.0:
+			bullet.position = muzzle_run_shoot_down.global_position
+		else:
+			bullet.position = muzzle.global_position
+	else:
+		if aim.y < 0.0:
+			bullet.position = muzzle_shoot_up.global_position
+		else:
+			bullet.position = muzzle_shoot_down.global_position
 	spawn_parent.add_child(bullet)
 	ammo -= 1
 	_shoot_cd = shoot_cooldown

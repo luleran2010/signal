@@ -13,6 +13,8 @@ from pathlib import Path
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import draw_act1_enemies  # noqa: E402
+import draw_brood_mother  # noqa: E402
 import draw_enemies  # noqa: E402
 import draw_player  # noqa: E402
 import draw_residents  # noqa: E402
@@ -25,16 +27,33 @@ def characters() -> dict:
     p = draw_player.build()
     e = draw_enemies.build()
     r = draw_residents.build()
+    a = draw_act1_enemies.build()
+    b = draw_brood_mother.build()
+    hound = {"run": 10, "glow": 6, "charge": 12, "pant": 4, "die": 8}
+    spit = {"walk": 5, "spit": 8, "die": 8}
+    crawl = {"hang": 3, "drop": 1, "walk": 10, "die": 8}
+    boss = {"idle": 3, "walk": 6, "screech": 6, "dig": 10, "charge": 10, "stun": 4, "die": 6}
+    once = {"die", "spit", "drop"}
     player_fps = {"idle": (4, True), "run": (12, True), "jump": (1, False), "fall": (6, True),
                   "melee": (20, False), "shoot": (1, False), "shoot_up": (1, False),
                   "run_shoot": (12, True), "run_shoot_up": (12, True), "air_shoot": (1, False),
-                  "air_shoot_down": (1, False), "hurt": (1, False), "roll": (14, True),
+                  "air_shoot_down": (1, False),
+                  "shoot_down": (1, False), "shoot_ddiag": (1, False), "run_shoot_down": (12, True),
+                  "air_shoot_ddiag": (1, False), "hurt": (1, False), "roll": (14, True),
                   "dead": (1, False)}
     return {
         "player": ((draw_player.W, draw_player.H),
                    {k: (p[k], fps, loop) for k, (fps, loop) in player_fps.items()}),
         "ash_rat": ((draw_enemies.RAT_W, draw_enemies.RAT_H), {"run": (e["rat_run"], 10, True), "die": (e["rat_die"], 10, False)}),
         "husk": ((draw_enemies.HUSK_W, draw_enemies.HUSK_H), {"walk": (e["husk_walk"], 6, True), "die": (e["husk_die"], 10, False)}),
+        "glow_hound": ((draw_act1_enemies.HOUND_W, draw_act1_enemies.HOUND_H),
+                       {k: (a["glow_hound"][k], fps, k not in once) for k, fps in hound.items()}),
+        "spitter": ((draw_act1_enemies.SPIT_W, draw_act1_enemies.SPIT_H),
+                    {k: (a["spitter"][k], fps, k not in once) for k, fps in spit.items()}),
+        "crawler": ((draw_act1_enemies.CRAWL_W, draw_act1_enemies.CRAWL_H),
+                    {k: (a["crawler"][k], fps, k not in once) for k, fps in crawl.items()}),
+        "brood_mother": ((draw_brood_mother.W, draw_brood_mother.H),
+                         {k: (b[k], fps, k not in once) for k, fps in boss.items()}),
         "guard": ((draw_residents.W, draw_residents.H), {"idle": (r["guard_idle"], 2, True)}),
         "medic": ((draw_residents.W, draw_residents.H), {"idle": (r["medic_idle"], 2, True)}),
         "mechanic": ((draw_residents.W, draw_residents.H), {"idle": (r["mechanic_idle"], 2, True)}),

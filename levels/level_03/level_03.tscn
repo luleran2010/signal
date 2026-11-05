@@ -1,0 +1,461 @@
+[gd_scene format=3 uid="uid://dt2n5nktqtjvv"]
+
+[ext_resource type="PackedScene" path="res://levels/objects/parallax_backdrop.tscn" id="backdrop"]
+[ext_resource type="PackedScene" path="res://levels/objects/block.tscn" id="block"]
+[ext_resource type="PackedScene" path="res://levels/objects/checkpoint.tscn" id="cp"]
+[ext_resource type="PackedScene" path="res://levels/objects/crumble_platform.tscn" id="crumble"]
+[ext_resource type="PackedScene" path="res://levels/objects/falling_debris.tscn" id="debris"]
+[ext_resource type="PackedScene" path="res://levels/objects/level_exit.tscn" id="exit"]
+[ext_resource type="PackedScene" path="res://enemies/glow_hound/glow_hound.tscn" id="hound"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://enemies/husk/husk.tscn" id="husk"]
+[ext_resource type="PackedScene" path="res://levels/objects/intel_pickup.tscn" id="intel"]
+[ext_resource type="PackedScene" path="res://levels/objects/kill_zone.tscn" id="kill"]
+[ext_resource type="Script" uid="uid://c050wwm5jkd2d" path="res://levels/level.gd" id="level"]
+[ext_resource type="PackedScene" path="res://levels/objects/pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" uid="uid://bogp742ymkt5q" path="res://player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://levels/objects/radiation_zone.tscn" id="rad"]
+[ext_resource type="PackedScene" path="res://enemies/ash_rat/ash_rat.tscn" id="rat"]
+[ext_resource type="PackedScene" path="res://levels/objects/sign.tscn" id="sign"]
+[ext_resource type="PackedScene" path="res://enemies/spitter/spitter.tscn" id="spitter"]
+[ext_resource type="Resource" path="res://data/terrain/level03.tres" id="terrain"]
+[ext_resource type="Texture2D" uid="uid://13vad5ob62jx" path="res://art/backgrounds/bg_level01_sky.png" id="tex_bg_level01_sky"]
+[ext_resource type="Texture2D" uid="uid://bt4ybw5qdmw3s" path="res://art/backgrounds/bg_level03_far.png" id="tex_bg_level03_far"]
+[ext_resource type="Texture2D" uid="uid://ckuwa5f24gaem" path="res://art/backgrounds/bg_level03_near.png" id="tex_bg_level03_near"]
+
+[node name="Level03" type="Node2D" unique_id=1423349709]
+script = ExtResource("level")
+level_id = &"level_03"
+next_level = &"level_04"
+camera_limits = Rect2i(0, -352, 2240, 416)
+
+[node name="ParallaxBackdrop" parent="." unique_id=212219452 instance=ExtResource("backdrop")]
+layers = Array[Texture2D]([ExtResource("tex_bg_level01_sky"), ExtResource("tex_bg_level03_far"), ExtResource("tex_bg_level03_near")])
+
+[node name="Terrain" type="Node2D" parent="." unique_id=1553968009]
+
+[node name="WallLeft" parent="Terrain" unique_id=1562003133 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(-32, -480)
+collision_mask = 0
+size_tiles = Vector2i(2, 34)
+style = ExtResource("terrain")
+
+[node name="GroundStart" parent="Terrain" unique_id=1766388713 instance=ExtResource("block")]
+texture_repeat = 2
+collision_mask = 0
+size_tiles = Vector2i(34, 4)
+style = ExtResource("terrain")
+
+[node name="Pillar" parent="Terrain" unique_id=245617756 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(544, -160)
+collision_mask = 0
+size_tiles = Vector2i(3, 14)
+style = ExtResource("terrain")
+
+[node name="Girder1" parent="Terrain" unique_id=979036220 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(288, -32)
+collision_layer = 128
+collision_mask = 0
+size_tiles = Vector2i(3, 1)
+one_way = true
+style = ExtResource("terrain")
+
+[node name="Girder2" parent="Terrain" unique_id=1231390843 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(352, -64)
+collision_layer = 128
+collision_mask = 0
+size_tiles = Vector2i(3, 1)
+one_way = true
+style = ExtResource("terrain")
+
+[node name="Girder3" parent="Terrain" unique_id=1029554086 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(288, -96)
+collision_layer = 128
+collision_mask = 0
+size_tiles = Vector2i(3, 1)
+one_way = true
+style = ExtResource("terrain")
+
+[node name="Girder4" parent="Terrain" unique_id=308466279 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(352, -128)
+collision_layer = 128
+collision_mask = 0
+size_tiles = Vector2i(3, 1)
+one_way = true
+style = ExtResource("terrain")
+
+[node name="Girder5" parent="Terrain" unique_id=324219540 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(416, -160)
+collision_layer = 128
+collision_mask = 0
+size_tiles = Vector2i(3, 1)
+one_way = true
+style = ExtResource("terrain")
+
+[node name="Girder6" parent="Terrain" unique_id=122525467 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(480, -176)
+collision_layer = 128
+collision_mask = 0
+size_tiles = Vector2i(3, 1)
+one_way = true
+style = ExtResource("terrain")
+
+[node name="Deck1" parent="Terrain" unique_id=818096121 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(544, -192)
+collision_mask = 0
+size_tiles = Vector2i(26, 2)
+style = ExtResource("terrain")
+
+[node name="CarWreck" parent="Terrain" unique_id=672020445 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(864, -224)
+collision_mask = 0
+size_tiles = Vector2i(3, 2)
+style = ExtResource("terrain")
+
+[node name="SignGantry1" parent="Terrain" unique_id=965573433 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(784, -224)
+collision_layer = 128
+collision_mask = 0
+size_tiles = Vector2i(2, 1)
+one_way = true
+style = ExtResource("terrain")
+
+[node name="SignGantry2" parent="Terrain" unique_id=1450774134 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(816, -256)
+collision_layer = 128
+collision_mask = 0
+size_tiles = Vector2i(3, 1)
+one_way = true
+style = ExtResource("terrain")
+
+[node name="Deck2a" parent="Terrain" unique_id=689707017 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(1008, -192)
+collision_mask = 0
+size_tiles = Vector2i(5, 2)
+style = ExtResource("terrain")
+
+[node name="Spill" parent="Terrain" unique_id=1300252241 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(1088, -176)
+collision_mask = 0
+style = ExtResource("terrain")
+
+[node name="Deck2b" parent="Terrain" unique_id=842895901 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(1152, -192)
+collision_mask = 0
+size_tiles = Vector2i(8, 2)
+style = ExtResource("terrain")
+
+[node name="Truck" parent="Terrain" unique_id=1007840625 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(1184, -224)
+collision_mask = 0
+size_tiles = Vector2i(3, 2)
+style = ExtResource("terrain")
+
+[node name="Span1" parent="Terrain" unique_id=1480501116 instance=ExtResource("crumble")]
+texture_repeat = 2
+position = Vector2(1296, -192)
+collision_mask = 0
+size_tiles = Vector2i(2, 2)
+style = ExtResource("terrain")
+
+[node name="Span2" parent="Terrain" unique_id=1424311875 instance=ExtResource("crumble")]
+texture_repeat = 2
+position = Vector2(1344, -192)
+collision_mask = 0
+size_tiles = Vector2i(2, 2)
+style = ExtResource("terrain")
+
+[node name="Span3" parent="Terrain" unique_id=1838478956 instance=ExtResource("crumble")]
+texture_repeat = 2
+position = Vector2(1392, -192)
+collision_mask = 0
+size_tiles = Vector2i(2, 2)
+style = ExtResource("terrain")
+
+[node name="Span4" parent="Terrain" unique_id=987748650 instance=ExtResource("crumble")]
+texture_repeat = 2
+position = Vector2(1440, -192)
+collision_mask = 0
+size_tiles = Vector2i(2, 2)
+style = ExtResource("terrain")
+
+[node name="Span5" parent="Terrain" unique_id=1600809707 instance=ExtResource("crumble")]
+texture_repeat = 2
+position = Vector2(1488, -192)
+collision_mask = 0
+size_tiles = Vector2i(2, 2)
+style = ExtResource("terrain")
+
+[node name="Span6" parent="Terrain" unique_id=585337978 instance=ExtResource("crumble")]
+texture_repeat = 2
+position = Vector2(1536, -192)
+collision_mask = 0
+size_tiles = Vector2i(2, 2)
+style = ExtResource("terrain")
+
+[node name="PillarTop" parent="Terrain" unique_id=986845584 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(1408, -272)
+collision_mask = 0
+size_tiles = Vector2i(2, 1)
+style = ExtResource("terrain")
+
+[node name="Deck3" parent="Terrain" unique_id=382219148 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(1584, -192)
+collision_mask = 0
+size_tiles = Vector2i(13, 2)
+style = ExtResource("terrain")
+
+[node name="Down1" parent="Terrain" unique_id=947607209 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(1792, -144)
+collision_layer = 128
+collision_mask = 0
+size_tiles = Vector2i(3, 1)
+one_way = true
+style = ExtResource("terrain")
+
+[node name="Down2" parent="Terrain" unique_id=929085436 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(1856, -96)
+collision_layer = 128
+collision_mask = 0
+size_tiles = Vector2i(3, 1)
+one_way = true
+style = ExtResource("terrain")
+
+[node name="Down3" parent="Terrain" unique_id=1050518439 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(1792, -48)
+collision_layer = 128
+collision_mask = 0
+size_tiles = Vector2i(3, 1)
+one_way = true
+style = ExtResource("terrain")
+
+[node name="GroundEnd" parent="Terrain" unique_id=1887741716 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(1760, 0)
+collision_mask = 0
+size_tiles = Vector2i(30, 4)
+style = ExtResource("terrain")
+
+[node name="Barricade" parent="Terrain" unique_id=1022151674 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(2048, -32)
+collision_mask = 0
+size_tiles = Vector2i(3, 2)
+style = ExtResource("terrain")
+
+[node name="WallRight" parent="Terrain" unique_id=1153464254 instance=ExtResource("block")]
+texture_repeat = 2
+position = Vector2(2240, -480)
+collision_mask = 0
+size_tiles = Vector2i(2, 34)
+style = ExtResource("terrain")
+
+[node name="Hazards" type="Node2D" parent="." unique_id=1330078416]
+
+[node name="FuelSpill" parent="Hazards" unique_id=653037154 instance=ExtResource("rad")]
+texture_repeat = 2
+position = Vector2(1088, -192)
+collision_layer = 64
+collision_mask = 2
+size = Vector2(64, 16)
+
+[node name="KillZone" parent="Hazards" unique_id=233541648 instance=ExtResource("kill")]
+position = Vector2(-32, 96)
+collision_layer = 0
+collision_mask = 2
+size = Vector2(2304, 32)
+
+[node name="DebrisClimb" parent="Hazards" unique_id=733433579 instance=ExtResource("debris")]
+position = Vector2(336, -240)
+
+[node name="DebrisSpan1" parent="Hazards" unique_id=1140743988 instance=ExtResource("debris")]
+position = Vector2(1360, -304)
+interval = Vector2(1.2, 2)
+
+[node name="DebrisSpan2" parent="Hazards" unique_id=320659533 instance=ExtResource("debris")]
+position = Vector2(1488, -304)
+interval = Vector2(1.2, 2)
+
+[node name="Lights" type="Node2D" parent="." unique_id=441086855]
+
+[node name="Signs" type="Node2D" parent="." unique_id=699737948]
+
+[node name="SignSpitter" parent="Signs" unique_id=1367360166 instance=ExtResource("sign")]
+position = Vector2(145, 0)
+collision_layer = 0
+collision_mask = 2
+text_key = "SIGN_SPITTER"
+
+[node name="SignClimb" parent="Signs" unique_id=379159912 instance=ExtResource("sign")]
+position = Vector2(256, 0)
+collision_layer = 0
+collision_mask = 2
+text_key = "SIGN_CLIMB"
+
+[node name="SignSpan" parent="Signs" unique_id=283230285 instance=ExtResource("sign")]
+position = Vector2(1272, -192)
+collision_layer = 0
+collision_mask = 2
+text_key = "SIGN_SPAN"
+
+[node name="Pickups" type="Node2D" parent="." unique_id=678990349]
+
+[node name="Ammo1" parent="Pickups" unique_id=1335705608 instance=ExtResource("pickup")]
+position = Vector2(160, -8)
+collision_layer = 32
+collision_mask = 2
+kind = "ammo"
+
+[node name="Cure1" parent="Pickups" unique_id=1543985391 instance=ExtResource("pickup")]
+position = Vector2(480, -8)
+collision_layer = 32
+collision_mask = 2
+kind = "cure"
+
+[node name="FoodGirder" parent="Pickups" unique_id=2141856828 instance=ExtResource("pickup")]
+position = Vector2(368, -136)
+collision_layer = 32
+collision_mask = 2
+
+[node name="Ammo2" parent="Pickups" unique_id=131794236 instance=ExtResource("pickup")]
+position = Vector2(672, -200)
+collision_layer = 32
+collision_mask = 2
+kind = "ammo"
+
+[node name="FoodDeck" parent="Pickups" unique_id=1630716970 instance=ExtResource("pickup")]
+position = Vector2(928, -200)
+collision_layer = 32
+collision_mask = 2
+
+[node name="DevicesGantry" parent="Pickups" unique_id=515806449 instance=ExtResource("pickup")]
+position = Vector2(848, -264)
+collision_layer = 32
+collision_mask = 2
+kind = "devices"
+
+[node name="CureSpill" parent="Pickups" unique_id=1736625207 instance=ExtResource("pickup")]
+position = Vector2(1120, -184)
+collision_layer = 32
+collision_mask = 2
+kind = "cure"
+
+[node name="Ammo3" parent="Pickups" unique_id=1954546018 instance=ExtResource("pickup")]
+position = Vector2(1664, -200)
+collision_layer = 32
+collision_mask = 2
+kind = "ammo"
+
+[node name="FoodEnd" parent="Pickups" unique_id=1574415 instance=ExtResource("pickup")]
+position = Vector2(1984, -8)
+collision_layer = 32
+collision_mask = 2
+
+[node name="DevicesEnd" parent="Pickups" unique_id=860220229 instance=ExtResource("pickup")]
+position = Vector2(2144, -8)
+collision_layer = 32
+collision_mask = 2
+kind = "devices"
+
+[node name="Intel" type="Node2D" parent="." unique_id=903493571]
+
+[node name="StoryManifest" parent="Intel" unique_id=186791074 instance=ExtResource("intel")]
+position = Vector2(1208, -236)
+collision_layer = 32
+collision_mask = 2
+document_id = &"doc_l03_manifest"
+
+[node name="HiddenNote" parent="Intel" unique_id=1065856466 instance=ExtResource("intel")]
+position = Vector2(840, -268)
+collision_layer = 32
+collision_mask = 2
+document_id = &"doc_l03_note"
+
+[node name="Checkpoints" type="Node2D" parent="." unique_id=1646185158]
+
+[node name="CheckpointDeck" parent="Checkpoints" unique_id=404355012 instance=ExtResource("cp")]
+position = Vector2(608, -192)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CheckpointSpan" parent="Checkpoints" unique_id=2121056013 instance=ExtResource("cp")]
+position = Vector2(1264, -192)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CheckpointEnd" parent="Checkpoints" unique_id=1052529753 instance=ExtResource("cp")]
+position = Vector2(1632, -192)
+collision_layer = 0
+collision_mask = 2
+
+[node name="Gates" type="Node2D" parent="." unique_id=294690202]
+
+[node name="Enemies" type="Node2D" parent="." unique_id=353876623]
+
+[node name="Spitter0" parent="Enemies" unique_id=492835243 instance=ExtResource("spitter")]
+position = Vector2(448, 0)
+
+[node name="Rat1" parent="Enemies" unique_id=1503572099 instance=ExtResource("rat")]
+position = Vector2(736, -192)
+
+[node name="Rat2" parent="Enemies" unique_id=952383865 instance=ExtResource("rat")]
+position = Vector2(768, -192)
+
+[node name="Rat3" parent="Enemies" unique_id=1519220965 instance=ExtResource("rat")]
+position = Vector2(800, -192)
+
+[node name="Spitter1" parent="Enemies" unique_id=1026632401 instance=ExtResource("spitter")]
+position = Vector2(888, -224)
+
+[node name="Husk1" parent="Enemies" unique_id=1219410752 instance=ExtResource("husk")]
+position = Vector2(1056, -192)
+
+[node name="Spitter2" parent="Enemies" unique_id=95243544 instance=ExtResource("spitter")]
+position = Vector2(1424, -272)
+
+[node name="Hound1" parent="Enemies" unique_id=694483599 instance=ExtResource("hound")]
+position = Vector2(1696, -192)
+
+[node name="Rat4" parent="Enemies" unique_id=1824440308 instance=ExtResource("rat")]
+position = Vector2(1888, 0)
+
+[node name="Rat5" parent="Enemies" unique_id=1482846545 instance=ExtResource("rat")]
+position = Vector2(1920, 0)
+
+[node name="Hound2" parent="Enemies" unique_id=1512788042 instance=ExtResource("hound")]
+position = Vector2(1984, 0)
+
+[node name="Spitter3" parent="Enemies" unique_id=623237729 instance=ExtResource("spitter")]
+position = Vector2(2072, -32)
+
+[node name="LevelExit" parent="." unique_id=2008097272 instance=ExtResource("exit")]
+position = Vector2(2192, -48)
+collision_layer = 0
+collision_mask = 2
+size = Vector2(48, 48)
+
+[node name="Player" parent="." unique_id=1873204696 instance=ExtResource("player")]
+position = Vector2(40, 0)
+
+[node name="HUD" parent="." unique_id=479262576 instance=ExtResource("hud")]

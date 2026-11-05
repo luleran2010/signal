@@ -10,3 +10,6 @@
 tools/art_tests/raw/
 *.tmp
 tools/tests/shots/
+
+# Python bytecode
+__pycache__/

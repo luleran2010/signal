@@ -37,6 +37,11 @@ Source of truth: the "Signal — Game Design & Production Plan" doc (Development
 - File names: `type_name_variant.png`, e.g. `enemy_ash_rat_run.png`, `bg_level01_far.png`.
 - No text baked into images.
 
+## Levels
+- Levels 2 to 4 were first laid out by `tools/levels/build_act1_levels.py` (compact layout, see `level_writer.py`).
+  Once a level is tuned in the Godot editor, edit the scene there; re-running the builder overwrites it.
+- Dark levels set `dark` on the level root: a CanvasModulate plus a lantern on the player; lamps (`lamp.tscn`) light areas.
+
 ## Text and localization
 - All player-facing text uses translation keys (`tr("HUD_LEVEL_CLEAR")`) defined in `localization/strings.json`, English first.
 - Intel documents store text by key, not inline in the scene.

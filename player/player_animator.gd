@@ -47,8 +47,12 @@ func _pick() -> StringName:
 	if _shoot_timer > 0.0:
 		if _aim.x == 0.0:
 			if _aim.y > 0.0:
-				return &"air_shoot_down"
+				return &"shoot_down" if on_floor else &"air_shoot_down"
 			return &"shoot_up"
+		if _aim.y > 0.0:  # diagonally down
+			if not on_floor:
+				return &"air_shoot_ddiag"
+			return &"run_shoot_down" if moving else &"shoot_ddiag"
 		if not on_floor:
 			return &"air_shoot"
 		if moving:

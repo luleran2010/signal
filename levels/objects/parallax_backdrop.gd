@@ -12,6 +12,8 @@ extends CanvasLayer
 ## Per layer: how far above the screen bottom it ends, so skylines meet the ground line
 ## instead of hiding behind it. The sky stays full-screen.
 @export var bottom_offset: Array[float] = [0.0, 56.0, 56.0]
+## Multiplies every layer (dark levels darken their backdrop, which CanvasModulate can't reach).
+@export var tint: Color = Color.WHITE
 
 var _sprites: Array[Sprite2D] = []
 ## Solid fill under each lifted layer, so nothing behind it shows when the camera rises.
@@ -29,6 +31,8 @@ func _ready() -> void:
 		var fill := ColorRect.new()
 		fill.color = _base_color(layers[i])
 		fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		fill.modulate = tint
+		s.modulate = tint
 		add_child(fill)
 		add_child(s)
 		_sprites.append(s)

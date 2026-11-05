@@ -1,0 +1,129 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c0nhymxpqdel5"]
+
+[ext_resource type="Texture2D" uid="uid://cgld7ar356tqa" path="res://art/characters/glow_hound.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="charge_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 40, 34, 20)
+
+[sub_resource type="AtlasTexture" id="charge_1"]
+atlas = ExtResource("sheet")
+region = Rect2(34, 40, 34, 20)
+
+[sub_resource type="AtlasTexture" id="die_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 80, 34, 20)
+
+[sub_resource type="AtlasTexture" id="die_1"]
+atlas = ExtResource("sheet")
+region = Rect2(34, 80, 34, 20)
+
+[sub_resource type="AtlasTexture" id="die_2"]
+atlas = ExtResource("sheet")
+region = Rect2(68, 80, 34, 20)
+
+[sub_resource type="AtlasTexture" id="die_3"]
+atlas = ExtResource("sheet")
+region = Rect2(102, 80, 34, 20)
+
+[sub_resource type="AtlasTexture" id="glow_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 20, 34, 20)
+
+[sub_resource type="AtlasTexture" id="glow_1"]
+atlas = ExtResource("sheet")
+region = Rect2(34, 20, 34, 20)
+
+[sub_resource type="AtlasTexture" id="pant_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 60, 34, 20)
+
+[sub_resource type="AtlasTexture" id="pant_1"]
+atlas = ExtResource("sheet")
+region = Rect2(34, 60, 34, 20)
+
+[sub_resource type="AtlasTexture" id="run_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 34, 20)
+
+[sub_resource type="AtlasTexture" id="run_1"]
+atlas = ExtResource("sheet")
+region = Rect2(34, 0, 34, 20)
+
+[sub_resource type="AtlasTexture" id="run_2"]
+atlas = ExtResource("sheet")
+region = Rect2(68, 0, 34, 20)
+
+[sub_resource type="AtlasTexture" id="run_3"]
+atlas = ExtResource("sheet")
+region = Rect2(102, 0, 34, 20)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("charge_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("charge_1")
+}],
+"loop": 1,
+"name": &"charge",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("die_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("die_3")
+}],
+"loop": 0,
+"name": &"die",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("glow_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("glow_1")
+}],
+"loop": 1,
+"name": &"glow",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("pant_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("pant_1")
+}],
+"loop": 1,
+"name": &"pant",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("run_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("run_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("run_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("run_3")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 10.0
+}]

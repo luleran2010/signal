@@ -30,7 +30,7 @@
 		"en": "Green = radiation. Q: cure (heals too if radiation is under half)"
 	},
 	"SIGN_SHOOT": {
-		"en": "K shoot   hold W to aim up"
+		"en": "K shoot   hold W or S to aim up or down"
 	},
 	"SIGN_HUSK": {
 		"en": "Husks burst when they die. Step back"
@@ -307,5 +307,119 @@
 	},
 	"EXIT_PROMPT": {
 		"en": "Head back to Haven"
+	},
+	"SIGN_HOUND": {
+		"en": "Hounds glow, then charge. Dodge through, hit them while they pant"
+	},
+	"SIGN_CURE_FIELD": {
+		"en": "Q uses a cure dose. Under half a bar it heals 1 too"
+	},
+	"SIGN_SPITTER": {
+		"en": "Spitters lob acid from range. Close in and strike"
+	},
+	"SIGN_CLIMB": {
+		"en": "Climb the girders. Watch for falling concrete"
+	},
+	"SIGN_SPAN": {
+		"en": "The span is breaking up. Keep moving"
+	},
+	"SIGN_DARK": {
+		"en": "Dark ahead. E switches on work lamps"
+	},
+	"SIGN_CRAWLER": {
+		"en": "Falling dust means a crawler above. W + K shoots up"
+	},
+	"SIGN_WATER": {
+		"en": "The water glows. Stay on the floats"
+	},
+	"LAMP_SWITCH": {
+		"en": "Switch on"
+	},
+	"BOSS_BROOD_MOTHER": {
+		"en": "Brood Mother"
+	},
+	"HUD_BOSS_DOWN": {
+		"en": "THE BROOD IS BROKEN"
+	},
+	"DOC_L02_LETTERS_TITLE": {
+		"en": "Letters to Mira"
+	},
+	"DOC_L02_LETTERS_BODY": {
+		"en": "Mira,\n\nThe shelter flooded on the fourth night, so the soldiers moved us to the metro. Linden Street station. It is warm down here and there is a water tank.\n\nThey say the trains will run again when the power comes back. Your father laughs at that, but he helps them anyway.\n\nIf you come looking, follow the line east from the old ring road. Ask for the Linden families. I'll leave word.\n\n- Mum\n\n(A second sheet, in another hand:)\nSoldiers loading crates onto trucks at the highway. They won't say where to. One crate had a lightning bolt painted on it."
+	},
+	"DOC_L02_DIARY_TITLE": {
+		"en": "Garden diary"
+	},
+	"DOC_L02_DIARY_BODY": {
+		"en": "Day 31. Beans came up grey. Ate them anyway.\nDay 36. The dog next door glows at night now. It doesn't bark any more. It just watches.\nDay 40. Rain like ink. Covered the beds with the car tarp.\nDay 44. The dog took the Hallorans' hens. Moving the seedlings into the cellar.\nDay 51. Last entry, I think. The pack is under the window."
+	},
+	"DOC_L03_MANIFEST_TITLE": {
+		"en": "Convoy manifest"
+	},
+	"DOC_L03_MANIFEST_BODY": {
+		"en": "3RD SIGNAL BATTALION - ROAD CONVOY C-14\nPRIORITY: URGENT\n\nVEHICLE 2: relay valves (spare), 40 crates\nVEHICLE 3: field transmitter kits, 6\nVEHICLE 4: cipher cards, sealed\nVEHICLE 5: rations, water, medical\n\nROUTE: ring road - Linden Street metro depot (store) - RELAY 7 (maintenance crew)\n\nNOTE: Relays 5 and 6 report no power. Relay 7 on reserve batteries. Network must not fall below three towers.\n\n(Handwritten:) Bridge out at junction 9. Unloading at the depot. God help us."
+	},
+	"DOC_L03_NOTE_TITLE": {
+		"en": "Note on a dashboard"
+	},
+	"DOC_L03_NOTE_BODY": {
+		"en": "Nine hours in this jam. Nobody moves. The radio keeps playing the same tone.\n\nThe flash was behind us, to the west. The kids are asleep in the back. I told them it was lightning.\n\nIf the road opens I'm taking the coast route north. Someone at the depot said there are lights up north. A city with power.\n\nThat can't be true. But I'd like it to be."
+	},
+	"DOC_L04_MAP_TITLE": {
+		"en": "Map fragment: the relay line"
+	},
+	"DOC_L04_MAP_BODY": {
+		"en": "A torn sheet from a signals map, pinned up in the depot office above the nest.\n\nThree towers are circled in red and joined by a dotted line: RELAY 5, RELAY 6, RELAY 7. Roads and rivers run off the torn edge toward the north and east.\n\nBeside the last circle, in pencil: 'still standing?'\n\nThe rest of the map is missing. If the towers were linked, maybe they still can be."
+	},
+	"DOC_L04_LOG_TITLE": {
+		"en": "Station master's log"
+	},
+	"DOC_L04_LOG_BODY": {
+		"en": "Day 9. The soldiers took the transmitter kits and left north with the Linden families. We stay with the depot stores.\nDay 30. Rats in the lower tunnel. Big ones. Sealed the east door.\nDay 52. Something under the platform. The walls shake at night.\nDay 60. The east door is open. It was opened from the other side.\nDay 61. Going up the shaft to the office. Leaving the map where someone will find it."
+	},
+	"NPC_GUARD_2": {
+		"en": "Suburbs clear? Then the highway. Watch the sky up there: things fall."
+	},
+	"NPC_GUARD_3": {
+		"en": "Metro's past the highway. Nobody's gone down there in years."
+	},
+	"NPC_GUARD_4": {
+		"en": "You killed the queen? The rats will scatter for a season. Good work."
+	},
+	"NPC_MEDIC_2": {
+		"en": "Those hounds bite deep. Dose early: under half a bar the cure heals you too."
+	},
+	"NPC_MEDIC_3": {
+		"en": "The tunnels flood, and the water down there glows. Bring doses."
+	},
+	"NPC_MEDIC_4": {
+		"en": "Sit. Whatever you found down there can wait a night."
+	},
+	"NPC_MECHANIC_2": {
+		"en": "Hound teeth won't buy you much. Bring me boards and chips."
+	},
+	"NPC_MECHANIC_3": {
+		"en": "A relay valve? From a military convoy? Keep it. Keep all of it."
+	},
+	"NPC_MECHANIC_4": {
+		"en": "Three towers on one line. If one still stands, I could build a radio to reach it."
+	},
+	"WORKSHOP_AMMO": {
+		"en": "Make ammo  (%d dev)"
+	},
+	"WORKSHOP_AMMO_NAME": {
+		"en": "Hand-loaded ammo"
+	},
+	"WORKSHOP_AMMO_DESC": {
+		"en": "Strip parts for powder and casings: %d rounds per batch."
+	},
+	"WORKSHOP_AMMO_STOCK": {
+		"en": "Ammo %d/%d"
+	},
+	"WORKSHOP_AMMO_FULL": {
+		"en": "You can't carry more ammo."
+	},
+	"TOAST_AMMO_MADE": {
+		"en": "+%d ammo"
 	}
 }
