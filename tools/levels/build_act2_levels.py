@@ -93,7 +93,7 @@ def level_06() -> None:
     L.block("WallLeft", -2, -16, 2, 20)
     L.block("StartDock", 0, -2, 14, 6)
     L.block("Quay1", 14, 0, 26, 4)
-    L.liquid("TideA", 14 * T, 0, 26 * T, low=4, high=40, per_second=12, period=12.0)
+    L.liquid("TideA", 14 * T, 0, 26 * T, low=0, high=32, per_second=12, period=12.0)
     L.block("Container1", 19, -3, 4, 3)
     L.block("Container2", 27, -3, 3, 3)
     L.block("Container3", 34, -3, 3, 3)
@@ -107,7 +107,7 @@ def level_06() -> None:
     L.block("Bridge", 62, -8, 6, 1, one_way=True)
     L.block("RadioRoom", 66, -10, 4, 1, one_way=True)
     L.block("Quay2", 75, 0, 22, 4)
-    L.liquid("TideB", 75 * T, 0, 22 * T, low=4, high=40, per_second=12, period=12.0, phase=0.5)
+    L.liquid("TideB", 75 * T, 0, 22 * T, low=0, high=32, per_second=12, period=12.0, phase=0.5)
     L.block("Crate1", 79, -3, 3, 3)
     L.block("Crate2", 86, -3, 3, 3)
     L.block("Crate3", 92, -3, 2, 3)
@@ -116,7 +116,7 @@ def level_06() -> None:
     L.block("PreArena", 97, -2, 5, 6)
     # Arena: the tide rises and falls; crates are the dry ground. The crane leans over it all.
     L.block("ArenaFloor", 102, 0, 28, 4)
-    L.liquid("ArenaTide", 102 * T, 0, 28 * T, low=4, high=40, per_second=15, period=14.0, phase=0.2)
+    L.liquid("ArenaTide", 102 * T, 0, 28 * T, low=0, high=32, per_second=15, period=14.0, phase=0.2)
     L.block("ArenaCrate1", 106, -3, 3, 3)
     L.block("ArenaCrate2", 114, -3, 4, 3)
     for i, x in enumerate((105, 113, 122)):

@@ -1,34 +1,6 @@
-[gd_resource type="SpriteFrames" load_steps=12 format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://nliovwlakynv"]
 
-[ext_resource type="Texture2D" path="res://art/characters/leviathan.png" id="sheet"]
-
-[sub_resource type="AtlasTexture" id="idle_0"]
-atlas = ExtResource("sheet")
-region = Rect2(0, 0, 40, 44)
-
-[sub_resource type="AtlasTexture" id="idle_1"]
-atlas = ExtResource("sheet")
-region = Rect2(40, 0, 40, 44)
-
-[sub_resource type="AtlasTexture" id="spit_0"]
-atlas = ExtResource("sheet")
-region = Rect2(0, 44, 40, 44)
-
-[sub_resource type="AtlasTexture" id="spit_1"]
-atlas = ExtResource("sheet")
-region = Rect2(40, 44, 40, 44)
-
-[sub_resource type="AtlasTexture" id="slam_0"]
-atlas = ExtResource("sheet")
-region = Rect2(0, 88, 40, 44)
-
-[sub_resource type="AtlasTexture" id="stun_0"]
-atlas = ExtResource("sheet")
-region = Rect2(0, 132, 40, 44)
-
-[sub_resource type="AtlasTexture" id="stun_1"]
-atlas = ExtResource("sheet")
-region = Rect2(40, 132, 40, 44)
+[ext_resource type="Texture2D" uid="uid://cwq35fqp342ta" path="res://art/characters/leviathan.png" id="sheet"]
 
 [sub_resource type="AtlasTexture" id="die_0"]
 atlas = ExtResource("sheet")
@@ -42,49 +14,36 @@ region = Rect2(40, 176, 40, 44)
 atlas = ExtResource("sheet")
 region = Rect2(80, 176, 40, 44)
 
+[sub_resource type="AtlasTexture" id="idle_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 40, 44)
+
+[sub_resource type="AtlasTexture" id="idle_1"]
+atlas = ExtResource("sheet")
+region = Rect2(40, 0, 40, 44)
+
+[sub_resource type="AtlasTexture" id="slam_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 88, 40, 44)
+
+[sub_resource type="AtlasTexture" id="spit_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 44, 40, 44)
+
+[sub_resource type="AtlasTexture" id="spit_1"]
+atlas = ExtResource("sheet")
+region = Rect2(40, 44, 40, 44)
+
+[sub_resource type="AtlasTexture" id="stun_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 132, 40, 44)
+
+[sub_resource type="AtlasTexture" id="stun_1"]
+atlas = ExtResource("sheet")
+region = Rect2(40, 132, 40, 44)
+
 [resource]
 animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("idle_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("idle_1")
-}],
-"loop": true,
-"name": &"idle",
-"speed": 3.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("spit_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("spit_1")
-}],
-"loop": true,
-"name": &"spit",
-"speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("slam_0")
-}],
-"loop": false,
-"name": &"slam",
-"speed": 1.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("stun_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("stun_1")
-}],
-"loop": true,
-"name": &"stun",
-"speed": 4.0
-}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("die_0")
@@ -95,7 +54,48 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("die_2")
 }],
-"loop": false,
+"loop": 0,
 "name": &"die",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_1")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("slam_0")
+}],
+"loop": 0,
+"name": &"slam",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("spit_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("spit_1")
+}],
+"loop": 1,
+"name": &"spit",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("stun_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("stun_1")
+}],
+"loop": 1,
+"name": &"stun",
+"speed": 4.0
 }]
