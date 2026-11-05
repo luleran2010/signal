@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" path="res://enemies/ash_rat/ash_rat.tscn" id="rat"]
 
 [sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(44, 24)
+size = Vector2(32, 16)
 
 [node name="BroodMother" type="CharacterBody2D"]
 collision_layer = 4
@@ -24,7 +24,7 @@ drop_chance = 0.0
 rat_scene = ExtResource("rat")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -12.0)
+position = Vector2(0, -8.0)
 shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
@@ -33,7 +33,7 @@ shape = SubResource("body")
 sprite_frames = ExtResource("frames")
 animation = &"idle"
 autoplay = "idle"
-offset = Vector2(0, -22)
+offset = Vector2(0, -15)
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("2")
@@ -45,7 +45,7 @@ collision_mask = 8
 script = ExtResource("3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
-position = Vector2(0, -12.0)
+position = Vector2(0, -8.0)
 shape = SubResource("body")
 
 [node name="ContactHitbox" type="Area2D" parent="."]
@@ -56,15 +56,15 @@ damage = 1
 knockback = 140.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox"]
-position = Vector2(0, -12.0)
+position = Vector2(0, -8.0)
 shape = SubResource("body")
 
 [node name="WallRay" type="RayCast2D" parent="."]
-position = Vector2(0, -12.0)
-target_position = Vector2(26, 0)
+position = Vector2(0, -8.0)
+target_position = Vector2(20, 0)
 collision_mask = 257
 
 [node name="LedgeRay" type="RayCast2D" parent="."]
-position = Vector2(24, -1)
+position = Vector2(18, -1)
 target_position = Vector2(0, 6)
 collision_mask = 129

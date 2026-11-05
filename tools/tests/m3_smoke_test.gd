@@ -110,9 +110,26 @@ func _boss(level: Node) -> void:
 	_check("boss wakes", boss.mode != 0, "mode=%d" % boss.mode)
 	_check("HUD shows the boss bar", hud.get("_boss_name") != "")
 	_check("arena lamps switch on", level.get_node("Lights/ArenaLampA").lit)
-	var called: bool = await _wait_for(func() -> bool: return boss.get("_rats").any(func(r: Node) -> bool: return is_instance_valid(r)), 3.0)
+	var called: bool = await _wait_for(func() -> bool: return boss.get("_rats").any(func(r: Variant) -> bool: return is_instance_valid(r)), 3.0)
 	_check("screech calls ash rats", called)
 	await _shot("m3_l4_04_boss")
+	# Calling rats again after they all died must not fail (bug: freed rats in the list).
+	for r in boss.get("_rats"):
+		if is_instance_valid(r):
+			r.get_node("Health").take_damage(99)
+	await _wait(0.3)
+	boss.call("_call_rats")
+	await _wait(0.2)
+	_check("rats can be called again after all died", boss.get("_rats").size() > 0)
+	# Player on a ledge: she backs off instead of waiting underneath.
+	var ledge: Node2D = level.get_node("Terrain/Ledge1")
+	_place(ledge.global_position.x + 24.0, ledge.global_position.y - 1.0)
+	boss.global_position.x = ledge.global_position.x + 24.0
+	boss._set_mode(1, 6.0)
+	await _wait(2.0)
+	var gap: float = absf(boss.global_position.x - _player().global_position.x)
+	_check("boss backs off from a player on a ledge", gap >= 70.0, "gap=%d" % gap)
+	await _shot("m3_l4_04b_ledge")
 	# Force the burrow attack: she must vanish, burst out of a burrow and charge into a wall.
 	_place(120.0 * T, -48.0)
 	boss._set_mode(3, 0.1)
