@@ -1,8 +1,13 @@
 extends CanvasLayer
-## Pause menu (Esc / Start): resume, return to Haven (in levels), quit to title.
+## Pause menu (Esc / Start): resume, return to Haven (in levels), settings, quit to title.
 ## Leaving saves first, so nothing collected is lost.
 
+const SettingsPanel = preload("res://ui/settings_panel.gd")
+
 var _box: VBoxContainer
+var _frame: PanelContainer
+var _settings: SettingsPanel
+var _settings_button: Button
 var _root: Control
 var _haven_button: Button
 
@@ -24,6 +29,7 @@ func _ready() -> void:
 	frame.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	frame.grow_vertical = Control.GROW_DIRECTION_BOTH
 	_root.add_child(frame)
+	_frame = frame
 	_box = VBoxContainer.new()
 	_box.add_theme_constant_override("separation", 3)
 	frame.add_child(_box)
@@ -34,7 +40,14 @@ func _ready() -> void:
 	_box.add_child(title)
 	_add_button("PAUSE_RESUME", _resume)
 	_haven_button = _add_button("PAUSE_HAVEN", _return_to_haven)
+	_settings_button = _add_button("PAUSE_SETTINGS", _open_settings)
 	_add_button("PAUSE_TITLE_SCREEN", _quit_to_title)
+	_settings = SettingsPanel.new()
+	_settings.set_anchors_preset(Control.PRESET_CENTER)
+	_settings.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_settings.grow_vertical = Control.GROW_DIRECTION_BOTH
+	_settings.closed.connect(_on_settings_closed)
+	_root.add_child(_settings)
 
 
 func _add_button(key: String, callback: Callable) -> Button:
@@ -63,8 +76,20 @@ func _open() -> void:
 
 
 func _resume() -> void:
+	_settings.visible = false
+	_frame.visible = true
 	_root.visible = false
 	get_tree().paused = false
+
+
+func _open_settings() -> void:
+	_frame.visible = false
+	_settings.open()
+
+
+func _on_settings_closed() -> void:
+	_frame.visible = true
+	_settings_button.grab_focus()
 
 
 func _in_level() -> bool:

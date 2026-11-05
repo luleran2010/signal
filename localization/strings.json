@@ -65,6 +65,39 @@
 	"PAUSE_TITLE_SCREEN": {
 		"en": "Quit to title"
 	},
+	"TITLE_SETTINGS": {
+		"en": "Settings"
+	},
+	"PAUSE_SETTINGS": {
+		"en": "Settings"
+	},
+	"SETTINGS_TITLE": {
+		"en": "Settings"
+	},
+	"SETTINGS_MASTER": {
+		"en": "Volume"
+	},
+	"SETTINGS_EFFECTS": {
+		"en": "Effects"
+	},
+	"SETTINGS_AMBIENCE": {
+		"en": "Ambience"
+	},
+	"SETTINGS_FULLSCREEN": {
+		"en": "Fullscreen"
+	},
+	"SETTINGS_ON": {
+		"en": "On"
+	},
+	"SETTINGS_OFF": {
+		"en": "Off"
+	},
+	"SETTINGS_BACK": {
+		"en": "Back"
+	},
+	"SETTINGS_HINT": {
+		"en": "A/D adjust   ESC back"
+	},
 	"UI_HINT_PANEL": {
 		"en": "W/S choose   A/D scroll   E use   ESC close"
 	},
