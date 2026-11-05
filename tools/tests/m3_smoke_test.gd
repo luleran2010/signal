@@ -92,6 +92,17 @@ func _level_04() -> void:
 	await _wait(0.2)
 	await _shot("m3_l4_03_crawler")
 	player.health.heal_full()
+	# A crawler that drops into the glowing water dies.
+	var swimmer: Node = level.get_node("Enemies/Crawler4")
+	swimmer.global_position.x = 72.0 * T  # over open water, between the floats
+	swimmer.call("_drop")
+	var swimmer_ref: WeakRef = weakref(swimmer)  # the lambda must not hold the crawler once it dies
+	swimmer = null
+	var drowned: bool = await _wait_for(func() -> bool:
+		var c: Object = swimmer_ref.get_ref()
+		return c == null or (c as Node).is_queued_for_deletion(), 3.0)
+	_check("crawler dies in glowing water", drowned)
+	_check("other enemies don't die in it", is_instance_valid(level.get_node_or_null("Enemies/Husk1")))
 	# Boss.
 	await _boss(level)
 

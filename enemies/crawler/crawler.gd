@@ -67,6 +67,12 @@ func _drop() -> void:
 	queue_redraw()
 
 
+## Landed in glowing water (radiation zone): it dies.
+func fall_into_radiation() -> void:
+	if mode == Mode.DROP or mode == Mode.GROUND:
+		health.take_damage(health.current)
+
+
 ## Shot or struck while hanging: lets go at once.
 func _on_hit(hitbox: Area2D) -> void:
 	if mode == Mode.HANG or mode == Mode.TELL:

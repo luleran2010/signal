@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://buwiadywpdeui" path="res://components/hurtbox.gd" id="3"]
 [ext_resource type="Script" uid="uid://bdt76y5vqhh3h" path="res://components/hitbox.gd" id="4"]
 [ext_resource type="PackedScene" path="res://levels/objects/pickup.tscn" id="5"]
-[ext_resource type="SpriteFrames" uid="uid://m71wrtisp7u0" path="res://art/characters/brood_mother_frames.tres" id="frames"]
+[ext_resource type="SpriteFrames" path="res://art/characters/brood_mother_frames.tres" id="frames"]
 [ext_resource type="PackedScene" path="res://enemies/ash_rat/ash_rat.tscn" id="rat"]
 
 [sub_resource type="RectangleShape2D" id="body"]
