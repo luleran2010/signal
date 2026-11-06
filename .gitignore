@@ -13,3 +13,7 @@ tools/tests/shots/
 
 # Python bytecode
 __pycache__/
+
+# Raw AI music (only processed loops in audio/music/ are committed)
+tools/music/raw/
+tools/music/preview/

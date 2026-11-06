@@ -1,5 +1,5 @@
 extends PanelContainer
-## Settings panel shared by the title screen and the pause menu: three volume rows (A/D, or a
+## Settings panel shared by the title screen and the pause menu: four volume rows (A/D, or a
 ## click on the bar), a language row and a fullscreen toggle (A/D or E), and Back. Changes apply and save at once through the
 ## Settings autoload. Esc or Back closes it and emits `closed`.
 
@@ -10,6 +10,7 @@ const COL_ACCENT := Color("e8b96e")
 const COL_HINT := Color(0.45, 0.42, 0.4)
 const LABELS := {
 	&"master": "SETTINGS_MASTER",
+	&"music": "SETTINGS_MUSIC",
 	&"effects": "SETTINGS_EFFECTS",
 	&"ambience": "SETTINGS_AMBIENCE",
 }
@@ -35,7 +36,7 @@ func _ready() -> void:
 	visible = false
 	custom_minimum_size = Vector2(row_width, 0.0)
 	_box = VBoxContainer.new()
-	_box.add_theme_constant_override("separation", 3)
+	_box.add_theme_constant_override("separation", 2)
 	add_child(_box)
 	var title := Label.new()
 	_keyed[title] = "SETTINGS_TITLE"

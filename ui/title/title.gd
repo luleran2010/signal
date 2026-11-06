@@ -19,6 +19,7 @@ var _keyed: Dictionary[Control, String] = {}
 
 
 func _ready() -> void:
+	MusicManager.play_scene_track(&"music_title")
 	# Background: the scavenger on the road at dusk, the relay tower far off (art/backgrounds/pic_title.png).
 	var bg := TextureRect.new()
 	bg.texture = BACKGROUND
@@ -57,8 +58,8 @@ func _ready() -> void:
 	# Settings sit low and centred, under the game title.
 	_settings = SettingsPanel.new()
 	_settings.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	_settings.offset_top = -10.0
-	_settings.offset_bottom = -10.0
+	_settings.offset_top = -4.0
+	_settings.offset_bottom = -4.0
 	_settings.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_settings.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_settings.closed.connect(_on_settings_closed)
