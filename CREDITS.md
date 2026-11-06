@@ -4,6 +4,10 @@
 
 - **Tiny5** by Stefan Gissio and the Tiny5 Project Authors — SIL Open Font License 1.1.
   Source: https://github.com/Gissio/font_tiny5 (via the @fontsource/tiny5 package). Used for all game text (`ui/fonts/tiny5.ttf`, licence in `ui/fonts/OFL.txt`).
+- **Fusion Pixel Font** (8px proportional, Simplified Chinese) by TakWolf — SIL Open Font License 1.1.
+  Source: https://github.com/TakWolf/fusion-pixel-font (via the @fontsource/fusion-pixel-8px-proportional-sc
+  package, v5.3.0, converted from WOFF2 to TTF unchanged). Fallback behind Tiny5 for Chinese text
+  (`ui/fonts/fusion_pixel_8px_sc.ttf`, licence in `ui/fonts/OFL-fusion-pixel.txt`).
 
 ## Sound effects
 

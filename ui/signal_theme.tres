@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://breaj5fefisa5"]
 
-[ext_resource type="FontFile" uid="uid://21bxpjvg4yqo" path="res://ui/fonts/tiny5.ttf" id="1"]
+[ext_resource type="FontVariation" path="res://ui/fonts/signal_font.tres" id="1"]
 [ext_resource type="Texture2D" uid="uid://bq7dm802j1y5a" path="res://art/ui/ui_panel.png" id="2"]
 
 [sub_resource type="StyleBoxFlat" id="btn_disabled"]
