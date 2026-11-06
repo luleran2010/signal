@@ -5,7 +5,7 @@ extends "res://tools/tests/test_base.gd"
 
 const TRACKS: Array[StringName] = [
 	&"music_title", &"music_haven", &"music_act1", &"music_act2", &"music_act3",
-	&"music_boss_beast", &"music_boss_kiln", &"music_ending",
+	&"music_boss_beast", &"music_boss_leviathan", &"music_boss_captain", &"music_boss_kiln", &"music_ending",
 ]
 
 
@@ -31,6 +31,10 @@ func _run() -> void:
 
 	EventBus.boss_started.emit(&"kiln_warlord", "", 10)
 	_check("Warlord fight plays the Kiln boss track", MusicManager.current() == &"music_boss_kiln")
+	EventBus.boss_started.emit(&"leviathan", "", 10)
+	_check("Leviathan fight plays its own track", MusicManager.current() == &"music_boss_leviathan")
+	EventBus.boss_started.emit(&"kiln_captain", "", 10)
+	_check("Kiln Captain fight plays its own track", MusicManager.current() == &"music_boss_captain")
 	EventBus.boss_started.emit(&"brood_mother", "", 10)
 	_check("Brood Mother fight plays the beast boss track", MusicManager.current() == &"music_boss_beast")
 	EventBus.boss_defeated.emit(&"brood_mother")

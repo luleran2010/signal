@@ -2,36 +2,54 @@
   "_style": "Shared palette so every track sounds like one game: lonely clean electric guitar with tremolo and spring reverb, warm analog synth pads, shortwave radio static and faint morse-like blips, D minor.",
   "tracks": {
     "music_title": {
-      "seed": 4101, "seconds": 90,
+      "seed": 4101,
+      "seconds": 90,
       "prompt": "Post-apocalyptic ambient title theme in D minor with a lonely clean electric guitar melody drenched in spring reverb and tremolo, warm analog synth pads, a slow sub-bass drone, and shortwave radio static with faint morse-like beeps, no drums, creating a desolate, hopeful, searching mood. BPM: 70. Length: 90 seconds"
     },
     "music_haven": {
-      "seed": 4201, "seconds": 120,
+      "seed": 4201,
+      "seconds": 120,
       "prompt": "Gentle melancholic folk ambient track in D minor with fingerpicked nylon acoustic guitar, a soft harmonica-like synth lead, warm Rhodes electric piano chords, quiet upright bass, light brushed percussion and soft crackling fire texture, creating a safe, warm, tired but hopeful shelter mood. BPM: 76. Length: 120 seconds"
     },
     "music_act1": {
-      "seed": 4301, "seconds": 120,
+      "seed": 4301,
+      "seconds": 120,
       "prompt": "Tense post-apocalyptic exploration track in D minor with a lonely tremolo electric guitar motif, pulsing analog synth bass, dark synth pads, sparse industrial percussion with muted toms and metallic clanks, and distant radio static, creating cautious, desolate, scavenging tension in ruined streets. BPM: 92. Length: 120 seconds"
     },
     "music_act2": {
-      "seed": 4401, "seconds": 120,
+      "seed": 4401,
+      "seconds": 120,
       "prompt": "Dark industrial harbor track in D minor with a deep pulsing synth bass, arpeggiated analog synth, reverb-heavy electric guitar swells, low cello ostinato, metallic percussion like chains and ship hulls, and steady electronic drums with a muffled kick, creating cold, damp, uneasy forward momentum. BPM: 100. Length: 120 seconds"
     },
     "music_act3": {
-      "seed": 4501, "seconds": 120,
+      "seed": 4501,
+      "seconds": 120,
       "prompt": "Aggressive industrial war track in D minor with distorted baritone electric guitar riffs, driving analog synth bass, harsh metallic anvil hits, pounding tribal war drums and a punchy electronic kick, low brass swells, and furnace roar textures, creating hostile, fiery, relentless danger. BPM: 118. Length: 120 seconds"
     },
     "music_boss_beast": {
-      "seed": 4601, "seconds": 90,
+      "seed": 4601,
+      "seconds": 90,
       "prompt": "Frantic horror boss battle track in D minor with dissonant staccato strings, eerie high string clusters, pounding taiko and low toms, skittering glitchy percussion, a growling distorted synth bass, and organic insect-like textures, creating panicked, monstrous, urgent combat energy. BPM: 140. Length: 90 seconds"
     },
     "music_boss_kiln": {
-      "seed": 4701, "seconds": 90,
+      "seed": 4701,
+      "seconds": 90,
       "prompt": "Heavy cinematic industrial boss battle track in D minor with crushing distorted electric guitars, double-kick metal drums, booming war drums, aggressive low brass stabs, a distorted analog synth bass, and anvil hits, creating brutal, epic, final-showdown energy. BPM: 150. Length: 90 seconds"
     },
     "music_ending": {
-      "seed": 4801, "seconds": 120,
+      "seed": 4801,
+      "seconds": 120,
       "prompt": "Uplifting cinematic post-apocalyptic finale in D major with a clean electric guitar melody in spring reverb, warm analog synth pads, soft piano, swelling string section, gentle building drums, and shortwave radio static that clears into a pure tone, creating relieved, emotional, hopeful arrival. BPM: 80. Length: 120 seconds"
+    },
+    "music_boss_leviathan": {
+      "seed": 4901,
+      "seconds": 90,
+      "prompt": "Dark aquatic industrial boss battle track in D minor with a slow heavy groove, deep detuned synth bass, booming low brass and creaking metal swells, pounding toms and a muffled kick like strikes on a ship hull, churning low cello ostinato, dripping water and deep sonar-like pings, creating massive, looming, menacing creature-in-the-machine dread. BPM: 112. Length: 90 seconds"
+    },
+    "music_boss_captain": {
+      "seed": 5001,
+      "seconds": 90,
+      "prompt": "Militaristic industrial boss battle track in D minor with a marching snare and booming war drums, distorted electric guitar chugs, a driving analog synth bass, harsh brass stabs, metallic anvil hits, and a tense rising synth alarm motif, creating disciplined, aggressive, armored-officer confrontation energy. BPM: 132. Length: 90 seconds"
     }
   }
 }

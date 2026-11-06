@@ -11,8 +11,8 @@ const BUS_MUSIC := &"Music"
 ## Which track each act's levels use, and which track each boss fight uses.
 const ACT_TRACKS := {1: &"music_act1", 2: &"music_act2", 3: &"music_act3"}
 const BOSS_TRACKS := {
-	&"brood_mother": &"music_boss_beast", &"leviathan": &"music_boss_beast",
-	&"kiln_captain": &"music_boss_kiln", &"kiln_warlord": &"music_boss_kiln",
+	&"brood_mother": &"music_boss_beast", &"leviathan": &"music_boss_leviathan",
+	&"kiln_captain": &"music_boss_captain", &"kiln_warlord": &"music_boss_kiln",
 }
 
 @export var volume_db: float = -6.0
