@@ -30,7 +30,7 @@ const ROCK := Color("3f3c3e")
 ## Warning (dust and stones) at the burrow she is about to burst from.
 @export var tell_time: float = 0.9
 @export var charge_speed: float = 170.0
-@export var stun_time: float = 1.4
+@export var stun_time: float = 3
 ## How far down she sinks while digging (pixels), and how fast she rises out of a burrow (seconds).
 @export var sink_depth: float = 24.0
 @export var rise_time: float = 0.15
@@ -42,7 +42,7 @@ const ROCK := Color("3f3c3e")
 @export_group("Rats")
 @export var rat_scene: PackedScene
 @export var rats_per_screech: int = 1
-@export var max_rats: int = 5
+@export var max_rats: int = 2
 
 @export_group("Rage")
 ## Below this share of health she moves faster and calls more rats.

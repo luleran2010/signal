@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://levels/objects/boss_arena.tscn" id="arena"]
 [ext_resource type="PackedScene" path="res://levels/objects/parallax_backdrop.tscn" id="backdrop"]
 [ext_resource type="PackedScene" path="res://levels/objects/block.tscn" id="block"]
-[ext_resource type="PackedScene" path="res://enemies/bosses/brood_mother/brood_mother.tscn" id="brood"]
+[ext_resource type="PackedScene" uid="uid://cvqvh8vg1nxom" path="res://enemies/bosses/brood_mother/brood_mother.tscn" id="brood"]
 [ext_resource type="PackedScene" path="res://levels/objects/checkpoint.tscn" id="cp"]
 [ext_resource type="PackedScene" path="res://enemies/crawler/crawler.tscn" id="crawler"]
 [ext_resource type="PackedScene" path="res://levels/objects/level_exit.tscn" id="exit"]
@@ -231,7 +231,7 @@ style = ExtResource("terrain")
 texture_repeat = 2
 position = Vector2(400, 0)
 collision_layer = 64
-collision_mask = 2
+collision_mask = 6
 radiation_per_second = 25.0
 size = Vector2(80, 16)
 
@@ -239,7 +239,7 @@ size = Vector2(80, 16)
 texture_repeat = 2
 position = Vector2(976, 0)
 collision_layer = 64
-collision_mask = 2
+collision_mask = 6
 size = Vector2(224, 32)
 
 [node name="KillZone" parent="Hazards" unique_id=883948457 instance=ExtResource("kill")]
