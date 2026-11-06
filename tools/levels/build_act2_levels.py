@@ -1,4 +1,4 @@
-"""First layouts of Act 2, levels 5 to 8 (Irradiated Factory, Flooded Docks, Military Archive, Kiln Outpost).
+"""First layouts of Act 2, levels 5 to 8 (Old Power Plant, Flooded Docks, Military Archive, Kiln Outpost).
 
 Usage: python3 tools/levels/build_act2_levels.py [level_05|level_06|level_07|level_08 ...]
 Writes levels/level_0N/level_0N.tscn. See level_writer.py for units. Re-running overwrites the
@@ -14,7 +14,7 @@ BG = "res://art/backgrounds/"
 
 
 def level_05() -> None:
-    """Irradiated Factory: conveyors and presses, heavy radiation, first Kiln raiders.
+    """Old Power Plant: conveyors and presses, heavy radiation, first Kiln raiders.
     Set piece: the reactor alarm floods the hall once the Kiln orders are picked up."""
     L = Level("Level05", "level_05", "level_06", (0, -224, 150 * T, 288), "res://data/terrain/level05.tres")
     L.backdrop([SKY2, BG + "bg_level05_far.png", BG + "bg_level05_near.png"])

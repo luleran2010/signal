@@ -1,16 +1,4 @@
 {
-	"HUD_AMMO": {
-		"en": "AMMO"
-	},
-	"HUD_CURE": {
-		"en": "CURE"
-	},
-	"HUD_FOOD": {
-		"en": "FOOD"
-	},
-	"HUD_DEVICES": {
-		"en": "DEV"
-	},
 	"HUD_LEVEL_CLEAR": {
 		"en": "AREA CLEARED"
 	},
@@ -18,7 +6,7 @@
 		"en": "A/D move   SPACE jump"
 	},
 	"SIGN_MELEE": {
-		"en": "J strike - press again to combo"
+		"en": "J strike, press again to combo"
 	},
 	"SIGN_DODGE": {
 		"en": "SHIFT dodge roll"
@@ -27,7 +15,7 @@
 		"en": "S + SPACE drop through"
 	},
 	"SIGN_RADIATION": {
-		"en": "Green = radiation. Q: cure (heals too if radiation is under half)"
+		"en": "Green is radiation. Q cures. Below half radiation, a cure also heals 1"
 	},
 	"SIGN_SHOOT": {
 		"en": "K shoot   hold W or S to aim up or down"
@@ -96,7 +84,7 @@
 		"en": "Back"
 	},
 	"SETTINGS_HINT": {
-		"en": "A/D adjust   ESC back"
+		"en": "W/S choose   A/D adjust   ESC back"
 	},
 	"UI_HINT_PANEL": {
 		"en": "W/S choose   A/D scroll   E use   ESC close"
@@ -144,7 +132,7 @@
 		"en": "Restores full health and clears all radiation before your next run."
 	},
 	"CLINIC_CURE_DESC": {
-		"en": "One field dose. Clears radiation; under half a bar it also heals 1."
+		"en": "One field dose. Clears radiation. Below half radiation, it also heals 1."
 	},
 	"CLINIC_NOT_NEEDED": {
 		"en": "You are already healthy."
@@ -213,7 +201,7 @@
 		"en": "Archive"
 	},
 	"ARCHIVE_EMPTY": {
-		"en": "No documents yet. Search the levels for papers."
+		"en": "No documents yet. Search the routes for papers."
 	},
 	"ARCHIVE_STORY": {
 		"en": "Story intel"
@@ -237,7 +225,7 @@
 		"en": "This route is not mapped yet."
 	},
 	"MAP_CLEARED": {
-		"en": "Cleared. Replay for missed intel and supplies."
+		"en": "Cleared. Head back out for missed intel and supplies."
 	},
 	"MAP_NEW": {
 		"en": "Unexplored."
@@ -267,7 +255,7 @@
 		"en": "Metro Tunnels"
 	},
 	"LEVEL_05_NAME": {
-		"en": "Irradiated Factory"
+		"en": "Old Power Plant"
 	},
 	"LEVEL_06_NAME": {
 		"en": "Flooded Docks"
@@ -345,7 +333,7 @@
 		"en": "Hounds glow, then charge. Dodge through, hit them while they pant"
 	},
 	"SIGN_CURE_FIELD": {
-		"en": "Q uses a cure dose. Under half a bar it heals 1 too"
+		"en": "Dose early. Below half radiation, a cure also heals 1"
 	},
 	"SIGN_SPITTER": {
 		"en": "Spitters lob acid from range. Close in and strike"
@@ -371,7 +359,7 @@
 	"BOSS_BROOD_MOTHER": {
 		"en": "Brood Mother"
 	},
-	"HUD_BOSS_DOWN": {
+	"HUD_BOSS_DOWN_BROOD_MOTHER": {
 		"en": "THE BROOD IS BROKEN"
 	},
 	"DOC_L02_LETTERS_TITLE": {
@@ -420,7 +408,7 @@
 		"en": "You killed the queen? The rats will scatter for a season. Good work."
 	},
 	"NPC_MEDIC_2": {
-		"en": "Those hounds bite deep. Dose early: under half a bar the cure heals you too."
+		"en": "Those hounds bite deep. Dose early: below half radiation, a cure heals you too."
 	},
 	"NPC_MEDIC_3": {
 		"en": "The tunnels flood, and the water down there glows. Bring doses."
@@ -438,7 +426,7 @@
 		"en": "Three towers on one line. If one still stands, I could build a radio to reach it."
 	},
 	"WORKSHOP_AMMO": {
-		"en": "Make ammo  (%d dev)"
+		"en": "Make ammo  (%d devices)"
 	},
 	"WORKSHOP_AMMO_NAME": {
 		"en": "Hand-loaded ammo"
@@ -504,7 +492,7 @@
 		"en": "Kiln raiders. Melee is risky: they hit back hard"
 	},
 	"SIGN_RIFLEMAN": {
-		"en": "Red laser = a burst is coming. Roll through or jump"
+		"en": "Red laser means a burst is coming. Roll through or jump"
 	},
 	"SIGN_ALARM": {
 		"en": "Reactor hall. Grab what you came for and run"
@@ -522,7 +510,7 @@
 		"en": "Grenades blink before they blow. Keep moving"
 	},
 	"SIGN_DRONE": {
-		"en": "Drone beams irradiate you and call in riflemen. Shoot them down"
+		"en": "Drone beams irradiate you and spot you for riflemen. Shoot them down"
 	},
 	"SIGN_CRANE": {
 		"en": "Something nests in the big crane. The tide comes and goes"
@@ -531,7 +519,7 @@
 		"en": "Outpost command ahead. Bring ammo"
 	},
 	"DOOR_PROMPT": {
-		"en": "Unlock (%d dev)"
+		"en": "Unlock (%d devices)"
 	},
 	"TOAST_DOOR_LOCKED": {
 		"en": "Not enough devices (%d needed)"
@@ -540,7 +528,7 @@
 		"en": "Door unlocked"
 	},
 	"TOAST_REACTOR_ALARM": {
-		"en": "REACTOR ALARM - get out before it floods!"
+		"en": "REACTOR ALARM: get out before it floods"
 	},
 	"DOC_L05_ORDERS_TITLE": {
 		"en": "Kiln field orders"
@@ -558,7 +546,7 @@
 		"en": "Ship's radio log"
 	},
 	"DOC_L06_RADIO_BODY": {
-		"en": "MV ARDEN - RADIO ROOM LOG\n\nDay 3 after. All bands dead except one. A carrier from the north, faint, every night at the same hour.\nDay 7. Got words through the noise: '...NORTHLIGHT... power... receiving... anyone...'\nDay 9. They can hear. They can't answer: no transmitter route. Their signal bounced off RELAY 7.\nDay 14. Fuel gone. Crew going ashore.\n\nIf the relay is ever fixed, they will hear you. Tune to 4.1. Wait for the hour."
+		"en": "MV ARDEN - RADIO ROOM LOG\n\nDay 3 after. All bands dead except one. A carrier from the north, faint, every night at the same hour.\nDay 7. Got words through the noise: '...NORTHLIGHT... power... receiving... anyone...'\nDay 9. We can hear them. Nobody can answer: our set won't reach. Their signal comes in off RELAY 7.\nDay 14. Fuel gone. Crew going ashore.\n\nIf the relay is ever fixed, they will hear you. Tune to 4.1. Wait for the hour."
 	},
 	"DOC_L06_LETTER_TITLE": {
 		"en": "Dock worker's letter"
@@ -570,7 +558,7 @@
 		"en": "Map fragment: Northlight"
 	},
 	"DOC_L07_PLANS_BODY": {
-		"en": "The second half of the signals map, filed in the archive under RELAY NETWORK - NORTH SECTOR.\n\nThe dotted line runs on from RELAY 7, over the crater, to a city marked with a star: NORTHLIGHT.\n\nA stamp: 'Relay 7 is the last link. If 7 transmits, Northlight receives.'\n\nThe two fragments fit together. The route is complete."
+		"en": "The second half of the signals map, filed in the archive under RELAY NETWORK - NORTH SECTOR.\n\nThe dotted line runs from RELAY 6, across the crater, to RELAY 7, then on north to a city marked with a star: NORTHLIGHT.\n\nA stamp: 'Relay 7 is the last link. If 7 transmits, Northlight receives.'\n\nThe two fragments fit together. The route is complete."
 	},
 	"DOC_L07_MEMO_TITLE": {
 		"en": "Memo: Protocol Silence"
@@ -594,16 +582,16 @@
 		"en": "The world map"
 	},
 	"DOC_WORLD_MAP_BODY": {
-		"en": "Both fragments pinned side by side in the archive.\n\nHaven in the south. The metro, the highway, the docks. The Kiln to the west. And the dotted red line of the relays running north: 5, 6, 7, and on across the crater to Northlight.\n\nSomeone has written HOME next to Haven, and underneath, smaller: AND THEM."
+		"en": "Both fragments pinned side by side in the archive.\n\nHaven in the south. The metro, the highway, the docks. The Kiln to the west. And the dotted red line of the relays running north: 5, 6, across the crater to 7, and on to Northlight.\n\nSomeone has written HOME next to Haven, and underneath, smaller: AND THEM."
 	},
 	"NPC_GUARD_5": {
-		"en": "Kiln marks on the factory walls? Then they're closer than we thought. I'm doubling the watch."
+		"en": "Kiln marks on the plant walls? Then they're closer than we thought. I'm doubling the watch."
 	},
 	"NPC_GUARD_6": {
 		"en": "Northlight. My mother said that name like a prayer. I thought she made it up."
 	},
 	"NPC_GUARD_7": {
-		"en": "The Kiln will want those plans as badly as we do. Their outpost sits right on the road north."
+		"en": "The Kiln will want that route as badly as we do. Their outpost sits right on the road north."
 	},
 	"NPC_GUARD_8": {
 		"en": "You broke the outpost. The road north is open, and the whole wall is talking about you."
@@ -615,7 +603,7 @@
 		"en": "Northlight answered. I keep saying it out loud to make sure it's real."
 	},
 	"NPC_MEDIC_5": {
-		"en": "Factory dust sticks in the lungs. Breathe through cloth and dose early."
+		"en": "Reactor dust sticks in the lungs. Breathe through cloth and dose early."
 	},
 	"NPC_MEDIC_6": {
 		"en": "Salt water, rust and worse. Let me look at those cuts."
@@ -627,7 +615,7 @@
 		"en": "Burns. Of course it's burns. Sit still."
 	},
 	"NPC_MEDIC_9": {
-		"en": "The crater cooks you from the inside. Carry every dose you can. I mean it."
+		"en": "You crossed the crater and you're still standing. The storm's worse up the tower. Take every dose."
 	},
 	"NPC_MEDIC_10": {
 		"en": "Their doctor asked over the radio what medicine we need. Imagine that."
@@ -639,7 +627,7 @@
 		"en": "That crane thing had a relay crystal in its nest. Don't ask me how. I'm keeping it."
 	},
 	"NPC_MECHANIC_7": {
-		"en": "Tower schematics! With these and the parts on my bench, I can build a transmitter."
+		"en": "The route to Northlight. With the parts on my bench, I can build a transmitter to reach it."
 	},
 	"NPC_MECHANIC_8": {
 		"en": "The transmitter's built. It hums. It just needs a tower tall enough to reach anyone."
@@ -681,7 +669,7 @@
 		"en": "Survey journal"
 	},
 	"DOC_L09_JOURNAL_BODY": {
-		"en": "Survey party, crater crossing.\n\nDay 1. Compass spins. The glass rings when you walk on it.\nDay 2. The storm can't get under the old bus-stop roofs. We move roof to roof and count doses.\nDay 3. Kiln boot prints, all heading north. Lots of them.\nDay 4. I can see the tower. Half of us want to turn back. I don't.\n\nIf you're reading this at the depot roof, you're halfway. Keep going."
+		"en": "Survey party, crater crossing.\n\nDay 1. Compass spins. The glass rings when you walk on it.\nDay 2. The storm can't get under the old bus-stop roofs. We move roof to roof and count doses.\nDay 3. Kiln boot prints, all heading north. Lots of them.\nDay 4. I can see the tower. Half of us want to turn back. I don't.\n\nIf you're reading this under the last bus-stop roof, you're halfway. Keep going."
 	},
 	"DOC_L10_KEEPER_TITLE": {
 		"en": "Relay keeper's log"
@@ -699,7 +687,7 @@
 		"en": "Northlight's reply"
 	},
 	"DOC_L10_REPLY_BODY": {
-		"en": "Written down word by word in the radio room as it came in.\n\nHaven, this is Northlight. Haven, this is Northlight.\nFor thirty years we heard nothing but our own echo. Your voice is the best thing that has happened here in a generation.\nWe have power, medicine and seed to spare. Tell us what you need.\nKeep the tower lit. We are coming south in spring."
+		"en": "Written down word by word in the radio room as it came in.\n\nHaven, this is Northlight. Haven, this is Northlight.\nFor thirty years we heard nothing but our own echo. Your voice is the best thing that has happened here in a generation.\nWe have power, medicine and seed to spare. Tell us what you need.\nKeep the tower lit. Come north. Our gates are open."
 	},
 	"ENDING_1": {
 		"en": "HAVEN TO NORTHLIGHT. HAVEN TO NORTHLIGHT. DO YOU HEAR US?"
@@ -717,7 +705,7 @@
 		"en": "The scavenger walked north for nine days, following the signal."
 	},
 	"ENDING_6": {
-		"en": "Northlight's gates were open before he reached them."
+		"en": "Northlight's gates were open before the scavenger reached them."
 	},
 	"ENDING_7": {
 		"en": "That night, two cities talked until dawn."

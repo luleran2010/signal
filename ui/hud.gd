@@ -45,7 +45,7 @@ func _ready() -> void:
 	EventBus.boss_defeated.connect(func(id: StringName) -> void:
 		_boss_name = ""
 		var key: String = "HUD_BOSS_DOWN_" + String(id).to_upper()
-		_show_message(tr(key) if tr(key) != key else tr("HUD_BOSS_DOWN")))
+		_show_message(tr(key)))
 	await get_tree().process_frame
 	var player: Node = get_tree().get_first_node_in_group("player")
 	if player:

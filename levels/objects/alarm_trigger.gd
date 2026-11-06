@@ -2,7 +2,7 @@
 extends "res://levels/objects/sized_area.gd"
 ## Set-piece trigger: the first time the player walks in, an alarm sounds. The screen pulses red,
 ## a warning shows, and every target with an activate() method (rising liquid, gates) starts.
-## Used for the reactor alarm in the Irradiated Factory.
+## Used for the reactor alarm in the Old Power Plant.
 
 @export var targets: Array[NodePath] = []
 @export var message_key: String = "TOAST_REACTOR_ALARM"
