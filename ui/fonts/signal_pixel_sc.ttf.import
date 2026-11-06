@@ -2,6 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
+uid="uid://uefv4p8ef75n"
+path="res://.godot/imported/signal_pixel_sc.ttf-85a931177839355dec8874bb832b4b6e.fontdata"
+
+[deps]
+
+source_file="res://ui/fonts/signal_pixel_sc.ttf"
+dest_files=["res://.godot/imported/signal_pixel_sc.ttf-85a931177839355dec8874bb832b4b6e.fontdata"]
 
 [params]
 

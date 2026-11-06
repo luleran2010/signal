@@ -57,8 +57,8 @@ func _ready() -> void:
 	# Settings sit low and centred, under the game title.
 	_settings = SettingsPanel.new()
 	_settings.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	_settings.offset_top = -12.0
-	_settings.offset_bottom = -12.0
+	_settings.offset_top = -10.0
+	_settings.offset_bottom = -10.0
 	_settings.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_settings.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_settings.closed.connect(_on_settings_closed)
