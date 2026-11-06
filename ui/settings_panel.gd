@@ -1,6 +1,6 @@
 extends PanelContainer
 ## Settings panel shared by the title screen and the pause menu: three volume rows (A/D, or a
-## click on the bar), a fullscreen toggle and Back. Changes apply and save at once through the
+## click on the bar), a language row and a fullscreen toggle (A/D or E), and Back. Changes apply and save at once through the
 ## Settings autoload. Esc or Back closes it and emits `closed`.
 
 signal closed
@@ -24,7 +24,10 @@ const LABELS := {
 var _box: VBoxContainer
 var _bars: Dictionary[StringName, Control] = {}
 var _fullscreen_value: Label
+var _language_value: Label
 var _first: Button
+## Every translated control and its key, so a language switch can relabel them in place.
+var _keyed: Dictionary[Control, String] = {}
 
 
 func _ready() -> void:
@@ -35,29 +38,29 @@ func _ready() -> void:
 	_box.add_theme_constant_override("separation", 3)
 	add_child(_box)
 	var title := Label.new()
-	title.text = tr("SETTINGS_TITLE")
+	_keyed[title] = "SETTINGS_TITLE"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_color_override("font_color", COL_ACCENT)
 	_box.add_child(title)
 	for ch: StringName in Settings.channels():
 		_add_volume_row(ch)
+	var lang: Button = _add_row("SETTINGS_LANGUAGE")
+	_language_value = _add_value(lang)
+	lang.pressed.connect(_set_language.bind(1))
+	lang.gui_input.connect(_on_language_input.bind(lang))
 	var fs: Button = _add_row("SETTINGS_FULLSCREEN")
-	_fullscreen_value = Label.new()
-	_fullscreen_value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_fullscreen_value.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_fullscreen_value.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_place_right(_fullscreen_value, bar_width, 0.0)
-	fs.add_child(_fullscreen_value)
+	_fullscreen_value = _add_value(fs)
 	fs.pressed.connect(_toggle_fullscreen)
 	var back := Button.new()
-	back.text = tr("SETTINGS_BACK")
+	_keyed[back] = "SETTINGS_BACK"
 	back.pressed.connect(close)
 	_box.add_child(back)
 	var hint := Label.new()
-	hint.text = tr("SETTINGS_HINT")
+	_keyed[hint] = "SETTINGS_HINT"
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.add_theme_color_override("font_color", COL_HINT)
 	_box.add_child(hint)
+	Settings.language_changed.connect(_refresh)
 	_refresh()
 
 
@@ -81,7 +84,7 @@ func _input(event: InputEvent) -> void:
 
 func _add_row(key: String) -> Button:
 	var b := Button.new()
-	b.text = tr(key)
+	_keyed[b] = key
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_box.add_child(b)
 	if _first == null:
@@ -98,6 +101,17 @@ func _add_volume_row(ch: StringName) -> void:
 	row.add_child(bar)
 	_bars[ch] = bar
 	row.gui_input.connect(_on_volume_input.bind(ch, row, bar))
+
+
+## A right-aligned value label (On/Off, the language name) at the right end of `row`.
+func _add_value(row: Button) -> Label:
+	var value := Label.new()
+	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	value.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	value.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_place_right(value, bar_width, 0.0)
+	row.add_child(value)
+	return value
 
 
 ## Anchors `c` to the right end of its row, `width` wide, `inset_y` in from top and bottom.
@@ -144,12 +158,31 @@ func _set_volume(ch: StringName, step: int) -> void:
 	_refresh()
 
 
+func _on_language_input(event: InputEvent, row: Button) -> void:
+	if event.is_action_pressed("ui_left"):
+		row.accept_event()
+		_set_language(-1)
+	elif event.is_action_pressed("ui_right"):
+		row.accept_event()
+		_set_language(1)
+
+
+## Steps to the next (1) or previous (-1) language; Settings emits language_changed, which relabels.
+func _set_language(step: int) -> void:
+	Settings.set_language(Settings.next_language(step))
+	AudioManager.play(&"ui_move")
+
+
 func _toggle_fullscreen() -> void:
 	Settings.set_fullscreen(not Settings.fullscreen)
 	_refresh()
 
 
 func _refresh() -> void:
+	for c: Control in _keyed:
+		c.set("text", tr(_keyed[c]))
+	# Each language is shown by its own name, so it can be found whatever the current language.
+	_language_value.text = tr("LANGUAGE_NAME")
 	for ch: StringName in _bars:
 		_bars[ch].set("bought", Settings.volume(ch))
 	_fullscreen_value.text = tr("SETTINGS_ON") if Settings.fullscreen else tr("SETTINGS_OFF")

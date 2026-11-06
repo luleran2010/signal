@@ -1,5 +1,5 @@
 extends Node
-## Player settings: a volume per channel and fullscreen. Kept in user://settings.cfg, apart from
+## Player settings: a volume per channel, fullscreen and the text language. Kept in user://settings.cfg, apart from
 ## the save game, and applied at start-up. The settings panel changes them through the setters,
 ## which apply and save at once. Loaded after AudioManager, which makes the audio buses.
 
@@ -17,17 +17,24 @@ const CHANNEL_BUSES := {
 	&"ambience": [&"Ambience"],
 }
 const MUTED_DB := -80.0
+## Text languages, in the order the settings row cycles through them (columns of strings.json).
+const LANGUAGES: Array[String] = ["en", "zh"]
+
+## Emitted after the language changes, so menus built with tr() can relabel themselves.
+signal language_changed
 
 ## Tests point this at a separate file so they never touch the player's settings.
 var settings_path: String = "user://settings.cfg"
 var volumes: Dictionary[StringName, int] = {}
 var fullscreen: bool = false
+var language: String = "en"
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	load_settings()
 	apply_audio()
+	apply_language()
 	if fullscreen:
 		_apply_window()
 
@@ -49,6 +56,31 @@ func set_volume(channel: StringName, step: int) -> void:
 	save_settings()
 
 
+## Switches the text language (one of LANGUAGES), applies it and saves.
+func set_language(code: String) -> void:
+	if not LANGUAGES.has(code) or code == language:
+		return
+	language = code
+	apply_language()
+	save_settings()
+	language_changed.emit()
+
+
+## The language after the current one, wrapping round (`step` -1 goes backwards).
+func next_language(step: int = 1) -> String:
+	var i: int = LANGUAGES.find(language)
+	return LANGUAGES[posmod(i + step, LANGUAGES.size())]
+
+
+func apply_language() -> void:
+	TranslationServer.set_locale(language)
+
+
+## First run: Chinese if the system language is Chinese, otherwise English.
+func default_language() -> String:
+	return "zh" if OS.get_locale_language() == "zh" else "en"
+
+
 func set_fullscreen(on: bool) -> void:
 	fullscreen = on
 	_apply_window()
@@ -67,12 +99,16 @@ func load_settings() -> void:
 	for ch: StringName in CHANNEL_BUSES:
 		volumes[ch] = steps
 	fullscreen = false
+	language = default_language()
 	var cfg := ConfigFile.new()
 	if cfg.load(settings_path) != OK:
 		return
 	for ch: StringName in CHANNEL_BUSES:
 		volumes[ch] = clampi(int(cfg.get_value("audio", String(ch), steps)), 0, steps)
 	fullscreen = bool(cfg.get_value("display", "fullscreen", false))
+	var saved: String = str(cfg.get_value("display", "language", language))
+	if LANGUAGES.has(saved):
+		language = saved
 
 
 func save_settings() -> void:
@@ -80,6 +116,7 @@ func save_settings() -> void:
 	for ch: StringName in volumes:
 		cfg.set_value("audio", String(ch), volumes[ch])
 	cfg.set_value("display", "fullscreen", fullscreen)
+	cfg.set_value("display", "language", language)
 	if cfg.save(settings_path) != OK:
 		push_error("Settings: could not write %s" % settings_path)
 

@@ -1,6 +1,7 @@
 extends "res://tools/tests/test_base.gd"
 ## Settings menu checks: opens from the title and the pause menu, A/D change a volume, the bus
-## follows, the value is saved and read back, Esc returns to the menu that opened it.
+## follows, the value is saved and read back, Esc returns to the menu that opened it, and the
+## Language row switches the menus to Chinese and back.
 ## Uses its own settings file; the player's settings are reloaded at the end.
 
 const TEST_SETTINGS := "user://test_settings.cfg"
@@ -13,6 +14,7 @@ func _run() -> void:
 	_remove_test_file()
 	Settings.load_settings()
 	Settings.apply_audio()
+	Settings.set_language("en")
 
 	var title: Node = await _open("res://ui/title/title.tscn")
 	var settings_button: Button = title.get("_settings_button")
@@ -52,6 +54,26 @@ func _run() -> void:
 	await _wait(0.2)
 	_check("Esc closes settings back to the title menu", not panel.visible and (title.get("_menu") as Control).visible)
 	_check("focus returns to Settings", get_viewport().gui_get_focus_owner() == settings_button)
+
+	settings_button.pressed.emit()
+	await _wait(0.2)
+	for i in Settings.channels().size():
+		await _key("ui_down")
+	var lang_row: Control = get_viewport().gui_get_focus_owner()
+	_check("Language row follows the volume rows", lang_row is Button and (lang_row as Button).text == tr("SETTINGS_LANGUAGE"))
+	await _key("ui_right")
+	await _wait(0.1)
+	_check("D switches the language to Chinese", Settings.language == "zh" and TranslationServer.get_locale() == "zh")
+	_check("settings panel relabels", (lang_row as Button).text == "语言", (lang_row as Button).text)
+	_check("title menu relabels", settings_button.text == "设置", settings_button.text)
+	await _shot("settings_04_chinese")
+	Settings.load_settings()
+	_check("language saved and read back", Settings.language == "zh")
+	await _key("ui_left")
+	await _wait(0.1)
+	_check("A switches back to English", Settings.language == "en" and settings_button.text == "Settings")
+	await _key("ui_cancel")
+	await _wait(0.2)
 
 	await _open("res://levels/level_01/level_01.tscn")
 	var pause: Node = get_tree().root.find_child("PauseMenu", true, false)

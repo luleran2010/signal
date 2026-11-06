@@ -1,731 +1,982 @@
 {
 	"HUD_AMMO": {
-		"en": "AMMO"
+		"en": "AMMO",
+		"zh": "弹药"
 	},
 	"HUD_CURE": {
-		"en": "CURE"
+		"en": "CURE",
+		"zh": "药剂"
 	},
 	"HUD_FOOD": {
-		"en": "FOOD"
+		"en": "FOOD",
+		"zh": "食物"
 	},
 	"HUD_DEVICES": {
-		"en": "DEV"
+		"en": "DEV",
+		"zh": "器件"
 	},
 	"HUD_LEVEL_CLEAR": {
-		"en": "AREA CLEARED"
+		"en": "AREA CLEARED",
+		"zh": "区域肃清"
 	},
 	"SIGN_MOVE": {
-		"en": "A/D move   SPACE jump"
+		"en": "A/D move   SPACE jump",
+		"zh": "A/D 移动   空格 跳跃"
 	},
 	"SIGN_MELEE": {
-		"en": "J strike - press again to combo"
+		"en": "J strike - press again to combo",
+		"zh": "J 攻击 - 连按打出连招"
 	},
 	"SIGN_DODGE": {
-		"en": "SHIFT dodge roll"
+		"en": "SHIFT dodge roll",
+		"zh": "SHIFT 翻滚闪避"
 	},
 	"SIGN_DROP": {
-		"en": "S + SPACE drop through"
+		"en": "S + SPACE drop through",
+		"zh": "S + 空格 从平台跳下"
 	},
 	"SIGN_RADIATION": {
-		"en": "Green = radiation. Q: cure (heals too if radiation is under half)"
+		"en": "Green = radiation. Q: cure (heals too if radiation is under half)",
+		"zh": "绿色=辐射。Q 用药剂（辐射不到一半时还能回血）"
 	},
 	"SIGN_SHOOT": {
-		"en": "K shoot   hold W or S to aim up or down"
+		"en": "K shoot   hold W or S to aim up or down",
+		"zh": "K 射击   按住 W 或 S 向上或向下瞄准"
 	},
 	"SIGN_HUSK": {
-		"en": "Husks burst when they die. Step back"
+		"en": "Husks burst when they die. Step back",
+		"zh": "尸壳死时会爆开。退后"
 	},
 	"SIGN_EXIT": {
-		"en": "Exit ahead. E to leave"
+		"en": "Exit ahead. E to leave",
+		"zh": "前方是出口。按 E 离开"
 	},
 	"GAME_TITLE": {
-		"en": "SIGNAL"
+		"en": "SIGNAL",
+		"zh": "信号"
 	},
 	"TITLE_CONTINUE": {
-		"en": "Continue"
+		"en": "Continue",
+		"zh": "继续游戏"
 	},
 	"TITLE_NEW": {
-		"en": "New game"
+		"en": "New game",
+		"zh": "新游戏"
 	},
 	"TITLE_NEW_CONFIRM": {
-		"en": "Overwrite save?"
+		"en": "Overwrite save?",
+		"zh": "覆盖存档？"
 	},
 	"TITLE_QUIT": {
-		"en": "Quit"
+		"en": "Quit",
+		"zh": "退出"
 	},
 	"PAUSE_TITLE": {
-		"en": "Paused"
+		"en": "Paused",
+		"zh": "暂停"
 	},
 	"PAUSE_RESUME": {
-		"en": "Resume"
+		"en": "Resume",
+		"zh": "继续"
 	},
 	"PAUSE_HAVEN": {
-		"en": "Return to Haven"
+		"en": "Return to Haven",
+		"zh": "返回避风港"
 	},
 	"PAUSE_TITLE_SCREEN": {
-		"en": "Quit to title"
+		"en": "Quit to title",
+		"zh": "回到标题"
 	},
 	"TITLE_SETTINGS": {
-		"en": "Settings"
+		"en": "Settings",
+		"zh": "设置"
 	},
 	"PAUSE_SETTINGS": {
-		"en": "Settings"
+		"en": "Settings",
+		"zh": "设置"
 	},
 	"SETTINGS_TITLE": {
-		"en": "Settings"
+		"en": "Settings",
+		"zh": "设置"
 	},
 	"SETTINGS_MASTER": {
-		"en": "Volume"
+		"en": "Volume",
+		"zh": "音量"
 	},
 	"SETTINGS_EFFECTS": {
-		"en": "Effects"
+		"en": "Effects",
+		"zh": "音效"
 	},
 	"SETTINGS_AMBIENCE": {
-		"en": "Ambience"
+		"en": "Ambience",
+		"zh": "环境音"
+	},
+	"SETTINGS_LANGUAGE": {
+		"en": "Language",
+		"zh": "语言"
+	},
+	"LANGUAGE_NAME": {
+		"en": "English",
+		"zh": "中文"
 	},
 	"SETTINGS_FULLSCREEN": {
-		"en": "Fullscreen"
+		"en": "Fullscreen",
+		"zh": "全屏"
 	},
 	"SETTINGS_ON": {
-		"en": "On"
+		"en": "On",
+		"zh": "开"
 	},
 	"SETTINGS_OFF": {
-		"en": "Off"
+		"en": "Off",
+		"zh": "关"
 	},
 	"SETTINGS_BACK": {
-		"en": "Back"
+		"en": "Back",
+		"zh": "返回"
 	},
 	"SETTINGS_HINT": {
-		"en": "A/D adjust   ESC back"
+		"en": "A/D adjust   ESC back",
+		"zh": "A/D 调整   ESC 返回"
 	},
 	"UI_HINT_PANEL": {
-		"en": "W/S choose   A/D scroll   E use   ESC close"
+		"en": "W/S choose   A/D scroll   E use   ESC close",
+		"zh": "W/S 选择   A/D 翻页   E 使用   ESC 关闭"
 	},
 	"UI_HINT_READER": {
-		"en": "W/S scroll   ESC back"
+		"en": "W/S scroll   ESC back",
+		"zh": "W/S 滚动   ESC 返回"
 	},
 	"UI_NOT_ENOUGH_FOOD": {
-		"en": "Not enough food."
+		"en": "Not enough food.",
+		"zh": "食物不够。"
 	},
 	"HAVEN_GATE": {
-		"en": "Gate"
+		"en": "Gate",
+		"zh": "大门"
 	},
 	"HAVEN_CLINIC": {
-		"en": "Clinic"
+		"en": "Clinic",
+		"zh": "诊所"
 	},
 	"HAVEN_WORKSHOP": {
-		"en": "Workshop"
+		"en": "Workshop",
+		"zh": "工坊"
 	},
 	"HAVEN_ARCHIVE": {
-		"en": "Archive"
+		"en": "Archive",
+		"zh": "档案室"
 	},
 	"HAVEN_RADIO": {
-		"en": "Radio room"
+		"en": "Radio room",
+		"zh": "无线电室"
 	},
 	"HAVEN_TALK": {
-		"en": "Talk"
+		"en": "Talk",
+		"zh": "交谈"
 	},
 	"CLINIC_TITLE": {
-		"en": "Clinic"
+		"en": "Clinic",
+		"zh": "诊所"
 	},
 	"CLINIC_TREATMENT": {
-		"en": "Treatment  (%d food)"
+		"en": "Treatment  (%d food)",
+		"zh": "治疗  （%d 食物）"
 	},
 	"CLINIC_CURE": {
-		"en": "Cure dose  (%d food)"
+		"en": "Cure dose  (%d food)",
+		"zh": "药剂  （%d 食物）"
 	},
 	"CLINIC_STOCK": {
-		"en": "Food %d    Cures %d/%d"
+		"en": "Food %d    Cures %d/%d",
+		"zh": "食物 %d    药剂 %d/%d"
 	},
 	"CLINIC_STATE": {
-		"en": "Health %d/%d    Radiation %d%%"
+		"en": "Health %d/%d    Radiation %d%%",
+		"zh": "生命 %d/%d    辐射 %d%%"
 	},
 	"CLINIC_TREATMENT_DESC": {
-		"en": "Restores full health and clears all radiation before your next run."
+		"en": "Restores full health and clears all radiation before your next run.",
+		"zh": "回满生命，并在下次出发前清除全部辐射。"
 	},
 	"CLINIC_CURE_DESC": {
-		"en": "One field dose. Clears radiation; under half a bar it also heals 1."
+		"en": "One field dose. Clears radiation; under half a bar it also heals 1.",
+		"zh": "一剂野外用药。清除辐射；辐射不到半格时还能回 1 点生命。"
 	},
 	"CLINIC_NOT_NEEDED": {
-		"en": "You are already healthy."
+		"en": "You are already healthy.",
+		"zh": "你现在很健康。"
 	},
 	"CLINIC_CURES_FULL": {
-		"en": "You can't carry more doses."
+		"en": "You can't carry more doses.",
+		"zh": "药剂已经带不下了。"
 	},
 	"WORKSHOP_TITLE": {
-		"en": "Workshop"
+		"en": "Workshop",
+		"zh": "工坊"
 	},
 	"WORKSHOP_STOCK": {
-		"en": "Devices %d"
+		"en": "Devices %d",
+		"zh": "器件 %d"
 	},
 	"WORKSHOP_NOW": {
-		"en": "Now: %s"
+		"en": "Now: %s",
+		"zh": "当前：%s"
 	},
 	"WORKSHOP_NEXT": {
-		"en": "Now: %s   Next: %s"
+		"en": "Now: %s   Next: %s",
+		"zh": "当前：%s   下一级：%s"
 	},
 	"WORKSHOP_COST": {
-		"en": "Cost: %d devices"
+		"en": "Cost: %d devices",
+		"zh": "花费：%d 器件"
 	},
 	"WORKSHOP_MAXED": {
-		"en": "Fully upgraded."
+		"en": "Fully upgraded.",
+		"zh": "已升到满级。"
 	},
 	"UPG_MELEE_NAME": {
-		"en": "Melee weapon"
+		"en": "Melee weapon",
+		"zh": "近战武器"
 	},
 	"UPG_MELEE_DESC": {
-		"en": "Pipe, then machete, then powered blade. Every hit deals +1 damage per tier."
+		"en": "Pipe, then machete, then powered blade. Every hit deals +1 damage per tier.",
+		"zh": "铁管、砍刀，再到动力刃。每升一级，每次命中伤害 +1。"
 	},
 	"UPG_HEALTH_NAME": {
-		"en": "Max health"
+		"en": "Max health",
+		"zh": "生命上限"
 	},
 	"UPG_HEALTH_DESC": {
-		"en": "One more health segment per tier."
+		"en": "One more health segment per tier.",
+		"zh": "每升一级多一格生命。"
 	},
 	"UPG_RAD_NAME": {
-		"en": "Rad shielding"
+		"en": "Rad shielding",
+		"zh": "防辐射衣"
 	},
 	"UPG_RAD_DESC": {
-		"en": "Lined clothing. Radiation fills the meter more slowly."
+		"en": "Lined clothing. Radiation fills the meter more slowly.",
+		"zh": "加了衬层的衣服。辐射条涨得更慢。"
 	},
 	"UPG_AMMO_NAME": {
-		"en": "Ammo pouch"
+		"en": "Ammo pouch",
+		"zh": "弹药袋"
 	},
 	"UPG_AMMO_DESC": {
-		"en": "Carry more bullets."
+		"en": "Carry more bullets.",
+		"zh": "能带更多子弹。"
 	},
 	"UPG_CURES_NAME": {
-		"en": "Medkit"
+		"en": "Medkit",
+		"zh": "急救包"
 	},
 	"UPG_CURES_DESC": {
-		"en": "Carry more cure doses."
+		"en": "Carry more cure doses.",
+		"zh": "能带更多药剂。"
 	},
 	"MELEE_TIER_0": {
-		"en": "Pipe"
+		"en": "Pipe",
+		"zh": "铁管"
 	},
 	"MELEE_TIER_1": {
-		"en": "Machete"
+		"en": "Machete",
+		"zh": "砍刀"
 	},
 	"MELEE_TIER_2": {
-		"en": "Powered blade"
+		"en": "Powered blade",
+		"zh": "动力刃"
 	},
 	"ARCHIVE_TITLE": {
-		"en": "Archive"
+		"en": "Archive",
+		"zh": "档案室"
 	},
 	"ARCHIVE_EMPTY": {
-		"en": "No documents yet. Search the levels for papers."
+		"en": "No documents yet. Search the levels for papers.",
+		"zh": "还没有文件。去各个关卡里找找纸页。"
 	},
 	"ARCHIVE_STORY": {
-		"en": "Story intel"
+		"en": "Story intel",
+		"zh": "剧情情报"
 	},
 	"ARCHIVE_HIDDEN": {
-		"en": "Hidden intel"
+		"en": "Hidden intel",
+		"zh": "隐藏情报"
 	},
 	"ARCHIVE_FOUND_IN": {
-		"en": "Found in %s"
+		"en": "Found in %s",
+		"zh": "发现于：%s"
 	},
 	"ARCHIVE_OPEN": {
-		"en": "E to read"
+		"en": "E to read",
+		"zh": "按 E 阅读"
 	},
 	"ARCHIVE_PROGRESS": {
-		"en": "%s: %d/%d found"
+		"en": "%s: %d/%d found",
+		"zh": "%s：已找到 %d/%d"
 	},
 	"MAP_TITLE": {
-		"en": "Routes"
+		"en": "Routes",
+		"zh": "路线"
 	},
 	"MAP_NOT_MAPPED": {
-		"en": "This route is not mapped yet."
+		"en": "This route is not mapped yet.",
+		"zh": "这条路线还没探明。"
 	},
 	"MAP_CLEARED": {
-		"en": "Cleared. Replay for missed intel and supplies."
+		"en": "Cleared. Replay for missed intel and supplies.",
+		"zh": "已肃清。可以重玩，补拿漏掉的情报和物资。"
 	},
 	"MAP_NEW": {
-		"en": "Unexplored."
+		"en": "Unexplored.",
+		"zh": "未探索。"
 	},
 	"MAP_GO": {
-		"en": "E to head out"
+		"en": "E to head out",
+		"zh": "按 E 出发"
 	},
 	"ACT_1": {
-		"en": "Act 1"
+		"en": "Act 1",
+		"zh": "第一幕"
 	},
 	"ACT_2": {
-		"en": "Act 2"
+		"en": "Act 2",
+		"zh": "第二幕"
 	},
 	"ACT_3": {
-		"en": "Act 3"
+		"en": "Act 3",
+		"zh": "第三幕"
 	},
 	"LEVEL_01_NAME": {
-		"en": "Outer Wall"
+		"en": "Outer Wall",
+		"zh": "外墙"
 	},
 	"LEVEL_02_NAME": {
-		"en": "Ash Suburbs"
+		"en": "Ash Suburbs",
+		"zh": "灰烬郊区"
 	},
 	"LEVEL_03_NAME": {
-		"en": "Collapsed Highway"
+		"en": "Collapsed Highway",
+		"zh": "坍塌高速"
 	},
 	"LEVEL_04_NAME": {
-		"en": "Metro Tunnels"
+		"en": "Metro Tunnels",
+		"zh": "地铁隧道"
 	},
 	"LEVEL_05_NAME": {
-		"en": "Irradiated Factory"
+		"en": "Irradiated Factory",
+		"zh": "辐射工厂"
 	},
 	"LEVEL_06_NAME": {
-		"en": "Flooded Docks"
+		"en": "Flooded Docks",
+		"zh": "水淹码头"
 	},
 	"LEVEL_07_NAME": {
-		"en": "Military Archive"
+		"en": "Military Archive",
+		"zh": "军事档案馆"
 	},
 	"LEVEL_08_NAME": {
-		"en": "Kiln Outpost"
+		"en": "Kiln Outpost",
+		"zh": "窑帮前哨"
 	},
 	"LEVEL_09_NAME": {
-		"en": "The Dead Zone"
+		"en": "The Dead Zone",
+		"zh": "死区"
 	},
 	"LEVEL_10_NAME": {
-		"en": "Relay Tower"
+		"en": "Relay Tower",
+		"zh": "中继塔"
 	},
 	"RADIO_ACT_1": {
-		"en": "An empty room. Someday, maybe."
+		"en": "An empty room. Someday, maybe.",
+		"zh": "空荡荡的房间。也许将来会有用。"
 	},
 	"RADIO_ACT_2": {
-		"en": "A bench of salvaged parts. The mechanic hums while he works."
+		"en": "A bench of salvaged parts. The mechanic hums while he works.",
+		"zh": "一张摆满拆来零件的工作台。机修工一边干活一边哼着歌。"
 	},
 	"RADIO_ACT_3": {
-		"en": "The transmitter hums. It waits for a tower."
+		"en": "The transmitter hums. It waits for a tower.",
+		"zh": "发射机嗡嗡作响。它在等一座塔。"
 	},
 	"TOAST_INTEL_FOUND": {
-		"en": "Intel found: %s"
+		"en": "Intel found: %s",
+		"zh": "找到情报：%s"
 	},
 	"TOAST_CURES_FULL": {
-		"en": "Cure doses full"
+		"en": "Cure doses full",
+		"zh": "药剂已满"
 	},
 	"TOAST_TREATED": {
-		"en": "Treated: full health"
+		"en": "Treated: full health",
+		"zh": "治疗完成：生命全满"
 	},
 	"TOAST_CURE_BOUGHT": {
-		"en": "Cure dose ready"
+		"en": "Cure dose ready",
+		"zh": "药剂备好了"
 	},
 	"TOAST_UPGRADED": {
-		"en": "Upgraded: %s"
+		"en": "Upgraded: %s",
+		"zh": "已升级：%s"
 	},
 	"NPC_GUARD_0": {
-		"en": "Outer Wall first. The rats nest in the ruins past the gate."
+		"en": "Outer Wall first. The rats nest in the ruins past the gate.",
+		"zh": "先去外墙。大门外的废墟里全是老鼠窝。"
 	},
 	"NPC_GUARD_1": {
-		"en": "You came back. Most don't, the first time."
+		"en": "You came back. Most don't, the first time.",
+		"zh": "你回来了。第一次出去的人，大多回不来。"
 	},
 	"NPC_MEDIC_0": {
-		"en": "Bring food and I'll trade you doses. Radiation won't wait."
+		"en": "Bring food and I'll trade you doses. Radiation won't wait.",
+		"zh": "拿食物来，我跟你换药剂。辐射可不等人。"
 	},
 	"NPC_MEDIC_1": {
-		"en": "Sit. Let me check the count on you."
+		"en": "Sit. Let me check the count on you.",
+		"zh": "坐下。我看看你身上的读数。"
 	},
 	"NPC_MECHANIC_0": {
-		"en": "Devices. Boards, wires, anything with a chip. I'll make it worth it."
+		"en": "Devices. Boards, wires, anything with a chip. I'll make it worth it.",
+		"zh": "器件。电路板、电线，带芯片的都行。我不会让你吃亏。"
 	},
 	"NPC_MECHANIC_1": {
-		"en": "That pipe won't last. Bring parts and I'll forge you a blade."
+		"en": "That pipe won't last. Bring parts and I'll forge you a blade.",
+		"zh": "那根铁管撑不了多久。拿零件来，我给你打把刀。"
 	},
 	"DOC_L01_LOG_TITLE": {
-		"en": "A scavenger's last log"
+		"en": "A scavenger's last log",
+		"zh": "一个拾荒者的最后日志"
 	},
 	"DOC_L01_LOG_BODY": {
-		"en": "Day 12 outside. Water filter cracked. Rats in the old post office, more than last week.\n\nFound a cellar under the wall that the ash hasn't touched. Cans. A radio, dead. Someone wrote on the wall down there: RELAY 7 STILL STANDING. No idea what that means.\n\nThe counter clicks faster near the east culvert. I'll go round.\n\nIf you find this, I didn't make it back. Take the cans to Haven. Tell them the wall is crumbling at the north stair."
+		"en": "Day 12 outside. Water filter cracked. Rats in the old post office, more than last week.\n\nFound a cellar under the wall that the ash hasn't touched. Cans. A radio, dead. Someone wrote on the wall down there: RELAY 7 STILL STANDING. No idea what that means.\n\nThe counter clicks faster near the east culvert. I'll go round.\n\nIf you find this, I didn't make it back. Take the cans to Haven. Tell them the wall is crumbling at the north stair.",
+		"zh": "出来第 12 天。滤水器裂了。老邮局里的老鼠比上周还多。\n\n在墙下找到一个没被灰烬碰过的地窖。有罐头。有台收音机，坏的。有人在下面的墙上写着：7 号中继塔还立着。不知道是什么意思。\n\n东边涵洞附近，计数器咔哒得更快了。我绕过去。\n\n要是你找到了这个，说明我没能回去。把罐头带回避风港。告诉他们，北边楼梯那段墙快塌了。"
 	},
 	"DOC_L01_LETTER_TITLE": {
-		"en": "Letter with no address"
+		"en": "Letter with no address",
+		"zh": "没写地址的信"
 	},
 	"DOC_L01_LETTER_BODY": {
-		"en": "Mira,\n\nThey say the sirens are a drill. Your father doesn't believe it, so we're going down to the shelter tonight with the neighbours.\n\nIf the phones come back, call. If they don't, I'll leave word at the wall. I always leave word.\n\nYour loving mother"
+		"en": "Mira,\n\nThey say the sirens are a drill. Your father doesn't believe it, so we're going down to the shelter tonight with the neighbours.\n\nIf the phones come back, call. If they don't, I'll leave word at the wall. I always leave word.\n\nYour loving mother",
+		"zh": "米拉：\n\n他们说警报只是演习。你爸不信，所以今晚我们跟邻居一起去防空洞。\n\n电话要是通了，就打过来。要是不通，我会在墙上给你留话。我一直都会留话的。\n\n爱你的妈妈"
 	},
 	"EXIT_PROMPT": {
-		"en": "Head back to Haven"
+		"en": "Head back to Haven",
+		"zh": "回避风港"
 	},
 	"SIGN_HOUND": {
-		"en": "Hounds glow, then charge. Dodge through, hit them while they pant"
+		"en": "Hounds glow, then charge. Dodge through, hit them while they pant",
+		"zh": "猎犬发光后会冲锋。翻滚穿过，趁它喘气时打"
 	},
 	"SIGN_CURE_FIELD": {
-		"en": "Q uses a cure dose. Under half a bar it heals 1 too"
+		"en": "Q uses a cure dose. Under half a bar it heals 1 too",
+		"zh": "Q 用一剂药。辐射不到半格时还回 1 点血"
 	},
 	"SIGN_SPITTER": {
-		"en": "Spitters lob acid from range. Close in and strike"
+		"en": "Spitters lob acid from range. Close in and strike",
+		"zh": "喷吐者会远程吐酸。贴近了打"
 	},
 	"SIGN_CLIMB": {
-		"en": "Climb the girders. Watch for falling concrete"
+		"en": "Climb the girders. Watch for falling concrete",
+		"zh": "顺着钢梁往上爬。小心掉落的水泥块"
 	},
 	"SIGN_SPAN": {
-		"en": "The span is breaking up. Keep moving"
+		"en": "The span is breaking up. Keep moving",
+		"zh": "桥面正在断裂。别停下"
 	},
 	"SIGN_DARK": {
-		"en": "Dark ahead. E switches on work lamps"
+		"en": "Dark ahead. E switches on work lamps",
+		"zh": "前面很黑。按 E 打开工作灯"
 	},
 	"SIGN_CRAWLER": {
-		"en": "Falling dust means a crawler above. W + K shoots up"
+		"en": "Falling dust means a crawler above. W + K shoots up",
+		"zh": "落灰说明头顶有爬行者。W + K 向上射击"
 	},
 	"SIGN_WATER": {
-		"en": "The water glows. Stay on the floats"
+		"en": "The water glows. Stay on the floats",
+		"zh": "水在发光。待在浮台上"
 	},
 	"LAMP_SWITCH": {
-		"en": "Switch on"
+		"en": "Switch on",
+		"zh": "打开"
 	},
 	"BOSS_BROOD_MOTHER": {
-		"en": "Brood Mother"
+		"en": "Brood Mother",
+		"zh": "巢母"
 	},
 	"HUD_BOSS_DOWN": {
-		"en": "THE BROOD IS BROKEN"
+		"en": "THE BROOD IS BROKEN",
+		"zh": "鼠巢已破"
 	},
 	"DOC_L02_LETTERS_TITLE": {
-		"en": "Letters to Mira"
+		"en": "Letters to Mira",
+		"zh": "写给米拉的信"
 	},
 	"DOC_L02_LETTERS_BODY": {
-		"en": "Mira,\n\nThe shelter flooded on the fourth night, so the soldiers moved us to the metro. Linden Street station. It is warm down here and there is a water tank.\n\nThey say the trains will run again when the power comes back. Your father laughs at that, but he helps them anyway.\n\nIf you come looking, follow the line east from the old ring road. Ask for the Linden families. I'll leave word.\n\n- Mum\n\n(A second sheet, in another hand:)\nSoldiers loading crates onto trucks at the highway. They won't say where to. One crate had a lightning bolt painted on it."
+		"en": "Mira,\n\nThe shelter flooded on the fourth night, so the soldiers moved us to the metro. Linden Street station. It is warm down here and there is a water tank.\n\nThey say the trains will run again when the power comes back. Your father laughs at that, but he helps them anyway.\n\nIf you come looking, follow the line east from the old ring road. Ask for the Linden families. I'll leave word.\n\n- Mum\n\n(A second sheet, in another hand:)\nSoldiers loading crates onto trucks at the highway. They won't say where to. One crate had a lightning bolt painted on it.",
+		"zh": "米拉：\n\n第四天夜里防空洞进了水，士兵把我们转移到了地铁。林登街站。下面很暖和，还有个水箱。\n\n他们说等电来了，列车就会重新开。你爸听了直笑，可他还是在帮他们干活。\n\n你要是来找我们，就从老环路沿着线路往东走。打听林登街的那几家人。我会留话的。\n\n—— 妈妈\n\n（第二页，换了一种笔迹：）\n士兵们在高速上往卡车里装箱子。不肯说要运去哪儿。有一个箱子上漆着一道闪电。"
 	},
 	"DOC_L02_DIARY_TITLE": {
-		"en": "Garden diary"
+		"en": "Garden diary",
+		"zh": "菜园日记"
 	},
 	"DOC_L02_DIARY_BODY": {
-		"en": "Day 31. Beans came up grey. Ate them anyway.\nDay 36. The dog next door glows at night now. It doesn't bark any more. It just watches.\nDay 40. Rain like ink. Covered the beds with the car tarp.\nDay 44. The dog took the Hallorans' hens. Moving the seedlings into the cellar.\nDay 51. Last entry, I think. The pack is under the window."
+		"en": "Day 31. Beans came up grey. Ate them anyway.\nDay 36. The dog next door glows at night now. It doesn't bark any more. It just watches.\nDay 40. Rain like ink. Covered the beds with the car tarp.\nDay 44. The dog took the Hallorans' hens. Moving the seedlings into the cellar.\nDay 51. Last entry, I think. The pack is under the window.",
+		"zh": "第 31 天。豆子长出来是灰色的。还是吃了。\n第 36 天。隔壁的狗现在夜里会发光。它不再叫了，只是盯着看。\n第 40 天。下的雨像墨水。用车篷布盖住了菜畦。\n第 44 天。那条狗叼走了哈洛兰家的母鸡。把幼苗搬进地窖。\n第 51 天。大概是最后一篇了。狗群就在窗户底下。"
 	},
 	"DOC_L03_MANIFEST_TITLE": {
-		"en": "Convoy manifest"
+		"en": "Convoy manifest",
+		"zh": "车队清单"
 	},
 	"DOC_L03_MANIFEST_BODY": {
-		"en": "3RD SIGNAL BATTALION - ROAD CONVOY C-14\nPRIORITY: URGENT\n\nVEHICLE 2: relay valves (spare), 40 crates\nVEHICLE 3: field transmitter kits, 6\nVEHICLE 4: cipher cards, sealed\nVEHICLE 5: rations, water, medical\n\nROUTE: ring road - Linden Street metro depot (store) - RELAY 7 (maintenance crew)\n\nNOTE: Relays 5 and 6 report no power. Relay 7 on reserve batteries. Network must not fall below three towers.\n\n(Handwritten:) Bridge out at junction 9. Unloading at the depot. God help us."
+		"en": "3RD SIGNAL BATTALION - ROAD CONVOY C-14\nPRIORITY: URGENT\n\nVEHICLE 2: relay valves (spare), 40 crates\nVEHICLE 3: field transmitter kits, 6\nVEHICLE 4: cipher cards, sealed\nVEHICLE 5: rations, water, medical\n\nROUTE: ring road - Linden Street metro depot (store) - RELAY 7 (maintenance crew)\n\nNOTE: Relays 5 and 6 report no power. Relay 7 on reserve batteries. Network must not fall below three towers.\n\n(Handwritten:) Bridge out at junction 9. Unloading at the depot. God help us.",
+		"zh": "第三通信营 - 公路车队 C-14\n优先级：紧急\n\n2 号车：中继电子管（备件），40 箱\n3 号车：野战发射机套件，6 套\n4 号车：密码卡，已封存\n5 号车：口粮、饮水、药品\n\n路线：环路 - 林登街地铁车库（入库）- 7 号中继塔（维护组）\n\n备注：5 号和 6 号中继塔报告断电。7 号靠备用电池运行。网络不得少于三座塔。\n\n（手写：）9 号路口的桥断了。在车库卸货。愿上帝保佑我们。"
 	},
 	"DOC_L03_NOTE_TITLE": {
-		"en": "Note on a dashboard"
+		"en": "Note on a dashboard",
+		"zh": "仪表盘上的字条"
 	},
 	"DOC_L03_NOTE_BODY": {
-		"en": "Nine hours in this jam. Nobody moves. The radio keeps playing the same tone.\n\nThe flash was behind us, to the west. The kids are asleep in the back. I told them it was lightning.\n\nIf the road opens I'm taking the coast route north. Someone at the depot said there are lights up north. A city with power.\n\nThat can't be true. But I'd like it to be."
+		"en": "Nine hours in this jam. Nobody moves. The radio keeps playing the same tone.\n\nThe flash was behind us, to the west. The kids are asleep in the back. I told them it was lightning.\n\nIf the road opens I'm taking the coast route north. Someone at the depot said there are lights up north. A city with power.\n\nThat can't be true. But I'd like it to be.",
+		"zh": "在这儿堵了九个小时。谁也动不了。收音机一直放着同一个音。\n\n闪光是在我们身后，西边。孩子们在后座睡着了。我跟他们说那是闪电。\n\n要是路通了，我就走海岸线往北。车库那边有人说北方有灯光。一座有电的城市。\n\n不可能是真的。可我希望它是。"
 	},
 	"DOC_L04_MAP_TITLE": {
-		"en": "Map fragment: the relay line"
+		"en": "Map fragment: the relay line",
+		"zh": "地图残片：中继线路"
 	},
 	"DOC_L04_MAP_BODY": {
-		"en": "A torn sheet from a signals map, pinned up in the depot office above the nest.\n\nThree towers are circled in red and joined by a dotted line: RELAY 5, RELAY 6, RELAY 7. Roads and rivers run off the torn edge toward the north and east.\n\nBeside the last circle, in pencil: 'still standing?'\n\nThe rest of the map is missing. If the towers were linked, maybe they still can be."
+		"en": "A torn sheet from a signals map, pinned up in the depot office above the nest.\n\nThree towers are circled in red and joined by a dotted line: RELAY 5, RELAY 6, RELAY 7. Roads and rivers run off the torn edge toward the north and east.\n\nBeside the last circle, in pencil: 'still standing?'\n\nThe rest of the map is missing. If the towers were linked, maybe they still can be.",
+		"zh": "一张撕下来的通信地图，钉在鼠巢上方的车库办公室墙上。\n\n三座塔用红笔圈了出来，由一条虚线连着：5 号中继塔、6 号中继塔、7 号中继塔。公路和河流延伸到撕破的边缘外，伸向北方和东方。\n\n最后一个圈旁边，有铅笔写的字：「还立着吗？」\n\n地图的其余部分不见了。如果这些塔曾经连在一起，也许现在还能连起来。"
 	},
 	"DOC_L04_LOG_TITLE": {
-		"en": "Station master's log"
+		"en": "Station master's log",
+		"zh": "站长日志"
 	},
 	"DOC_L04_LOG_BODY": {
-		"en": "Day 9. The soldiers took the transmitter kits and left north with the Linden families. We stay with the depot stores.\nDay 30. Rats in the lower tunnel. Big ones. Sealed the east door.\nDay 52. Something under the platform. The walls shake at night.\nDay 60. The east door is open. It was opened from the other side.\nDay 61. Going up the shaft to the office. Leaving the map where someone will find it."
+		"en": "Day 9. The soldiers took the transmitter kits and left north with the Linden families. We stay with the depot stores.\nDay 30. Rats in the lower tunnel. Big ones. Sealed the east door.\nDay 52. Something under the platform. The walls shake at night.\nDay 60. The east door is open. It was opened from the other side.\nDay 61. Going up the shaft to the office. Leaving the map where someone will find it.",
+		"zh": "第 9 天。士兵带着发射机套件，跟林登街的几家人一起往北走了。我们留下来看着车库的物资。\n第 30 天。下层隧道里有老鼠。很大的那种。封死了东门。\n第 52 天。站台底下有东西。夜里墙在震。\n第 60 天。东门开了。是从另一边打开的。\n第 61 天。顺着竖井上办公室去。把地图留在有人能找到的地方。"
 	},
 	"NPC_GUARD_2": {
-		"en": "Suburbs clear? Then the highway. Watch the sky up there: things fall."
+		"en": "Suburbs clear? Then the highway. Watch the sky up there: things fall.",
+		"zh": "郊区清干净了？那就去高速。小心头顶：上面会掉东西。"
 	},
 	"NPC_GUARD_3": {
-		"en": "Metro's past the highway. Nobody's gone down there in years."
+		"en": "Metro's past the highway. Nobody's gone down there in years.",
+		"zh": "地铁在高速那头。好多年没人下去过了。"
 	},
 	"NPC_GUARD_4": {
-		"en": "You killed the queen? The rats will scatter for a season. Good work."
+		"en": "You killed the queen? The rats will scatter for a season. Good work.",
+		"zh": "你把鼠后杀了？老鼠能散上一季。干得好。"
 	},
 	"NPC_MEDIC_2": {
-		"en": "Those hounds bite deep. Dose early: under half a bar the cure heals you too."
+		"en": "Those hounds bite deep. Dose early: under half a bar the cure heals you too.",
+		"zh": "那些猎犬咬得深。早点用药：辐射不到半格时，药剂还能回血。"
 	},
 	"NPC_MEDIC_3": {
-		"en": "The tunnels flood, and the water down there glows. Bring doses."
+		"en": "The tunnels flood, and the water down there glows. Bring doses.",
+		"zh": "隧道会淹水，下面的水还会发光。多带点药剂。"
 	},
 	"NPC_MEDIC_4": {
-		"en": "Sit. Whatever you found down there can wait a night."
+		"en": "Sit. Whatever you found down there can wait a night.",
+		"zh": "坐下。不管你在下面找到了什么，都可以等一晚再说。"
 	},
 	"NPC_MECHANIC_2": {
-		"en": "Hound teeth won't buy you much. Bring me boards and chips."
+		"en": "Hound teeth won't buy you much. Bring me boards and chips.",
+		"zh": "猎犬的牙换不了多少东西。给我拿电路板和芯片来。"
 	},
 	"NPC_MECHANIC_3": {
-		"en": "A relay valve? From a military convoy? Keep it. Keep all of it."
+		"en": "A relay valve? From a military convoy? Keep it. Keep all of it.",
+		"zh": "中继电子管？军方车队上的？留着。全都留着。"
 	},
 	"NPC_MECHANIC_4": {
-		"en": "Three towers on one line. If one still stands, I could build a radio to reach it."
+		"en": "Three towers on one line. If one still stands, I could build a radio to reach it.",
+		"zh": "一条线上的三座塔。只要还有一座立着，我就能造台无线电联络上它。"
 	},
 	"WORKSHOP_AMMO": {
-		"en": "Make ammo  (%d dev)"
+		"en": "Make ammo  (%d dev)",
+		"zh": "制作弹药  （%d 器件）"
 	},
 	"WORKSHOP_AMMO_NAME": {
-		"en": "Hand-loaded ammo"
+		"en": "Hand-loaded ammo",
+		"zh": "手工装填弹药"
 	},
 	"WORKSHOP_AMMO_DESC": {
-		"en": "Strip parts for powder and casings: %d rounds per batch."
+		"en": "Strip parts for powder and casings: %d rounds per batch.",
+		"zh": "拆零件取火药和弹壳：每批 %d 发。"
 	},
 	"WORKSHOP_AMMO_STOCK": {
-		"en": "Ammo %d/%d"
+		"en": "Ammo %d/%d",
+		"zh": "弹药 %d/%d"
 	},
 	"WORKSHOP_AMMO_FULL": {
-		"en": "You can't carry more ammo."
+		"en": "You can't carry more ammo.",
+		"zh": "弹药已经带不下了。"
 	},
 	"TOAST_AMMO_MADE": {
-		"en": "+%d ammo"
+		"en": "+%d ammo",
+		"zh": "+%d 弹药"
 	},
 	"WEAPON_PISTOL": {
-		"en": "Pistol"
+		"en": "Pistol",
+		"zh": "手枪"
 	},
 	"WEAPON_SHOTGUN": {
-		"en": "Shotgun"
+		"en": "Shotgun",
+		"zh": "霰弹枪"
 	},
 	"WEAPON_RIFLE": {
-		"en": "Rifle"
+		"en": "Rifle",
+		"zh": "步枪"
 	},
 	"TOAST_WEAPON_FOUND": {
-		"en": "New gun: %s   L switches guns"
+		"en": "New gun: %s   L switches guns",
+		"zh": "新枪：%s   L 切换枪械"
 	},
 	"UPG_GUN_NAME": {
-		"en": "Gun sights"
+		"en": "Gun sights",
+		"zh": "枪械瞄具"
 	},
 	"UPG_GUN_DESC": {
-		"en": "Filed sights and better powder: every bullet deals +1 damage."
+		"en": "Filed sights and better powder: every bullet deals +1 damage.",
+		"zh": "锉过的瞄具，更好的火药：每发子弹伤害 +1。"
 	},
 	"SIGN_SHOTGUN": {
-		"en": "Shotgun: 3 pellets, 2 ammo a shot. Best up close"
+		"en": "Shotgun: 3 pellets, 2 ammo a shot. Best up close",
+		"zh": "霰弹枪：3 颗弹丸，每发耗 2 弹药。近距离最强"
 	},
 	"SIGN_RIFLE": {
-		"en": "Rifle: 3 damage a shot, long range"
+		"en": "Rifle: 3 damage a shot, long range",
+		"zh": "步枪：每发 3 点伤害，射程远"
 	},
 	"BOSS_LEVIATHAN": {
-		"en": "Leviathan Crane"
+		"en": "Leviathan Crane",
+		"zh": "利维坦起重机"
 	},
 	"BOSS_KILN_CAPTAIN": {
-		"en": "Kiln Captain"
+		"en": "Kiln Captain",
+		"zh": "窑帮队长"
 	},
 	"BOSS_KILN_WARLORD": {
-		"en": "Kiln Warlord"
+		"en": "Kiln Warlord",
+		"zh": "窑帮军阀"
 	},
 	"HUD_BOSS_DOWN_LEVIATHAN": {
-		"en": "THE CRANE FALLS SILENT"
+		"en": "THE CRANE FALLS SILENT",
+		"zh": "起重机归于沉寂"
 	},
 	"HUD_BOSS_DOWN_KILN_CAPTAIN": {
-		"en": "THE OUTPOST IS BROKEN"
+		"en": "THE OUTPOST IS BROKEN",
+		"zh": "前哨已破"
 	},
 	"HUD_BOSS_DOWN_KILN_WARLORD": {
-		"en": "THE TOWER IS YOURS"
+		"en": "THE TOWER IS YOURS",
+		"zh": "铁塔归你了"
 	},
 	"SIGN_CONVEYOR": {
-		"en": "Belts carry you. Presses slam when their lamp flashes"
+		"en": "Belts carry you. Presses slam when their lamp flashes",
+		"zh": "传送带会带着你走。冲压机亮灯就会砸下"
 	},
 	"SIGN_RAIDER": {
-		"en": "Kiln raiders. Melee is risky: they hit back hard"
+		"en": "Kiln raiders. Melee is risky: they hit back hard",
+		"zh": "窑帮掠夺者。近战有风险：他们回击很狠"
 	},
 	"SIGN_RIFLEMAN": {
-		"en": "Red laser = a burst is coming. Roll through or jump"
+		"en": "Red laser = a burst is coming. Roll through or jump",
+		"zh": "红色激光=要开火了。翻滚穿过或跳开"
 	},
 	"SIGN_ALARM": {
-		"en": "Reactor hall. Grab what you came for and run"
+		"en": "Reactor hall. Grab what you came for and run",
+		"zh": "反应堆大厅。拿到东西就跑"
 	},
 	"SIGN_TIDE": {
-		"en": "The water rises and falls. Wait it out on high ground"
+		"en": "The water rises and falls. Wait it out on high ground",
+		"zh": "水位会涨会落。到高处等着"
 	},
 	"SIGN_SHIELD": {
-		"en": "Shields block from the front. Jump over, hit the back"
+		"en": "Shields block from the front. Jump over, hit the back",
+		"zh": "盾牌挡正面。跳过去，打背后"
 	},
 	"SIGN_DOOR": {
-		"en": "Locked doors take devices. E at a door to unlock"
+		"en": "Locked doors take devices. E at a door to unlock",
+		"zh": "锁着的门要花器件。在门前按 E 开锁"
 	},
 	"SIGN_GRENADE": {
-		"en": "Grenades blink before they blow. Keep moving"
+		"en": "Grenades blink before they blow. Keep moving",
+		"zh": "手雷爆炸前会闪。别停下"
 	},
 	"SIGN_DRONE": {
-		"en": "Drone beams irradiate you and call in riflemen. Shoot them down"
+		"en": "Drone beams irradiate you and call in riflemen. Shoot them down",
+		"zh": "无人机光束带辐射，还会叫来步枪兵。打下来"
 	},
 	"SIGN_CRANE": {
-		"en": "Something nests in the big crane. The tide comes and goes"
+		"en": "Something nests in the big crane. The tide comes and goes",
+		"zh": "大起重机上有东西筑巢。潮水来来去去"
 	},
 	"SIGN_CAPTAIN": {
-		"en": "Outpost command ahead. Bring ammo"
+		"en": "Outpost command ahead. Bring ammo",
+		"zh": "前面是前哨指挥所。带足弹药"
 	},
 	"DOOR_PROMPT": {
-		"en": "Unlock (%d dev)"
+		"en": "Unlock (%d dev)",
+		"zh": "开锁（%d 器件）"
 	},
 	"TOAST_DOOR_LOCKED": {
-		"en": "Not enough devices (%d needed)"
+		"en": "Not enough devices (%d needed)",
+		"zh": "器件不够（需要 %d）"
 	},
 	"TOAST_DOOR_OPEN": {
-		"en": "Door unlocked"
+		"en": "Door unlocked",
+		"zh": "门已打开"
 	},
 	"TOAST_REACTOR_ALARM": {
-		"en": "REACTOR ALARM - get out before it floods!"
+		"en": "REACTOR ALARM - get out before it floods!",
+		"zh": "反应堆警报 - 趁水还没淹上来，快出去！"
 	},
 	"DOC_L05_ORDERS_TITLE": {
-		"en": "Kiln field orders"
+		"en": "Kiln field orders",
+		"zh": "窑帮作战命令"
 	},
 	"DOC_L05_ORDERS_BODY": {
-		"en": "Found on a dead raider, folded inside his glove.\n\nBY ORDER OF THE WARLORD\nSquad 4 to the old power plant.\nStrip: relay valves, quartz crystals, copper coil, anything stamped SIGNAL CORPS.\nTower drawings to be brought to the Warlord unread. Readers lose the eyes.\nAny scavenger carrying the same: kill and search.\n\nThe Kiln is hunting the same tech we are. They know about the relays."
+		"en": "Found on a dead raider, folded inside his glove.\n\nBY ORDER OF THE WARLORD\nSquad 4 to the old power plant.\nStrip: relay valves, quartz crystals, copper coil, anything stamped SIGNAL CORPS.\nTower drawings to be brought to the Warlord unread. Readers lose the eyes.\nAny scavenger carrying the same: kill and search.\n\nThe Kiln is hunting the same tech we are. They know about the relays.",
+		"zh": "从一个死掉的掠夺者身上找到的，叠好塞在他的手套里。\n\n奉军阀之命\n第 4 小队前往旧发电厂。\n拆取：中继电子管、石英晶体、铜线圈，以及一切印有「通信兵团」的东西。\n铁塔图纸须原封交给军阀，不得阅读。看过的人挖掉眼睛。\n凡是带着这些东西的拾荒者：杀掉，搜身。\n\n窑帮也在找我们要找的东西。他们知道中继塔的事。"
 	},
 	"DOC_L05_SHIFT_TITLE": {
-		"en": "Reactor shift log"
+		"en": "Reactor shift log",
+		"zh": "反应堆值班日志"
 	},
 	"DOC_L05_SHIFT_BODY": {
-		"en": "0412  Grid order from the capital: full output, all lines.\n0430  Signal relays switched to military band. Civilian traffic cut.\n0517  Sirens in the city. Lost contact with the capital.\n0518  Lost contact with everyone.\n0520  Manual scram. Coolant pumps on backup.\n0600  Sending the day shift home. Told them the sky was only dust.\n\nI'm staying with the pumps. Someone has to."
+		"en": "0412  Grid order from the capital: full output, all lines.\n0430  Signal relays switched to military band. Civilian traffic cut.\n0517  Sirens in the city. Lost contact with the capital.\n0518  Lost contact with everyone.\n0520  Manual scram. Coolant pumps on backup.\n0600  Sending the day shift home. Told them the sky was only dust.\n\nI'm staying with the pumps. Someone has to.",
+		"zh": "0412  首都下达电网指令：全功率输出，所有线路。\n0430  通信中继切换到军用频段。民用通信切断。\n0517  城里拉响警报。与首都失去联系。\n0518  与所有人失去联系。\n0520  手动紧急停堆。冷却泵切换到备用电源。\n0600  让白班的人回家。跟他们说天上只是灰尘。\n\n我留下来守着泵。总得有人留下。"
 	},
 	"DOC_L06_RADIO_TITLE": {
-		"en": "Ship's radio log"
+		"en": "Ship's radio log",
+		"zh": "船上无线电日志"
 	},
 	"DOC_L06_RADIO_BODY": {
-		"en": "MV ARDEN - RADIO ROOM LOG\n\nDay 3 after. All bands dead except one. A carrier from the north, faint, every night at the same hour.\nDay 7. Got words through the noise: '...NORTHLIGHT... power... receiving... anyone...'\nDay 9. They can hear. They can't answer: no transmitter route. Their signal bounced off RELAY 7.\nDay 14. Fuel gone. Crew going ashore.\n\nIf the relay is ever fixed, they will hear you. Tune to 4.1. Wait for the hour."
+		"en": "MV ARDEN - RADIO ROOM LOG\n\nDay 3 after. All bands dead except one. A carrier from the north, faint, every night at the same hour.\nDay 7. Got words through the noise: '...NORTHLIGHT... power... receiving... anyone...'\nDay 9. They can hear. They can't answer: no transmitter route. Their signal bounced off RELAY 7.\nDay 14. Fuel gone. Crew going ashore.\n\nIf the relay is ever fixed, they will hear you. Tune to 4.1. Wait for the hour.",
+		"zh": "阿登号货轮 - 无线电室日志\n\n事发后第 3 天。所有频段都死了，只剩一个。北方来的一个载波，很弱，每晚同一时刻出现。\n第 7 天。从噪音里听出几个词：「……北光……电力……接收……有人吗……」\n第 9 天。他们能听见。却没法回话：没有发射线路。他们的信号是经 7 号中继塔反射过来的。\n第 14 天。燃料用完了。船员上岸。\n\n要是中继塔哪天修好了，他们就能听见你。调到 4.1。等那个时刻。"
 	},
 	"DOC_L06_LETTER_TITLE": {
-		"en": "Dock worker's letter"
+		"en": "Dock worker's letter",
+		"zh": "码头工人的信"
 	},
 	"DOC_L06_LETTER_BODY": {
-		"en": "Nell,\n\nThe water came in over the quay this morning and went out again by noon, like the sea is breathing. The cranes groan all night. Something lives up in the big one now. We hear it moving.\n\nI'm sending this with the last boat. Don't wait for me at the bridge. Go to the hills, go north if you can. They say the lights are still on up there.\n\nTom"
+		"en": "Nell,\n\nThe water came in over the quay this morning and went out again by noon, like the sea is breathing. The cranes groan all night. Something lives up in the big one now. We hear it moving.\n\nI'm sending this with the last boat. Don't wait for me at the bridge. Go to the hills, go north if you can. They say the lights are still on up there.\n\nTom",
+		"zh": "内尔：\n\n今天早上水漫过了码头，到中午又退了下去，像大海在呼吸。起重机整夜都在呻吟。现在那台最大的上面住着什么东西。我们能听见它在动。\n\n这封信让最后一班船捎去。别在桥头等我了。去山里，能往北就往北。都说那边的灯还亮着。\n\n汤姆"
 	},
 	"DOC_L07_PLANS_TITLE": {
-		"en": "Map fragment: Northlight"
+		"en": "Map fragment: Northlight",
+		"zh": "地图残片：北光城"
 	},
 	"DOC_L07_PLANS_BODY": {
-		"en": "The second half of the signals map, filed in the archive under RELAY NETWORK - NORTH SECTOR.\n\nThe dotted line runs on from RELAY 7, over the crater, to a city marked with a star: NORTHLIGHT.\n\nA stamp: 'Relay 7 is the last link. If 7 transmits, Northlight receives.'\n\nThe two fragments fit together. The route is complete."
+		"en": "The second half of the signals map, filed in the archive under RELAY NETWORK - NORTH SECTOR.\n\nThe dotted line runs on from RELAY 7, over the crater, to a city marked with a star: NORTHLIGHT.\n\nA stamp: 'Relay 7 is the last link. If 7 transmits, Northlight receives.'\n\nThe two fragments fit together. The route is complete.",
+		"zh": "通信地图的另一半，归档在档案馆的「中继网络 - 北部区段」名下。\n\n虚线从 7 号中继塔继续延伸，越过大坑，通向一座标着星号的城市：北光城。\n\n一枚印章：「7 号中继塔是最后一环。只要 7 号发射，北光城就能收到。」\n\n两块残片拼在了一起。路线完整了。"
 	},
 	"DOC_L07_MEMO_TITLE": {
-		"en": "Memo: Protocol Silence"
+		"en": "Memo: Protocol Silence",
+		"zh": "备忘录：静默协议"
 	},
 	"DOC_L07_MEMO_BODY": {
-		"en": "TOP SECRET - SIGNAL COMMAND\n\nOn declaration of war, all relay towers will cease civilian transmission (PROTOCOL SILENCE) to deny the enemy guidance and location data.\n\nTowers are to be restarted by command order only. No restart without the code.\n\n(Handwritten across the bottom:) Nobody is left to give the order. The towers are waiting for a voice that will never come. We did this to ourselves."
+		"en": "TOP SECRET - SIGNAL COMMAND\n\nOn declaration of war, all relay towers will cease civilian transmission (PROTOCOL SILENCE) to deny the enemy guidance and location data.\n\nTowers are to be restarted by command order only. No restart without the code.\n\n(Handwritten across the bottom:) Nobody is left to give the order. The towers are waiting for a voice that will never come. We did this to ourselves.",
+		"zh": "绝密 - 通信司令部\n\n一旦宣战，所有中继塔停止民用发射（静默协议），以免向敌方泄露导航与位置数据。\n\n铁塔只能凭司令部命令重启。没有密码不得重启。\n\n（底部潦草地手写着：）已经没人能下这道命令了。这些塔在等一个永远不会来的声音。这是我们自己造成的。"
 	},
 	"DOC_L08_PLAN_TITLE": {
-		"en": "Kiln plan: the tower"
+		"en": "Kiln plan: the tower",
+		"zh": "窑帮计划：铁塔"
 	},
 	"DOC_L08_PLAN_BODY": {
-		"en": "A tower blueprint from the archive, stolen and marked up in red grease pencil.\n\nWARLORD'S ORDER: Take Relay 7. Whoever holds the tower holds the only voice left.\nAll squads north after the outpost is resupplied. Burn anyone at the mast.\n\nThe Warlord means to own the signal. If he reaches the tower first, Northlight will only ever hear the Kiln."
+		"en": "A tower blueprint from the archive, stolen and marked up in red grease pencil.\n\nWARLORD'S ORDER: Take Relay 7. Whoever holds the tower holds the only voice left.\nAll squads north after the outpost is resupplied. Burn anyone at the mast.\n\nThe Warlord means to own the signal. If he reaches the tower first, Northlight will only ever hear the Kiln.",
+		"zh": "一张从档案馆偷来的铁塔蓝图，用红色油性笔画满了标记。\n\n军阀令：拿下 7 号中继塔。谁占着塔，谁就握着世上仅剩的声音。\n前哨补给完毕后，各小队全部北上。桅杆旁的人一律烧死。\n\n军阀想独占这个信号。要是他先到铁塔，北光城就只能听到窑帮的声音。"
 	},
 	"DOC_L08_PRISONER_TITLE": {
-		"en": "Scratched in a cell wall"
+		"en": "Scratched in a cell wall",
+		"zh": "刻在牢房墙上的字"
 	},
 	"DOC_L08_PRISONER_BODY": {
-		"en": "Ivo. From Haven. Day 40 here.\nThey make us carry scrap up the hill. They don't feed the ones who fall.\nThe captain talks to the drones like they're dogs.\nIf someone from Haven reads this: the wall at the back of the yard is thin. Tell my sister I tried."
+		"en": "Ivo. From Haven. Day 40 here.\nThey make us carry scrap up the hill. They don't feed the ones who fall.\nThe captain talks to the drones like they're dogs.\nIf someone from Haven reads this: the wall at the back of the yard is thin. Tell my sister I tried.",
+		"zh": "伊沃。避风港来的。在这儿第 40 天了。\n他们逼我们把废铁背上山。倒下的人就不给饭吃。\n那个队长跟无人机说话，像在跟狗说话。\n要是有避风港的人看到这些：院子后面那堵墙很薄。告诉我妹妹，我尽力了。"
 	},
 	"DOC_WORLD_MAP_TITLE": {
-		"en": "The world map"
+		"en": "The world map",
+		"zh": "世界地图"
 	},
 	"DOC_WORLD_MAP_BODY": {
-		"en": "Both fragments pinned side by side in the archive.\n\nHaven in the south. The metro, the highway, the docks. The Kiln to the west. And the dotted red line of the relays running north: 5, 6, 7, and on across the crater to Northlight.\n\nSomeone has written HOME next to Haven, and underneath, smaller: AND THEM."
+		"en": "Both fragments pinned side by side in the archive.\n\nHaven in the south. The metro, the highway, the docks. The Kiln to the west. And the dotted red line of the relays running north: 5, 6, 7, and on across the crater to Northlight.\n\nSomeone has written HOME next to Haven, and underneath, smaller: AND THEM.",
+		"zh": "两块残片并排钉在档案室里。\n\n南边是避风港。地铁、高速、码头。西边是窑帮。还有那条红色虚线，中继塔一路向北：5 号、6 号、7 号，再越过大坑，通往北光城。\n\n有人在避风港旁边写了「家」，下面还有一行小字：「还有他们」。"
 	},
 	"NPC_GUARD_5": {
-		"en": "Kiln marks on the factory walls? Then they're closer than we thought. I'm doubling the watch."
+		"en": "Kiln marks on the factory walls? Then they're closer than we thought. I'm doubling the watch.",
+		"zh": "工厂墙上有窑帮的记号？那他们比我们想的还近。我要加一倍岗哨。"
 	},
 	"NPC_GUARD_6": {
-		"en": "Northlight. My mother said that name like a prayer. I thought she made it up."
+		"en": "Northlight. My mother said that name like a prayer. I thought she made it up.",
+		"zh": "北光城。我妈说这个名字的时候就像在祈祷。我还以为是她编的。"
 	},
 	"NPC_GUARD_7": {
-		"en": "The Kiln will want those plans as badly as we do. Their outpost sits right on the road north."
+		"en": "The Kiln will want those plans as badly as we do. Their outpost sits right on the road north.",
+		"zh": "窑帮跟我们一样想要那些图纸。他们的前哨就卡在往北的路上。"
 	},
 	"NPC_GUARD_8": {
-		"en": "You broke the outpost. The road north is open, and the whole wall is talking about you."
+		"en": "You broke the outpost. The road north is open, and the whole wall is talking about you.",
+		"zh": "你端掉了前哨。往北的路通了，整道墙的人都在说你。"
 	},
 	"NPC_GUARD_9": {
-		"en": "Nobody crosses the Dead Zone and comes back. Well. Nobody did."
+		"en": "Nobody crosses the Dead Zone and comes back. Well. Nobody did.",
+		"zh": "没人穿过死区还能回来。嗯……以前没有。"
 	},
 	"NPC_GUARD_10": {
-		"en": "Northlight answered. I keep saying it out loud to make sure it's real."
+		"en": "Northlight answered. I keep saying it out loud to make sure it's real.",
+		"zh": "北光城回话了。我一直念出声来，好确定这是真的。"
 	},
 	"NPC_MEDIC_5": {
-		"en": "Factory dust sticks in the lungs. Breathe through cloth and dose early."
+		"en": "Factory dust sticks in the lungs. Breathe through cloth and dose early.",
+		"zh": "工厂的粉尘会粘在肺里。隔着布呼吸，早点用药。"
 	},
 	"NPC_MEDIC_6": {
-		"en": "Salt water, rust and worse. Let me look at those cuts."
+		"en": "Salt water, rust and worse. Let me look at those cuts.",
+		"zh": "盐水、铁锈，还有更糟的东西。让我看看那些伤口。"
 	},
 	"NPC_MEDIC_7": {
-		"en": "Bunker air is stale but clean. Strange to see you back without a fever."
+		"en": "Bunker air is stale but clean. Strange to see you back without a fever.",
+		"zh": "地堡里空气不新鲜，但干净。你回来居然没发烧，真少见。"
 	},
 	"NPC_MEDIC_8": {
-		"en": "Burns. Of course it's burns. Sit still."
+		"en": "Burns. Of course it's burns. Sit still.",
+		"zh": "烧伤。当然是烧伤。别乱动。"
 	},
 	"NPC_MEDIC_9": {
-		"en": "The crater cooks you from the inside. Carry every dose you can. I mean it."
+		"en": "The crater cooks you from the inside. Carry every dose you can. I mean it.",
+		"zh": "那个大坑会从里往外把你烤熟。能带多少药剂就带多少。我是认真的。"
 	},
 	"NPC_MEDIC_10": {
-		"en": "Their doctor asked over the radio what medicine we need. Imagine that."
+		"en": "Their doctor asked over the radio what medicine we need. Imagine that.",
+		"zh": "他们的医生在无线电里问我们需要什么药。你能想象吗。"
 	},
 	"NPC_MECHANIC_5": {
-		"en": "Kiln rifles. Crude, but the barrels are good steel. Bring me what they drop."
+		"en": "Kiln rifles. Crude, but the barrels are good steel. Bring me what they drop.",
+		"zh": "窑帮的步枪。做工粗糙，枪管倒是好钢。把他们掉的东西都给我拿来。"
 	},
 	"NPC_MECHANIC_6": {
-		"en": "That crane thing had a relay crystal in its nest. Don't ask me how. I'm keeping it."
+		"en": "That crane thing had a relay crystal in its nest. Don't ask me how. I'm keeping it.",
+		"zh": "那起重机怪物的窝里有块中继晶体。别问我怎么来的。我收下了。"
 	},
 	"NPC_MECHANIC_7": {
-		"en": "Tower schematics! With these and the parts on my bench, I can build a transmitter."
+		"en": "Tower schematics! With these and the parts on my bench, I can build a transmitter.",
+		"zh": "铁塔图纸！有了这些，再加上我台子上的零件，我就能造出发射机。"
 	},
 	"NPC_MECHANIC_8": {
-		"en": "The transmitter's built. It hums. It just needs a tower tall enough to reach anyone."
+		"en": "The transmitter's built. It hums. It just needs a tower tall enough to reach anyone.",
+		"zh": "发射机造好了。它在嗡嗡响。就差一座够高的塔，让声音传到别人那里。"
 	},
 	"NPC_MECHANIC_9": {
-		"en": "The dish on Relay 7 is the last piece. Point it north and key the transmitter."
+		"en": "The dish on Relay 7 is the last piece. Point it north and key the transmitter.",
+		"zh": "7 号中继塔上的天线锅是最后一块拼图。把它对准北方，按下发射键。"
 	},
 	"NPC_MECHANIC_10": {
-		"en": "It worked. It actually worked. Bring me parts: I want a second set for the next city."
+		"en": "It worked. It actually worked. Bring me parts: I want a second set for the next city.",
+		"zh": "成了。真的成了。给我拿零件来：我要再造一套，给下一座城市。"
 	},
 	"SIGN_STORM": {
-		"en": "The storm burns. Under a roof the radiation stops"
+		"en": "The storm burns. Under a roof the radiation stops",
+		"zh": "风暴会灼人。躲到屋顶下辐射就停了"
 	},
 	"SIGN_LIGHTNING": {
-		"en": "A green glow on the ground means lightning. Move"
+		"en": "A green glow on the ground means lightning. Move",
+		"zh": "地上泛绿光说明要打雷。快躲开"
 	},
 	"SIGN_GUST": {
-		"en": "Dust warns of wind. Brace before you jump"
+		"en": "Dust warns of wind. Brace before you jump",
+		"zh": "扬尘预示着大风。稳住了再跳"
 	},
 	"SIGN_TOWER": {
-		"en": "Relay 7. The storm is worse up there. Climb"
+		"en": "Relay 7. The storm is worse up there. Climb",
+		"zh": "7 号中继塔。上面风暴更猛。往上爬"
 	},
 	"SIGN_WARLORD": {
-		"en": "The Warlord holds the mast"
+		"en": "The Warlord holds the mast",
+		"zh": "军阀守着桅杆"
 	},
 	"TRANSMITTER_PROMPT": {
-		"en": "Key the transmitter"
+		"en": "Key the transmitter",
+		"zh": "按下发射键"
 	},
 	"TOAST_TRANSMITTING": {
-		"en": "Transmitting to Northlight..."
+		"en": "Transmitting to Northlight...",
+		"zh": "正在向北光城发射……"
 	},
 	"DOC_L09_BROADCAST_TITLE": {
-		"en": "The last broadcast"
+		"en": "The last broadcast",
+		"zh": "最后的广播"
 	},
 	"DOC_L09_BROADCAST_BODY": {
-		"en": "Recovered from a car radio's memory chip, still looping after thirty years.\n\nTHIS IS THE NATIONAL RELAY NETWORK. AT 0430 ALL CIVILIAN TRAFFIC WILL CEASE UNDER PROTOCOL SILENCE.\nSTAY INDOORS. DO NOT TRAVEL. KEEP YOUR RADIOS.\nRELAYS FIVE, SIX AND SEVEN WILL CARRY THE RESTART TONE WHEN THE DANGER HAS PASSED.\nLISTEN FOR THE TONE.\n\nThe tone never came. Everyone waited for someone else to speak first."
+		"en": "Recovered from a car radio's memory chip, still looping after thirty years.\n\nTHIS IS THE NATIONAL RELAY NETWORK. AT 0430 ALL CIVILIAN TRAFFIC WILL CEASE UNDER PROTOCOL SILENCE.\nSTAY INDOORS. DO NOT TRAVEL. KEEP YOUR RADIOS.\nRELAYS FIVE, SIX AND SEVEN WILL CARRY THE RESTART TONE WHEN THE DANGER HAS PASSED.\nLISTEN FOR THE TONE.\n\nThe tone never came. Everyone waited for someone else to speak first.",
+		"zh": "从一台车载收音机的存储芯片里恢复的，三十年后还在循环播放。\n\n这里是国家中继网络。0430 起，依据静默协议，所有民用通信将停止。\n请待在室内。不要出行。保管好你们的收音机。\n危险解除后，5 号、6 号和 7 号中继塔将播出重启信号音。\n请留意信号音。\n\n信号音始终没有响起。每个人都在等别人先开口。"
 	},
 	"DOC_L09_JOURNAL_TITLE": {
-		"en": "Survey journal"
+		"en": "Survey journal",
+		"zh": "勘测日志"
 	},
 	"DOC_L09_JOURNAL_BODY": {
-		"en": "Survey party, crater crossing.\n\nDay 1. Compass spins. The glass rings when you walk on it.\nDay 2. The storm can't get under the old bus-stop roofs. We move roof to roof and count doses.\nDay 3. Kiln boot prints, all heading north. Lots of them.\nDay 4. I can see the tower. Half of us want to turn back. I don't.\n\nIf you're reading this at the depot roof, you're halfway. Keep going."
+		"en": "Survey party, crater crossing.\n\nDay 1. Compass spins. The glass rings when you walk on it.\nDay 2. The storm can't get under the old bus-stop roofs. We move roof to roof and count doses.\nDay 3. Kiln boot prints, all heading north. Lots of them.\nDay 4. I can see the tower. Half of us want to turn back. I don't.\n\nIf you're reading this at the depot roof, you're halfway. Keep going.",
+		"zh": "勘测队，穿越大坑。\n\n第 1 天。指南针乱转。走在玻璃上会叮当作响。\n第 2 天。风暴钻不进旧公交站的顶棚底下。我们一个顶棚一个顶棚地往前挪，数着药剂。\n第 3 天。窑帮的靴印，全都往北去。很多。\n第 4 天。我能看见那座塔了。我们一半的人想掉头。我不想。\n\n要是你在车库屋顶上读到这些，你已经走了一半。继续走。"
 	},
 	"DOC_L10_KEEPER_TITLE": {
-		"en": "Relay keeper's log"
+		"en": "Relay keeper's log",
+		"zh": "中继塔看守日志"
 	},
 	"DOC_L10_KEEPER_BODY": {
-		"en": "RELAY 7 - KEEPER'S LOG\n\nBatteries at 9 percent. Dish aligned north, 012 degrees.\nThe transmitter works. Only the key is locked, by Protocol Silence. Today I cut the lock.\nThere's no one left to give the order, so I'm giving it to whoever climbs up here.\n\nPress the key. Hold it. Speak. Northlight listens on 4.1, every night at the hour.\nTell them someone is still here."
+		"en": "RELAY 7 - KEEPER'S LOG\n\nBatteries at 9 percent. Dish aligned north, 012 degrees.\nThe transmitter works. Only the key is locked, by Protocol Silence. Today I cut the lock.\nThere's no one left to give the order, so I'm giving it to whoever climbs up here.\n\nPress the key. Hold it. Speak. Northlight listens on 4.1, every night at the hour.\nTell them someone is still here.",
+		"zh": "7 号中继塔 - 看守日志\n\n电池剩 9%。天线锅已对准北方，012 度。\n发射机能用。只有发射键被静默协议锁着。今天我把锁剪断了。\n已经没人能下这道命令了，所以我把它交给爬到这上面来的人。\n\n按下发射键。按住。开口说话。北光城每晚在那个时刻守听 4.1。\n告诉他们，这里还有人。"
 	},
 	"DOC_L10_NOTE_TITLE": {
-		"en": "Deserter's note"
+		"en": "Deserter's note",
+		"zh": "逃兵的字条"
 	},
 	"DOC_L10_NOTE_BODY": {
-		"en": "Tied to a girder with wire.\n\nThe Warlord says whoever speaks first owns the air. I've seen what he does with the things he owns.\nI'm walking south. If you're from Haven: the rotten girders give way a moment after you land. Don't stop on them.\nAnd don't let him reach the key."
+		"en": "Tied to a girder with wire.\n\nThe Warlord says whoever speaks first owns the air. I've seen what he does with the things he owns.\nI'm walking south. If you're from Haven: the rotten girders give way a moment after you land. Don't stop on them.\nAnd don't let him reach the key.",
+		"zh": "用铁丝绑在一根钢梁上。\n\n军阀说，谁先开口，天空就归谁。我见过他怎么对待归他的东西。\n我往南走了。如果你是避风港来的：烂掉的钢梁在你落上去一会儿后就会塌。别在上面停留。\n还有，别让他碰到发射键。"
 	},
 	"DOC_L10_REPLY_TITLE": {
-		"en": "Northlight's reply"
+		"en": "Northlight's reply",
+		"zh": "北光城的回信"
 	},
 	"DOC_L10_REPLY_BODY": {
-		"en": "Written down word by word in the radio room as it came in.\n\nHaven, this is Northlight. Haven, this is Northlight.\nFor thirty years we heard nothing but our own echo. Your voice is the best thing that has happened here in a generation.\nWe have power, medicine and seed to spare. Tell us what you need.\nKeep the tower lit. We are coming south in spring."
+		"en": "Written down word by word in the radio room as it came in.\n\nHaven, this is Northlight. Haven, this is Northlight.\nFor thirty years we heard nothing but our own echo. Your voice is the best thing that has happened here in a generation.\nWe have power, medicine and seed to spare. Tell us what you need.\nKeep the tower lit. We are coming south in spring.",
+		"zh": "在无线电室里一边收听一边一字一字记下来的。\n\n避风港，这里是北光城。避风港，这里是北光城。\n三十年来，我们只听得到自己的回声。你们的声音，是这一代人在这里遇到的最好的事。\n我们有多余的电力、药品和种子。告诉我们你们需要什么。\n让铁塔一直亮着。春天我们就南下。"
 	},
 	"ENDING_1": {
-		"en": "HAVEN TO NORTHLIGHT. HAVEN TO NORTHLIGHT. DO YOU HEAR US?"
+		"en": "HAVEN TO NORTHLIGHT. HAVEN TO NORTHLIGHT. DO YOU HEAR US?",
+		"zh": "避风港呼叫北光城。避风港呼叫北光城。听到了吗？"
 	},
 	"ENDING_2": {
-		"en": "..."
+		"en": "...",
+		"zh": "……"
 	},
 	"ENDING_3": {
-		"en": "...Northlight receiving. We hear you, Haven. We hear you."
+		"en": "...Northlight receiving. We hear you, Haven. We hear you.",
+		"zh": "……北光城收到。我们听到了，避风港。我们听到了。"
 	},
 	"ENDING_4": {
-		"en": "Thirty years of silence ended on a broken tower."
+		"en": "Thirty years of silence ended on a broken tower.",
+		"zh": "三十年的沉默，终结于一座残破的铁塔。"
 	},
 	"ENDING_5": {
-		"en": "The scavenger walked north for nine days, following the signal."
+		"en": "The scavenger walked north for nine days, following the signal.",
+		"zh": "拾荒者循着信号，向北走了九天。"
 	},
 	"ENDING_6": {
-		"en": "Northlight's gates were open before he reached them."
+		"en": "Northlight's gates were open before he reached them.",
+		"zh": "还没走到，北光城的大门就已经敞开了。"
 	},
 	"ENDING_7": {
-		"en": "That night, two cities talked until dawn."
+		"en": "That night, two cities talked until dawn.",
+		"zh": "那一夜，两座城市一直聊到了天亮。"
 	},
 	"ENDING_CREDITS": {
-		"en": "SIGNAL\n\nDesign and direction\nLeran Lu\n\nCode, art and writing\nClaude (Anthropic)\n\nArt generated with ComfyUI\nZavyChroma XL, pixel-art-xl, Hyper-SDXL\n\nFont\nTiny5 (SIL Open Font License)\n\nMade with Godot\n\nThank you for playing"
+		"en": "SIGNAL\n\nDesign and direction\nLeran Lu\n\nCode, art and writing\nClaude (Anthropic)\n\nArt generated with ComfyUI\nZavyChroma XL, pixel-art-xl, Hyper-SDXL\n\nFont\nTiny5 (SIL Open Font License)\nFusion Pixel Font (SIL Open Font License)\n\nMade with Godot\n\nThank you for playing",
+		"zh": "信号\n\n设计与指导\nLeran Lu\n\n代码、美术与文案\nClaude（Anthropic）\n\n美术由 ComfyUI 生成\nZavyChroma XL、pixel-art-xl、Hyper-SDXL\n\n字体\nTiny5（SIL 开放字体许可证）\n缝合像素字体 Fusion Pixel Font（SIL 开放字体许可证）\n\n使用 Godot 制作\n\n感谢游玩"
 	},
 	"ENDING_HINT": {
-		"en": "E to continue"
+		"en": "E to continue",
+		"zh": "按 E 继续"
 	}
 }

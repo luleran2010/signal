@@ -12,6 +12,10 @@ var _root: Control
 var _haven_button: Button
 
 
+## Every translated control and its key, relabelled when the language changes.
+var _keyed: Dictionary[Control, String] = {}
+
+
 func _ready() -> void:
 	layer = 50
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -34,7 +38,7 @@ func _ready() -> void:
 	_box.add_theme_constant_override("separation", 3)
 	frame.add_child(_box)
 	var title := Label.new()
-	title.text = tr("PAUSE_TITLE")
+	_keyed[title] = "PAUSE_TITLE"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_color_override("font_color", Color("e8b96e"))
 	_box.add_child(title)
@@ -48,14 +52,21 @@ func _ready() -> void:
 	_settings.grow_vertical = Control.GROW_DIRECTION_BOTH
 	_settings.closed.connect(_on_settings_closed)
 	_root.add_child(_settings)
+	Settings.language_changed.connect(_relabel)
+	_relabel()
 
 
 func _add_button(key: String, callback: Callable) -> Button:
 	var b := Button.new()
-	b.text = tr(key)
+	_keyed[b] = key
 	b.pressed.connect(callback)
 	_box.add_child(b)
 	return b
+
+
+func _relabel() -> void:
+	for c: Control in _keyed:
+		c.set("text", tr(_keyed[c]))
 
 
 func _unhandled_input(event: InputEvent) -> void:
