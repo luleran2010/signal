@@ -39,7 +39,8 @@ func _run() -> void:
 	var master: int = AudioServer.get_bus_index(&"Master")
 	_check("master bus follows", is_equal_approx(AudioServer.get_bus_volume_db(master), Settings.step_db(Settings.steps - 2)),
 		"%.2f dB" % AudioServer.get_bus_volume_db(master))
-	await _key("ui_down")
+	await _key("ui_down")  # Music
+	await _key("ui_down")  # Effects
 	for i in Settings.steps:
 		await _key("ui_left")
 	await _wait(0.1)

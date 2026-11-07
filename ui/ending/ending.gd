@@ -27,6 +27,7 @@ var _line_tween: Tween
 
 
 func _ready() -> void:
+	MusicManager.play_scene_track(&"music_ending")
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var black := ColorRect.new()
 	black.color = Color.BLACK

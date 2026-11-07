@@ -87,6 +87,10 @@
 		"en": "Volume",
 		"zh": "音量"
 	},
+	"SETTINGS_MUSIC": {
+		"en": "Music",
+		"zh": "音乐"
+	},
 	"SETTINGS_EFFECTS": {
 		"en": "Effects",
 		"zh": "音效"

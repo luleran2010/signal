@@ -14,6 +14,8 @@ const LightTexture = preload("res://levels/objects/light_texture.gd")
 @export var death_return_hp: int = 3
 ## Background loop from audio/sfx/. Storms and dock water ask for their own, which win.
 @export var ambience: StringName = &"ambience_wind_loop"
+## Music track from audio/music/; empty uses the track for this level's act.
+@export var music: StringName = &""
 
 @export_group("Darkness")
 ## Dark levels tint everything with `darkness`; only lamps and the player's lantern light it.
@@ -28,6 +30,7 @@ var _player: Node
 func _ready() -> void:
 	GameState.current_level = level_id
 	AudioManager.set_ambience(ambience, 0)
+	MusicManager.play_scene_track(music if music != &"" else _act_track())
 	EventBus.level_completed.connect(_on_level_completed)
 	EventBus.checkpoint_reached.connect(_on_checkpoint)
 	EventBus.player_died.connect(_on_player_died)
@@ -87,3 +90,8 @@ func _on_player_died() -> void:
 	await get_tree().create_timer(death_delay).timeout
 	if is_inside_tree():
 		SceneLoader.go_to_haven()
+
+
+func _act_track() -> StringName:
+	var data: Resource = GameState.get_level(level_id)
+	return MusicManager.track_for_act(data.act if data else 1)

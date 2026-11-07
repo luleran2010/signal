@@ -13,6 +13,7 @@ extends Node
 ## Which audio buses each volume channel drives.
 const CHANNEL_BUSES := {
 	&"master": [&"Master"],
+	&"music": [&"Music"],
 	&"effects": [&"SFX", &"UI"],
 	&"ambience": [&"Ambience"],
 }

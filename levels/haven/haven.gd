@@ -18,6 +18,7 @@ var _open_panel: Control = null
 
 func _ready() -> void:
 	AudioManager.set_ambience(&"ambience_haven_loop", 0)
+	MusicManager.play_scene_track(&"music_haven")
 	GameState.current_level = &""
 	player.combat_enabled = false
 	var cam: Camera2D = player.get_node("Camera2D")

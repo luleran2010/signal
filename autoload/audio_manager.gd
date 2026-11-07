@@ -11,6 +11,8 @@ const SFX_DIR := "res://audio/sfx/"
 const BUS_SFX := &"SFX"
 const BUS_UI := &"UI"
 const BUS_AMBIENCE := &"Ambience"
+## Made here, with the other buses, so it exists before Settings applies the volumes.
+const BUS_MUSIC := &"Music"
 
 ## Positional players: how far (px) a sound carries, and how fast it fades.
 @export var max_distance: float = 420.0
@@ -252,7 +254,7 @@ func _make_ambience_player() -> AudioStreamPlayer:
 
 
 func _make_buses() -> void:
-	for bus_name in [BUS_SFX, BUS_UI, BUS_AMBIENCE]:
+	for bus_name in [BUS_MUSIC, BUS_SFX, BUS_UI, BUS_AMBIENCE]:
 		if AudioServer.get_bus_index(bus_name) != -1:
 			continue
 		AudioServer.add_bus()
