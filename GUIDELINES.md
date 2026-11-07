@@ -61,3 +61,4 @@ Source of truth: the "Signal — Game Design & Production Plan" doc (Development
 
 ## Assets and licences
 - Any outside asset (sound, music, font) must be CC0 or similarly free for this use, recorded in `CREDITS.md` with its source.
+- Generated music follows the art rules: prompt and seed recorded (`tools/music/tracks.json`), raw output kept in `tools/music/raw/` and never committed, only the processed loops in `audio/music/`.
