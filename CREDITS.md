@@ -27,4 +27,6 @@
 - All music in `audio/music/` was generated for this game with **Stable Audio 3 Medium** (Stability AI) in ComfyUI,
   from the prompts and seeds in `tools/music/tracks.json` (workflows built by `tools/music/build_workflows.py`).
   The raw output was trimmed, loudness-matched and made loopable by `tools/music/process_music.py`.
-  Check the Stable Audio 3 model licence before any commercial release.
+  The Stability AI Community License leaves ownership of the output with the creator and is free for commercial use
+  below USD 1M yearly revenue; output may not be used to create a new foundational model
+  (https://stability.ai/license, checked December 2026).

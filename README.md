@@ -1,5 +1,7 @@
 <div align="center">
 
+**English** · [简体中文](README.zh-CN.md)
+
 <img src="docs/images/banner.png" alt="SIGNAL: the scavenger on a ruined road at dusk, a relay tower on the horizon" width="100%">
 
 ### The war ended the world. Somewhere beyond the ash, a faint signal is calling.
@@ -8,10 +10,11 @@ A post-apocalyptic pixel-art action platformer about one scavenger, one walled c
 
 ![Godot 4.7](https://img.shields.io/badge/Godot-4.7-478cbf?logo=godotengine&logoColor=white)
 ![GDScript](https://img.shields.io/badge/code-GDScript-355570)
+![Licence: MIT and CC BY 4.0](https://img.shields.io/badge/licence-MIT%20%2B%20CC%20BY%204.0-5b7a3a)
 ![Version 0.1](https://img.shields.io/badge/version-0.1-e8b96e)
 ![Languages](https://img.shields.io/badge/language-English%20%7C%20简体中文-8a4b3a)
 
-[Story](#the-story) · [Features](#features) · [Routes](#the-road-north) · [Controls](#controls) · [Run the game](#run-the-game) · [Development](#development)
+[Story](#the-story) · [Features](#features) · [Routes](#the-road-north) · [Controls](#controls) · [Run the game](#run-the-game) · [Development](#development) · [Licence](#licence)
 
 <img src="docs/images/gameplay.gif" alt="Fighting the flamethrower-wielding Kiln Captain" width="80%">
 
@@ -134,6 +137,16 @@ The game renders at 320 × 180, and its art uses a custom 32-colour palette. Rea
 - **Sound effects** are synthesized, mostly with Bfxr2's library.
 
 The scripts, prompts and seeds are in [`tools/`](tools).
+
+## Licence
+
+Signal is open source:
+
+- **Code** (scripts, shaders, tools and project configuration): [MIT](LICENSE).
+- **Everything creative** (art, music, sound effects, levels, story and game text, and the images in `docs/`): [CC BY 4.0](LICENSE-ASSETS). Credit it as "Signal by Leran Lu", with a link to this repository.
+- **Third-party parts** keep their own licences: the fonts in `ui/fonts/` (SIL Open Font License 1.1) and `tools/sfx/bfxrlib.min.js` (MIT and others). See [CREDITS.md](CREDITS.md).
+
+Some art and all music were generated with AI, as described above. The licence covers whatever rights the author holds in them, and copyright in AI-generated work varies by country. Stability AI's terms also don't allow output from its models, which here means the music, to be used to create a new foundational model.
 
 ## Credits
 
