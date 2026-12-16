@@ -11,10 +11,12 @@
 ![Godot 4.7](https://img.shields.io/badge/Godot-4.7-478cbf?logo=godotengine&logoColor=white)
 ![GDScript](https://img.shields.io/badge/代码-GDScript-355570)
 ![许可证：MIT 与 CC BY 4.0](https://img.shields.io/badge/许可证-MIT%20%2B%20CC%20BY%204.0-5b7a3a)
-![版本 0.1](https://img.shields.io/badge/版本-0.1-e8b96e)
+![版本 0.1.1](https://img.shields.io/badge/版本-0.1.1-e8b96e)
 ![语言](https://img.shields.io/badge/语言-English%20%7C%20简体中文-8a4b3a)
 
-[故事](#故事) · [特色](#特色) · [路线](#北上之路) · [操作](#操作) · [运行游戏](#运行游戏) · [开发](#开发) · [许可证](#许可证)
+### [⬇ 下载 Windows 版](https://github.com/luleran2010/signal/releases/latest)
+
+[故事](#故事) · [特色](#特色) · [路线](#北上之路) · [操作](#操作) · [下载](#下载与游玩) · [开发](#开发) · [许可证](#许可证)
 
 <img src="docs/images/gameplay.gif" alt="与手持喷火器的窑帮队长战斗" width="80%">
 
@@ -100,9 +102,22 @@
 
 音量、全屏和语言都在**设置**里，标题画面和暂停菜单中均可打开。
 
-## 运行游戏
+## 下载与游玩
 
-目前还没有打包好的下载版本，请从源码运行：
+**Windows（64 位）**
+
+1. 在[最新发布页](https://github.com/luleran2010/signal/releases/latest)下载 Windows 版 `.zip` 文件。
+2. 解压整个文件夹。`Signal.exe` 和 `Signal.pck` 要放在一起，游戏两者都需要。
+3. 运行 `Signal.exe`。
+
+游戏没有代码签名，首次运行时 Windows 可能会弹出 SmartScreen 警告。如果出现，请点击**更多信息**，再点击**仍要运行**。
+
+> [!NOTE]
+> 0.1.1 版打包时还没有加入音乐。想听到配乐，目前请从源码运行。
+
+### 从源码运行
+
+这种方式也适用于 Linux，而且总能玩到最新版本：
 
 1. 安装 [Godot 4.7](https://godotengine.org/download)（标准版）。
 2. 克隆仓库：
@@ -116,7 +131,7 @@
 
 ## 开发
 
-游戏已经可以从第一道大门一路玩到结局。当前版本为 0.1，正在打磨中。
+游戏已经可以从第一道大门一路玩到结局。当前发布版本为 0.1.1，正在打磨中。
 
 | 文件夹 | 内容 |
 | :-- | :-- |

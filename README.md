@@ -11,10 +11,12 @@ A post-apocalyptic pixel-art action platformer about one scavenger, one walled c
 ![Godot 4.7](https://img.shields.io/badge/Godot-4.7-478cbf?logo=godotengine&logoColor=white)
 ![GDScript](https://img.shields.io/badge/code-GDScript-355570)
 ![Licence: MIT and CC BY 4.0](https://img.shields.io/badge/licence-MIT%20%2B%20CC%20BY%204.0-5b7a3a)
-![Version 0.1](https://img.shields.io/badge/version-0.1-e8b96e)
+![Version 0.1.1](https://img.shields.io/badge/version-0.1.1-e8b96e)
 ![Languages](https://img.shields.io/badge/language-English%20%7C%20简体中文-8a4b3a)
 
-[Story](#the-story) · [Features](#features) · [Routes](#the-road-north) · [Controls](#controls) · [Run the game](#run-the-game) · [Development](#development) · [Licence](#licence)
+### [⬇ Download for Windows](https://github.com/luleran2010/signal/releases/latest)
+
+[Story](#the-story) · [Features](#features) · [Routes](#the-road-north) · [Controls](#controls) · [Download](#download-and-play) · [Development](#development) · [Licence](#licence)
 
 <img src="docs/images/gameplay.gif" alt="Fighting the flamethrower-wielding Kiln Captain" width="80%">
 
@@ -100,9 +102,22 @@ Ten levels in three acts. Clear one to open the next, and go back any time for m
 
 Volume, fullscreen and language are under **Settings**, on the title screen and in the pause menu.
 
-## Run the game
+## Download and play
 
-There is no packaged download yet, so run it from source:
+**Windows (64-bit)**
+
+1. Download the Windows `.zip` from the [latest release](https://github.com/luleran2010/signal/releases/latest).
+2. Extract the whole folder. Keep `Signal.exe` and `Signal.pck` together, because the game needs both.
+3. Run `Signal.exe`.
+
+The game isn't code-signed, so Windows may show a SmartScreen warning the first time. If it does, choose **More info**, then **Run anyway**.
+
+> [!NOTE]
+> Version 0.1.1 was built before the music was added. To hear the soundtrack, run the game from source for now.
+
+### Run from source
+
+This works on Linux too, and always gives you the newest version:
 
 1. Install [Godot 4.7](https://godotengine.org/download) (the standard build).
 2. Clone the repository:
@@ -116,7 +131,7 @@ Export presets for Windows and Linux are included.
 
 ## Development
 
-The whole game can be played from the first gate to the ending. Version 0.1 is in its polish stage.
+The whole game can be played from the first gate to the ending. Version 0.1.1 is the current release, and the game is in its polish stage.
 
 | Folder | What is in it |
 | :-- | :-- |
